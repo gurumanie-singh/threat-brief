@@ -27,7 +27,7 @@
   <div class="brief-header">
     <div class="brief-primary">
       <h1 class="brief-title">7 December 2026</h1>
-      <span class="brief-sub">4 articles</span>
+      <span class="brief-sub">20 articles</span>
     </div>
   </div>
 
@@ -35,9 +35,10 @@
     <div class="strip-section">
       <span class="strip-label">Situation</span>
       <ul class="strip-bullets">
-        <li>2 critical-severity issues detected with active exploitation reported</li>
+        <li>4 critical-severity issues detected with active exploitation reported</li>
         <li>1 item requires immediate action — patches or mitigations available</li>
         <li>Microsoft ecosystem affected by multiple advisories</li>
+        <li>Several new data breach disclosures reported</li>
       </ul>
     </div>
   </div>
@@ -52,6 +53,7 @@
       <button class="qf-btn qf-critical" data-filter-group="severity" data-filter-value="critical">critical</button>
       <button class="qf-btn qf-high" data-filter-group="severity" data-filter-value="high">high</button>
       <button class="qf-btn qf-medium" data-filter-group="severity" data-filter-value="medium">medium</button>
+      <button class="qf-btn qf-low" data-filter-group="severity" data-filter-value="low">low</button>
       <button class="qf-btn qf-more" id="moreFiltersBtn" aria-expanded="false">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
         More
@@ -66,23 +68,398 @@
       <span class="adv-label">Vendor / Technology</span>
       <div class="adv-pills">
         <button class="filter-btn" data-filter-group="vendor" data-filter-value="Microsoft">Microsoft</button>
+        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Apple">Apple</button>
+        <button class="filter-btn" data-filter-group="vendor" data-filter-value="AWS">AWS</button>
         <button class="filter-btn" data-filter-group="vendor" data-filter-value="Adobe">Adobe</button>
       </div>
     </div>
     <div class="adv-group">
       <span class="adv-label">Threat Type</span>
       <div class="adv-pills">
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="patch">patch</button>
+        <button class="filter-btn" data-filter-group="tag" data-filter-value="malware">malware</button>
         <button class="filter-btn" data-filter-group="tag" data-filter-value="exploit">exploit</button>
         <button class="filter-btn" data-filter-group="tag" data-filter-value="vulnerability">vulnerability</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="malware">malware</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="cve">cve</button>
+        <button class="filter-btn" data-filter-group="tag" data-filter-value="breach">breach</button>
+        <button class="filter-btn" data-filter-group="tag" data-filter-value="patch">patch</button>
         <button class="filter-btn" data-filter-group="tag" data-filter-value="zero-day">zero-day</button>
+        <button class="filter-btn" data-filter-group="tag" data-filter-value="cve">cve</button>
         <button class="filter-btn" data-filter-group="tag" data-filter-value="phishing">phishing</button>
       </div>
     </div>
   </div>
 
+  <div class="article-card card--medium"
+       data-tags="breach,malware"
+       data-vendors=""
+       data-severity="medium"
+       data-title="ai-assisted hacker breaches apereo cas servers, steals about 9,000 mfa secrets"
+       data-id="43f66f5ca1a7b614"
+       data-published="2026-12-07T23:20:04+05:30"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-medium">medium</span>
+        <time class="meta-time" data-iso="2026-12-07T23:20:04+05:30" title="7 December 2026, 11:50">7 December 2026, 11:50</time>
+      </div>
+      <h3 class="card-title">AI-Assisted Hacker Breaches Apereo CAS Servers, Steals About 9,000 MFA Secrets</h3>
+      <p class="card-summary">An unknown threat actor has been observed leveraging a large language model (LLM)-assisted workflow to target three different entities, with each attack &#34;faster and more technically complex than the last.&#34;</p>
+      <div class="card-bottom">
+        <div class="card-hints">
+<span class="sec-hint">Impact</span>        </div>
+        <div class="card-tags">
+          <span class="ttag">breach</span>
+          <span class="ttag">malware</span>
+        </div>
+      </div>
+      <span class="card-source">The Hacker News</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/43f66f5ca1a7b614.html" class="detail-read">Read full analysis →</a>
+        <a href="https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="article-card card--medium"
+       data-tags="vulnerability"
+       data-vendors="Microsoft"
+       data-severity="medium"
+       data-title="cisa adds critical azure api flaw to kev catalog"
+       data-id="7b9e6321694ad009"
+       data-published="2026-12-07T22:53:21+00:00"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-medium">medium</span>
+<span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-12-07T22:53:21+00:00" title="7 December 2026, 16:53">7 December 2026, 16:53</time>
+      </div>
+      <h3 class="card-title">CISA Adds Critical Azure API Flaw to KEV Catalog</h3>
+      <p class="card-summary">Microsoft already had issued a platform-side fix for the vulnerability in November, but key details remain unavailable.</p>
+      <div class="card-bottom">
+        <div class="card-tags">
+          <span class="ttag">vulnerability</span>
+        </div>
+      </div>
+      <span class="card-source">Dark Reading</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/7b9e6321694ad009.html" class="detail-read">Read full analysis →</a>
+        <a href="https://www.darkreading.com/vulnerabilities-threats/cisa-adds-critical-azure-api-flaw-kev-catalog" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="article-card card--critical"
+       data-tags="exploit,zero-day"
+       data-vendors="Apple"
+       data-severity="critical"
+       data-title="recap: exchange 0-day, iphone exploit kits, ai-powered attacks, fake mcp servers and more"
+       data-id="00ef11ef73d5f258"
+       data-published="2026-12-07T21:42:42+05:30"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-critical">critical</span>
+<span class="vtag">Apple</span>        <time class="meta-time" data-iso="2026-12-07T21:42:42+05:30" title="7 December 2026, 10:12">7 December 2026, 10:12</time>
+      </div>
+      <h3 class="card-title">Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More</h3>
+      <p class="card-summary">How much can go wrong while you&#39;re doing everything you&#39;re supposed to? Reading your work email, installing a tool with good reviews, visiting a familiar website, or paying for a newspaper subscription.</p>
+      <div class="card-bottom">
+        <div class="card-hints">
+<span class="sec-hint">Impact</span>        </div>
+        <div class="card-tags">
+          <span class="ttag">exploit</span>
+          <span class="ttag">zero-day</span>
+        </div>
+      </div>
+      <span class="card-source">The Hacker News</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/00ef11ef73d5f258.html" class="detail-read">Read full analysis →</a>
+        <a href="https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="article-card card--low"
+       data-tags=""
+       data-vendors=""
+       data-severity="low"
+       data-title="fbi: artex won&#39;t wait for human-speed containment measures"
+       data-id="a63c4af263d4473f"
+       data-published="2026-12-07T21:35:47+00:00"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-low">low</span>
+        <time class="meta-time" data-iso="2026-12-07T21:35:47+00:00" title="7 December 2026, 15:35">7 December 2026, 15:35</time>
+      </div>
+      <h3 class="card-title">FBI: Artex Won&#39;t Wait for Human-Speed Containment Measures</h3>
+      <p class="card-summary">A new FBI advisory on Artex abuse argues automated credential revocation and system isolation may be the only way to keep pace with machine-speed attacks.</p>
+      <div class="card-bottom">
+        <div class="card-tags">
+        </div>
+      </div>
+      <span class="card-source">Dark Reading</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/a63c4af263d4473f.html" class="detail-read">Read full analysis →</a>
+        <a href="https://www.darkreading.com/identity-access-management-security/fbi-artex-human-speed-containment-measures" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="article-card card--medium"
+       data-tags="exploit"
+       data-vendors=""
+       data-severity="medium"
+       data-title="the detection gap ai-driven attackers are exploiting—and how to close it"
+       data-id="7bf8d87d53020137"
+       data-published="2026-12-07T19:14:30+05:30"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-medium">medium</span>
+        <time class="meta-time" data-iso="2026-12-07T19:14:30+05:30" title="7 December 2026, 07:44">7 December 2026, 07:44</time>
+      </div>
+      <h3 class="card-title">The Detection Gap AI-driven Attackers Are Exploiting—And How to Close It</h3>
+      <p class="card-summary">Attackers using AI only have to change one thing to beat a single-stage detection.</p>
+      <div class="card-bottom">
+        <div class="card-tags">
+          <span class="ttag">exploit</span>
+        </div>
+      </div>
+      <span class="card-source">The Hacker News</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/7bf8d87d53020137.html" class="detail-read">Read full analysis →</a>
+        <a href="https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="article-card card--critical"
+       data-tags="cve,exploit,patch,vulnerability"
+       data-vendors=""
+       data-severity="critical"
+       data-title="teamviewer warns of critical cvss 10.0 flaw that could allow remote code execution"
+       data-id="7c8b3e6c17c88d50"
+       data-published="2026-12-07T18:26:26+05:30"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-critical">critical</span>
+        <time class="meta-time" data-iso="2026-12-07T18:26:26+05:30" title="7 December 2026, 06:56">7 December 2026, 06:56</time>
+      </div>
+      <h3 class="card-title">TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution</h3>
+      <p class="card-summary">TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network.</p>
+      <div class="card-bottom">
+        <div class="card-hints">
+<span class="sec-hint">Impact</span>        </div>
+        <div class="card-tags">
+          <span class="ttag">cve</span>
+          <span class="ttag">exploit</span>
+          <span class="ttag">patch</span>
+          <span class="ttag">vulnerability</span>
+        </div>
+      </div>
+      <span class="card-source">The Hacker News</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/7c8b3e6c17c88d50.html" class="detail-read">Read full analysis →</a>
+        <a href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="article-card card--low"
+       data-tags="malware"
+       data-vendors=""
+       data-severity="low"
+       data-title="access reviews are compliance theater; here&#39;s what actually reduces risk"
+       data-id="bccec6c0beb20fd4"
+       data-published="2026-12-07T18:20:28+00:00"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-low">low</span>
+        <time class="meta-time" data-iso="2026-12-07T18:20:28+00:00" title="7 December 2026, 12:20">7 December 2026, 12:20</time>
+      </div>
+      <h3 class="card-title">Access Reviews Are Compliance Theater; Here&#39;s What Actually Reduces Risk</h3>
+      <p class="card-summary">Most of today&#39;s access reviews focus on compliance rather than effectiveness. This is what you should do instead.</p>
+      <div class="card-bottom">
+        <div class="card-tags">
+          <span class="ttag">malware</span>
+        </div>
+      </div>
+      <span class="card-source">Dark Reading</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/bccec6c0beb20fd4.html" class="detail-read">Read full analysis →</a>
+        <a href="https://www.darkreading.com/cybersecurity-operations/access-reviews-are-compliance-theater-what-reduces-risk" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="article-card card--medium"
+       data-tags="malware"
+       data-vendors="Microsoft"
+       data-severity="medium"
+       data-title="hackers flood github with fake windows apps to spread infostealers"
+       data-id="89eca3a0c0c653df"
+       data-published="2026-12-07T17:32:02-05:00"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-medium">medium</span>
+<span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-12-07T17:32:02-05:00" title="7 December 2026, 16:32">7 December 2026, 16:32</time>
+      </div>
+      <h3 class="card-title">Hackers flood GitHub with fake Windows apps to spread infostealers</h3>
+      <p class="card-summary">Threat actors are flooding GitHub with hundreds of fake repositories impersonating popular Windows applications to distribute information-stealing malware in ClickFix attacks. [...]</p>
+      <div class="card-bottom">
+        <div class="card-hints">
+<span class="sec-hint">Impact</span>        </div>
+        <div class="card-tags">
+          <span class="ttag">malware</span>
+        </div>
+      </div>
+      <span class="card-source">BleepingComputer</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/89eca3a0c0c653df.html" class="detail-read">Read full analysis →</a>
+        <a href="https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="article-card card--medium"
+       data-tags="breach,exploit,vulnerability"
+       data-vendors="AWS"
+       data-severity="medium"
+       data-title="hackers exploit nvidia driver flaws in nhn cloud hypervisor breach"
+       data-id="5f676a87ad42d154"
+       data-published="2026-12-07T17:15:18-05:00"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-medium">medium</span>
+<span class="vtag">AWS</span>        <time class="meta-time" data-iso="2026-12-07T17:15:18-05:00" title="7 December 2026, 16:15">7 December 2026, 16:15</time>
+      </div>
+      <h3 class="card-title">Hackers exploit NVIDIA driver flaws in NHN Cloud hypervisor breach</h3>
+      <p class="card-summary">Cloud computing company NHN Cloud has confirmed that hackers compromised its infrastructure by exploiting vulnerabilities in NVIDIA GPU drivers. [...]</p>
+      <div class="card-bottom">
+        <div class="card-hints">
+<span class="sec-hint">Impact</span>        </div>
+        <div class="card-tags">
+          <span class="ttag">breach</span>
+          <span class="ttag">exploit</span>
+          <span class="ttag">vulnerability</span>
+        </div>
+      </div>
+      <span class="card-source">BleepingComputer</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/5f676a87ad42d154.html" class="detail-read">Read full analysis →</a>
+        <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="article-card card--medium"
+       data-tags="malware"
+       data-vendors=""
+       data-severity="medium"
+       data-title="poland’s pm says nso group had full access to data gathered through pegasus spyware"
+       data-id="d1ba8ad816493ab4"
+       data-published="2026-12-07T17:09:40+05:30"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-medium">medium</span>
+        <time class="meta-time" data-iso="2026-12-07T17:09:40+05:30" title="7 December 2026, 05:39">7 December 2026, 05:39</time>
+      </div>
+      <h3 class="card-title">Poland’s PM Says NSO Group Had Full Access to Data Gathered Through Pegasus Spyware</h3>
+      <p class="card-summary">Polish Prime Minister Donald Tusk last week disclosed that NSO Group, the Israeli company behind the Pegasus spyware, had complete access to private data the former governing party of the country gathered from spying on political opponents, including…</p>
+      <div class="card-bottom">
+        <div class="card-hints">
+<span class="sec-hint">Mitigation</span>        </div>
+        <div class="card-tags">
+          <span class="ttag">malware</span>
+        </div>
+      </div>
+      <span class="card-source">The Hacker News</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-text"><p>Polish Prime Minister Donald Tusk last week disclosed that NSO Group, the Israeli company behind the Pegasus spyware, had complete access to private data the former governing party of the country gathered from spying on political opponents, including himself and his family.</p></div>
+      <div class="detail-links">
+        <a href="../articles/d1ba8ad816493ab4.html" class="detail-read">Read full analysis →</a>
+        <a href="https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="article-card card--critical"
+       data-tags="exploit,patch,vulnerability,zero-day"
+       data-vendors="Microsoft"
+       data-severity="critical"
+       data-title="attackers exploit critical microsoft exchange zero-day flaw"
+       data-id="04e4db742d5ee596"
+       data-published="2026-12-07T15:55:18+00:00"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-critical">critical</span>
+<span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-12-07T15:55:18+00:00" title="7 December 2026, 09:55">7 December 2026, 09:55</time>
+      </div>
+      <h3 class="card-title">Attackers Exploit Critical Microsoft Exchange Zero-Day Flaw</h3>
+      <p class="card-summary">An unpatched vulnerability in on-premises versions of Exchange Server SE allows unauthenticated attackers to hijack users&#39; Outlook Web Access sessions.</p>
+      <div class="card-bottom">
+        <div class="card-hints">
+        </div>
+        <div class="card-tags">
+          <span class="ttag">exploit</span>
+          <span class="ttag">patch</span>
+          <span class="ttag">vulnerability</span>
+          <span class="ttag">zero-day</span>
+        </div>
+      </div>
+      <span class="card-source">Dark Reading</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/04e4db742d5ee596.html" class="detail-read">Read full analysis →</a>
+        <a href="https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="article-card card--medium"
+       data-tags="malware"
+       data-vendors=""
+       data-severity="medium"
+       data-title="lg energy solution cyberattack disrupts global production"
+       data-id="868b50a91d31252a"
+       data-published="2026-12-07T15:30:40-05:00"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-medium">medium</span>
+        <time class="meta-time" data-iso="2026-12-07T15:30:40-05:00" title="7 December 2026, 14:30">7 December 2026, 14:30</time>
+      </div>
+      <h3 class="card-title">LG Energy Solution cyberattack disrupts global production</h3>
+      <p class="card-summary">LG Energy Solution Co. suspended production at all its global facilities as a precaution after detecting a cyberattack over the weekend. [...]</p>
+      <div class="card-bottom">
+        <div class="card-tags">
+          <span class="ttag">malware</span>
+        </div>
+      </div>
+      <span class="card-source">BleepingComputer</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/868b50a91d31252a.html" class="detail-read">Read full analysis →</a>
+        <a href="https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
   <div class="article-card card--high"
        data-tags="malware,patch,phishing"
        data-vendors=""
@@ -117,6 +494,37 @@
       </div>
     </div>
   </div>
+  <div class="article-card card--medium"
+       data-tags="breach"
+       data-vendors=""
+       data-severity="medium"
+       data-title="hashicorp github breach exposes keys used to publish software"
+       data-id="773adadf483800a0"
+       data-published="2026-12-07T13:25:28-05:00"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-medium">medium</span>
+        <time class="meta-time" data-iso="2026-12-07T13:25:28-05:00" title="7 December 2026, 12:25">7 December 2026, 12:25</time>
+      </div>
+      <h3 class="card-title">HashiCorp GitHub breach exposes keys used to publish software</h3>
+      <p class="card-summary">Hackers compromised two HashiCorp bot accounts to run credential-stealing workflows across 12 repositories, including Vault and major Terraform providers, likely stealing release-signing credentials. [...]</p>
+      <div class="card-bottom">
+        <div class="card-hints">
+<span class="sec-hint">Impact</span>        </div>
+        <div class="card-tags">
+          <span class="ttag">breach</span>
+        </div>
+      </div>
+      <span class="card-source">BleepingComputer</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/773adadf483800a0.html" class="detail-read">Read full analysis →</a>
+        <a href="https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
   <div class="article-card card--action card--critical"
        data-tags="cve,exploit,patch,vulnerability,zero-day"
        data-vendors="Adobe,Microsoft"
@@ -143,6 +551,7 @@
           <span class="ttag">vulnerability</span>
         </div>
       </div>
+      <div class="card-related">Also: CISA Alerts</div>
       <span class="card-source">The Hacker News</span>
     </div>
     <div class="card-detail" aria-hidden="true">
@@ -184,36 +593,131 @@
       </div>
     </div>
   </div>
-  <div class="article-card card--critical"
-       data-tags="exploit,vulnerability,zero-day"
-       data-vendors="Microsoft"
-       data-severity="critical"
-       data-title="microsoft warns of exchange server zero-day exploited in attacks"
-       data-id="426cf48f530eedfa"
-       data-published="2026-12-07T03:30:41-05:00"
+  <div class="article-card card--medium"
+       data-tags="breach,exploit,malware"
+       data-vendors=""
+       data-severity="medium"
+       data-title="grand theft access: how gta vi became a lure in a cybercrime ecosystem"
+       data-id="880d978077fd03ee"
+       data-published="2026-12-07T10:00:10-05:00"
        data-action="">
     <div class="card-body">
       <div class="card-meta">
-        <span class="sev-badge sev-critical">critical</span>
-<span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-12-07T03:30:41-05:00" title="7 December 2026, 02:30">7 December 2026, 02:30</time>
+        <span class="sev-badge sev-medium">medium</span>
+        <time class="meta-time" data-iso="2026-12-07T10:00:10-05:00" title="7 December 2026, 09:00">7 December 2026, 09:00</time>
       </div>
-      <h3 class="card-title">Microsoft warns of Exchange Server zero-day exploited in attacks</h3>
-      <p class="card-summary">On Sunday, Microsoft shared mitigations for a critical-severity Exchange Server zero-day flaw exploited in cross-site scripting (XSS) attacks targeting Outlook Web Access (OWA) users. [...]</p>
+      <h3 class="card-title">Grand Theft Access: How GTA VI Became a Lure in a Cybercrime Ecosystem</h3>
+      <p class="card-summary">Cybercriminals are exploiting interest in GTA VI to distribute infostealers, steal payment information, and deploy remote access malware. Flare examines the cybercrime ecosystem surrounding the game&#39;s launch and how compromised gaming PCs can expose…</p>
       <div class="card-bottom">
         <div class="card-hints">
 <span class="sec-hint">Impact</span>        </div>
         <div class="card-tags">
+          <span class="ttag">breach</span>
           <span class="ttag">exploit</span>
-          <span class="ttag">vulnerability</span>
-          <span class="ttag">zero-day</span>
+          <span class="ttag">malware</span>
+        </div>
+      </div>
+      <span class="card-source">BleepingComputer</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-text"><p>Cybercriminals are exploiting interest in GTA VI to distribute infostealers, steal payment information, and deploy remote access malware. Flare examines the cybercrime ecosystem surrounding the game&#39;s launch and how compromised gaming PCs can expose corporate credentials and sessions. [...]</p></div>
+      <div class="detail-links">
+        <a href="../articles/880d978077fd03ee.html" class="detail-read">Read full analysis →</a>
+        <a href="https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="article-card card--medium"
+       data-tags="breach"
+       data-vendors=""
+       data-severity="medium"
+       data-title="doordash hack allegedly exposed 274 million email addresses"
+       data-id="26e089a515976dfd"
+       data-published="2026-12-07T09:51:42-05:00"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-medium">medium</span>
+        <time class="meta-time" data-iso="2026-12-07T09:51:42-05:00" title="7 December 2026, 08:51">7 December 2026, 08:51</time>
+      </div>
+      <h3 class="card-title">DoorDash hack allegedly exposed 274 million email addresses</h3>
+      <p class="card-summary">Breach notification service Have I Been Pwned (HIBP) received 274 million unique email addresses allegedly obtained from the DoorDash hack disclosed last week. [...]</p>
+      <div class="card-bottom">
+        <div class="card-hints">
+<span class="sec-hint">Impact</span>        </div>
+        <div class="card-tags">
+          <span class="ttag">breach</span>
         </div>
       </div>
       <span class="card-source">BleepingComputer</span>
     </div>
     <div class="card-detail" aria-hidden="true">
       <div class="detail-links">
-        <a href="../articles/426cf48f530eedfa.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+        <a href="../articles/26e089a515976dfd.html" class="detail-read">Read full analysis →</a>
+        <a href="https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="article-card card--medium"
+       data-tags="patch,vulnerability"
+       data-vendors=""
+       data-severity="medium"
+       data-title="teamviewer urges customers to patch max severity rce chain"
+       data-id="11862ec40fcea4a8"
+       data-published="2026-12-07T07:21:42-05:00"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-medium">medium</span>
+        <time class="meta-time" data-iso="2026-12-07T07:21:42-05:00" title="7 December 2026, 06:21">7 December 2026, 06:21</time>
+      </div>
+      <h3 class="card-title">TeamViewer urges customers to patch max severity RCE chain</h3>
+      <p class="card-summary">Remote access software company TeamViewer warned customers on Monday to immediately patch a chain of vulnerabilities that can let attackers execute code remotely on unpatched systems. [...]</p>
+      <div class="card-bottom">
+        <div class="card-hints">
+<span class="sec-hint">Impact</span>        </div>
+        <div class="card-tags">
+          <span class="ttag">patch</span>
+          <span class="ttag">vulnerability</span>
+        </div>
+      </div>
+      <span class="card-source">BleepingComputer</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/11862ec40fcea4a8.html" class="detail-read">Read full analysis →</a>
+        <a href="https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="article-card card--medium"
+       data-tags="breach"
+       data-vendors=""
+       data-severity="medium"
+       data-title="nrg energy discloses data breach exposing customer information"
+       data-id="575af5b42a1e1f31"
+       data-published="2026-12-07T06:18:27-05:00"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-medium">medium</span>
+        <time class="meta-time" data-iso="2026-12-07T06:18:27-05:00" title="7 December 2026, 05:18">7 December 2026, 05:18</time>
+      </div>
+      <h3 class="card-title">NRG Energy discloses data breach exposing customer information</h3>
+      <p class="card-summary">Fortune 500 company NRG Energy has disclosed a data breach after attackers stole the personal information of an unknown number of customers. [...]</p>
+      <div class="card-bottom">
+        <div class="card-hints">
+<span class="sec-hint">Impact</span>        </div>
+        <div class="card-tags">
+          <span class="ttag">breach</span>
+        </div>
+      </div>
+      <span class="card-source">BleepingComputer</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/575af5b42a1e1f31.html" class="detail-read">Read full analysis →</a>
+        <a href="https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
       </div>
     </div>
   </div>

@@ -78,9 +78,9 @@
         <button class="filter-btn" data-filter-group="tag" data-filter-value="malware">malware</button>
         <button class="filter-btn" data-filter-group="tag" data-filter-value="vulnerability">vulnerability</button>
         <button class="filter-btn" data-filter-group="tag" data-filter-value="cve">cve</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="breach">breach</button>
         <button class="filter-btn" data-filter-group="tag" data-filter-value="phishing">phishing</button>
         <button class="filter-btn" data-filter-group="tag" data-filter-value="exploit">exploit</button>
+        <button class="filter-btn" data-filter-group="tag" data-filter-value="breach">breach</button>
         <button class="filter-btn" data-filter-group="tag" data-filter-value="patch">patch</button>
       </div>
     </div>
@@ -701,35 +701,44 @@
       </div>
     </div>
   </div>
-  <div class="article-card card--medium"
-       data-tags="breach,malware"
+  <div class="article-card card--low"
+       data-tags="cve,exploit,malware,phishing,vulnerability"
        data-vendors=""
-       data-severity="medium"
-       data-title="hackers breach canada&#39;s military export permit system in suspected ai-assisted attack"
-       data-id="0e9449e9e13281a3"
-       data-published="2026-12-01T11:56:48+05:30"
+       data-severity="low"
+       data-title="offis dcmtk (dicom toolkit) (update a)"
+       data-id="f73293c892e79007"
+       data-published="2026-12-01T12:00:00+00:00"
        data-action="">
     <div class="card-body">
       <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-01T11:56:48+05:30" title="1 December 2026, 00:26">1 December 2026, 00:26</time>
+        <span class="sev-badge sev-low">low</span>
+        <time class="meta-time" data-iso="2026-12-01T12:00:00+00:00" title="1 December 2026, 06:00">1 December 2026, 06:00</time>
       </div>
-      <h3 class="card-title">Hackers Breach Canada&#39;s Military Export Permit System in Suspected AI-Assisted Attack</h3>
-      <p class="card-summary">A breach of Canada&#39;s online system for military and strategic export permits was uncovered last Wednesday, during weeks of unauthorized activity on federal networks that the government suspects involved AI-enabled tools.</p>
+      <h3 class="card-title">OFFIS DCMTK (DICOM Toolkit) (Update A)</h3>
+      <p class="card-summary">View CSAF</p>
       <div class="card-bottom">
         <div class="card-hints">
-        </div>
+<span class="sec-hint">Mitigation</span>        </div>
         <div class="card-tags">
-          <span class="ttag">breach</span>
+          <span class="ttag">cve</span>
+          <span class="ttag">exploit</span>
           <span class="ttag">malware</span>
+          <span class="ttag">phishing</span>
         </div>
       </div>
-      <span class="card-source">The Hacker News</span>
+      <span class="card-source">CISA Alerts</span>
     </div>
     <div class="card-detail" aria-hidden="true">
+      <div class="detail-text"><p>View CSAF</p>
+<p>Summary   Successful exploitation of these vulnerabilities could allow an attacker to make unauthorized changes, which would impact the integrity and availability of the product. The following versions of OFFIS DCMTK (DICOM Toolkit) (Update A) are affected:</p>
+<p>Toolkit &gt;=3.5.4|&lt;=3.7.0 (CVE-2026-125130, CVE-2026-126500)</p>
+<p>CVSS   Vendor   Equipment           v3 9.1   OFFIS DCMTK   Toolkit               2 Vulnerabilities           Missing Authorization, Partial String Comparison           Background     Critical Infrastructure Sectors: Healthcare and Public Health</p>
+<p>Countries/Areas Deployed: Worldwide</p>
+<p>Company Headquarters Location: Germany</p>
+<p>Vulnerabilities   Expand All +     CVE-2026-125130   An unauthenticated attacker could delete stored objects from a read-only storage area and insert different objects in their place.</p></div>
       <div class="detail-links">
-        <a href="../articles/0e9449e9e13281a3.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+        <a href="../articles/f73293c892e79007.html" class="detail-read">Read full analysis →</a>
+        <a href="https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-02" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
       </div>
     </div>
   </div>

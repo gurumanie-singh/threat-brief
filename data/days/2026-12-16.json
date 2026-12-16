@@ -1,0 +1,45 @@
+[
+  {
+    "id": "08e7b48aeefc3eea",
+    "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+    "source": "Krebs on Security",
+    "link": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+    "published": "2026-12-16T03:00:29+00:00",
+    "fetched_at": "2026-12-16T03:27:16.742149+00:00",
+    "summary": "The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent weeks. Security experts warn these attack platforms help to streamline and speed up intrusions, and that cybercriminals are finding rampant success with them not by exploiting novel zero-day vulnerabilities but...",
+    "tags": [
+      "apt",
+      "breach",
+      "cve",
+      "exploit",
+      "malware",
+      "patch",
+      "vulnerability",
+      "zero-day"
+    ],
+    "day": "2026-12-16",
+    "cves": [
+      "CVE-2026-142748"
+    ],
+    "cvss": null,
+    "severity": "critical",
+    "vendors": [
+      "AWS",
+      "Microsoft"
+    ],
+    "action_required": false,
+    "card_summary": "The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent weeks. Security experts warn these attack platforms help to…",
+    "quick_take": "",
+    "sections": {
+      "overview": "The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent weeks. Security experts warn these attack platforms help to streamline and speed up intrusions, and that cybercriminals are finding rampant success with them not by exploiting novel zero-day vulnerabilities but...",
+      "technical": "On December 11, the security firm Infrawatch described how a Chinese-speaking threat actor using ARTEX planted working backdoor web shells on 81 U.S. government servers, granting the attackers remote control over these servers in under 13 hours by exploiting a vulnerability ( CVE-2026-142748 ) that Microsoft had just patched 24 hours earlier. This rather noisy activity can include exploiting unpatched systems, brute-force password spraying attacks to break into online accounts, and poring over all public code commits made by employees at the targeted app, website or network in the hunt for leaked API keys. Security experts warn these attack platforms help to streamline and speed up intrusions, and that cybercriminals are finding rampant success with them not by exploiting novel zero-day vulnerabilities but by rapidly pinpointing where organizations have buried their infosec skeletons. Tech debt often flows from a failure to revisit critical security assumptions made eons ago in Internet time, such as the amount of resources an attacker would likely need to exploit security gaps, or the likelihood of certain types of cyberattacks.\n\nReferenced vulnerabilities: CVE-2026-142748.",
+      "impact": "Several months of non-stop tech outages, global patch emergencies, breaches and disruptions at banks, airlines and other critical infrastructure providers have left many consumers shaken and feeling powerless. Experts say ARTEX and its ilk work by rapidly finding and chaining together multiple low-level misconfigurations, vulnerabilities, and exposed credentials to gain administrative control over a target. We can see this information sharing process in action in the screenshot below, with the blue rectangles representing facts about the target that the platform s agents were able to uncover in their quest to reach their goal which in this case was to steal payment card data from a financial services company based in Singapore.\n\nAssessed severity: CRITICAL.",
+      "mitigation": "The Internet infrastructure monitoring firm Censys reports that it found nearly 1.5 million Internet-facing Microsoft servers vulnerable to this attack, and that only a low single-digit percentage of servers reporting identifiable build numbers showed a patched build the day after Microsoft released a security update for the flaw. These agentic attack platforms also increasingly are being used to exploit newly patched security vulnerabilities, and they are massively shortening the window of time that organizations have to apply critical security updates before those flaws are exploited widely. Krebs said many organizations that have suffered intrusions at the hands of ARTEX probably don t know it yet, and that detecting ARTEX attacks has less to do with looking for the usual indicators of compromise like known malicious Internet addresses and hostnames.\n\n “You re looking for behavior, not indicators, he said. Across every incident the SOC has handled that we have assessed to be linked to an agentic offensive framework, what sticks out is the sheer breadth of commands and the extremely fast pacing of the incident, the Huntress report observed, noting that organizations should be looking for account activity spikes, disabled security tools, and unusual outbound traffic that may indicate exploitation or data exfiltration.",
+      "context": "This story is part of the recurring zero-day pattern where exploitation pressure is highest before broad patch adoption.\n\nThis fits the broader data-exposure trend where follow-on abuse of leaked information is common."
+    },
+    "email_summary": "The recent proliferation of easy to use AI-based cyberattack platforms has unleashed a torrent of data breaches and tech outages across corporate America and the U.S. government in recent weeks. Tracked as CVE-2026-142748. Severity is rated critical.",
+    "content_model_version": 2,
+    "related_sources": [],
+    "highlighted": false
+  }
+]

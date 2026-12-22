@@ -27,10 +27,19 @@
   <div class="brief-header">
     <div class="brief-primary">
       <h1 class="brief-title">22 December 2026</h1>
-      <span class="brief-sub">2 articles</span>
+      <span class="brief-sub">5 articles</span>
     </div>
   </div>
 
+  <div class="summary-strip">
+    <div class="strip-section">
+      <span class="strip-label">Situation</span>
+      <ul class="strip-bullets">
+        <li>1 high-severity advisory published today</li>
+        <li>Ivanti, Microsoft ecosystems affected by multiple advisories</li>
+      </ul>
+    </div>
+  </div>
 
   <div class="controls-bar" id="controlsBar">
     <div class="search-wrap">
@@ -39,6 +48,7 @@
       <button class="search-clear" id="searchClear" aria-label="Clear search">×</button>
     </div>
     <div class="quick-filters" id="quickFilters">
+      <button class="qf-btn qf-high" data-filter-group="severity" data-filter-value="high">high</button>
       <button class="qf-btn qf-medium" data-filter-group="severity" data-filter-value="medium">medium</button>
       <button class="qf-btn qf-low" data-filter-group="severity" data-filter-value="low">low</button>
       <button class="qf-btn qf-more" id="moreFiltersBtn" aria-expanded="false">
@@ -56,11 +66,116 @@
       <div class="adv-pills">
         <button class="filter-btn" data-filter-group="vendor" data-filter-value="Ivanti">Ivanti</button>
         <button class="filter-btn" data-filter-group="vendor" data-filter-value="Microsoft">Microsoft</button>
+        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Apple">Apple</button>
         <button class="filter-btn" data-filter-group="vendor" data-filter-value="Google">Google</button>
+      </div>
+    </div>
+    <div class="adv-group">
+      <span class="adv-label">Threat Type</span>
+      <div class="adv-pills">
+        <button class="filter-btn" data-filter-group="tag" data-filter-value="cve">cve</button>
+        <button class="filter-btn" data-filter-group="tag" data-filter-value="exploit">exploit</button>
+        <button class="filter-btn" data-filter-group="tag" data-filter-value="patch">patch</button>
+        <button class="filter-btn" data-filter-group="tag" data-filter-value="vulnerability">vulnerability</button>
+        <button class="filter-btn" data-filter-group="tag" data-filter-value="zero-day">zero-day</button>
+        <button class="filter-btn" data-filter-group="tag" data-filter-value="malware">malware</button>
       </div>
     </div>
   </div>
 
+  <div class="article-card card--high"
+       data-tags="cve,exploit,patch,vulnerability,zero-day"
+       data-vendors="Apple"
+       data-severity="high"
+       data-title="apple patches iphone zero-day vulnerability suspected of exploitation in targeted attacks"
+       data-id="d01f3303fbdb3dce"
+       data-published="2026-12-22T08:09:40+05:30"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-high">high</span>
+<span class="vtag">Apple</span>        <time class="meta-time" data-iso="2026-12-22T08:09:40+05:30" title="21 December 2026, 20:39">21 December 2026, 20:39</time>
+      </div>
+      <h3 class="card-title">Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks</h3>
+      <p class="card-summary">Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks.</p>
+      <div class="card-bottom">
+        <div class="card-hints">
+<span class="sec-hint">Impact</span>        </div>
+        <div class="card-tags">
+          <span class="ttag">cve</span>
+          <span class="ttag">exploit</span>
+          <span class="ttag">patch</span>
+          <span class="ttag">vulnerability</span>
+        </div>
+      </div>
+      <span class="card-source">The Hacker News</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/d01f3303fbdb3dce.html" class="detail-read">Read full analysis →</a>
+        <a href="https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="article-card card--medium"
+       data-tags="malware"
+       data-vendors="Ivanti,Microsoft"
+       data-severity="medium"
+       data-title="microsoft links ivanti credential abuse to suspected ai-assisted storm-3429 campaign"
+       data-id="f1895ff4247eaab4"
+       data-published="2026-12-22T07:58:11+05:30"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-medium">medium</span>
+<span class="vtag">Ivanti</span><span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-12-22T07:58:11+05:30" title="21 December 2026, 20:28">21 December 2026, 20:28</time>
+      </div>
+      <h3 class="card-title">Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign</h3>
+      <p class="card-summary">Microsoft on Monday disclosed details of an artificial intelligence (AI)-assisted campaign that has targeted Ivanti&#39;s service principals and application integrations created under Entra ID tenants since December 19, 2026.</p>
+      <div class="card-bottom">
+        <div class="card-tags">
+          <span class="ttag">malware</span>
+        </div>
+      </div>
+      <span class="card-source">The Hacker News</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/f1895ff4247eaab4.html" class="detail-read">Read full analysis →</a>
+        <a href="https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="article-card card--medium"
+       data-tags=""
+       data-vendors=""
+       data-severity="medium"
+       data-title="clickdimensions takes platform offline as hackers abuse app secrets across 18 tenants"
+       data-id="49139760ba84821c"
+       data-published="2026-12-22T07:56:28+05:30"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-medium">medium</span>
+        <time class="meta-time" data-iso="2026-12-22T07:56:28+05:30" title="21 December 2026, 20:26">21 December 2026, 20:26</time>
+      </div>
+      <h3 class="card-title">ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants</h3>
+      <p class="card-summary">Marketing automation platform Click (formerly ClickDimensions) has taken its service offline amid reports of &#34;unauthorized abuse&#34; of customer application secrets.</p>
+      <div class="card-bottom">
+        <div class="card-hints">
+<span class="sec-hint">Impact</span>        </div>
+        <div class="card-tags">
+        </div>
+      </div>
+      <span class="card-source">The Hacker News</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/49139760ba84821c.html" class="detail-read">Read full analysis →</a>
+        <a href="https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
   <div class="article-card card--low"
        data-tags=""
        data-vendors="Ivanti,Microsoft"

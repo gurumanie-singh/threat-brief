@@ -1,8 +1,23 @@
-name: Hourly Site Update
+name: Update site
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    # GitHub delays or skips scheduled runs when it is busy, and it is busiest
+    # on the hour, so this asks for a quieter minute. Expect several runs a day
+    # rather than exactly one an hour.
+    - cron: "17 * * * *"
+  push:
+    # Rebuild straight away when the site itself changes.
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "templates/**"
+      - "static/**"
+      - "reference/**"
+      - "data/import/**"
+      - "feeds.yaml"
+      - "requirements.txt"
+      - ".github/workflows/update-site.yml"
   workflow_dispatch: {}
 
 permissions:
@@ -15,33 +30,17 @@ concurrency:
 jobs:
   update-site:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 15
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: "pip"
+      - run: pip install -r requirements.txt
 
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Run hourly site update
+      - name: Fetch stories and rebuild the site
         run: python -m scripts.run_hourly
 
-      - name: Commit and push changes
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/ docs/
-          git rm --cached --ignore-unmatch data/articles.json 2>/dev/null || true
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-          else
-            git commit -m "chore: hourly update — $(date -u '+%Y-%m-%d %H:%M UTC')"
-            git pull --rebase || true
-            git push
-          fi
+      - name: Publish changes
+        run: bash .github/publish.sh "Update site"

@@ -80,3 +80,13 @@ def test_equipment_advisories_read_as_sentences(says, shown):
 def test_advice_names_the_product_only_when_the_headline_does(title, product):
     from scripts.enrich import _product_in_headline
     assert _product_in_headline(title) == product
+
+
+@pytest.mark.parametrize("text, device", [
+    ("Apple has released updates to fix a zero-day flaw exploited in attacks against iOS devices.", "an iPhone or iPad"),
+    ("Apple fixed a flaw in macOS that lets apps skip privacy checks.", "a Mac"),
+    ("Apple patched the flaw in iOS 26.5 and macOS 26.5.", "an iPhone, iPad or Mac"),
+])
+def test_apple_advice_names_the_device(text, device):
+    story = describe("Apple patches zero-day flaw exploited in attacks", text, "https://example.com/a", vendor_keywords={"Apple": ["Apple", "iOS"]})
+    assert story["todo"] == f"If you use {device}, install the latest update."

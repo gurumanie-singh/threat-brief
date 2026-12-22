@@ -243,11 +243,15 @@ def name_products(names: list[str]) -> str:
     return joined if all(name in _WHOLE_NAMES for name in names) else f"{joined} products"
 
 
-def _affected_products(title: str, facts: list[dict[str, Any]], vendors: list[str]) -> str:
+def _affected_products(title: str, facts: list[dict[str, Any]], vendors: list[str], text: str = "") -> str:
     """What a reader would recognise: "an iPhone or iPad", "Mitel MiCollab or Drupal Core"."""
     for pattern, name in _CONSUMER_PRODUCTS:
         if pattern.search(title):
             return name
+    if re.search(r"\bApple\b", title):  # "Apple patches zero-day": the text says for which device
+        phone, mac = (pattern.search(text) for pattern, _ in _CONSUMER_PRODUCTS[:2])
+        if phone or mac:
+            return "an iPhone, iPad or Mac" if phone and mac else "a Mac" if mac else "an iPhone or iPad"
     facts = facts_for_headline(title, facts)
 
     names: list[str] = []
@@ -364,11 +368,11 @@ def why_it_matters(
 
 def what_to_do(
     *, topic: str, title: str, fix: str, facts: list[dict[str, Any]], vendors: list[str],
-    people: tuple[int, str] | None, exposed: list[str], product: str = "",
+    people: tuple[int, str] | None, exposed: list[str], product: str = "", text: str = "",
 ) -> str:
     """One practical sentence, or "" when there is nothing honest to advise."""
     if topic == "flaws":
-        product = product or _affected_products(title, facts, vendors)
+        product = product or _affected_products(title, facts, vendors, text)
         if_used = f"If you use {product}, " if product else "If you use the affected software, "
         dues = sorted(
             f["kev"]["due"] for f in facts_for_headline(title, facts) if (f.get("kev") or {}).get("due")
@@ -477,7 +481,7 @@ def describe(
         ) if kind == "news" else [],
         "todo": what_to_do(
             topic=topic, title=title, fix=fix, facts=facts, vendors=vendors,
-            people=people, exposed=exposed, product=title if ics else "",
+            people=people, exposed=exposed, product=title if ics else "", text=body[:2000],
         ) if kind == "news" else "",
     }
 

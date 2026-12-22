@@ -158,3 +158,20 @@ def test_a_vendor_named_in_passing_does_not_lift_a_breach():
     passing = article("Acme data breach exposes staff files", text="A leaked copy of the Microsoft directory was posted online.")
     plain = article("Acme data breach exposes staff files", text="A leaked copy of the staff directory was posted online.")
     assert stories(passing)[0]["points"] == stories(plain)[0]["points"]
+
+
+def test_a_merged_story_leads_with_the_report_that_says_what_happened():
+    merged = stories(
+        article("Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack", source="SecurityWeek", hours_ago=3,
+                text="OpenAI’s new model assisted the investigation into CVE-2026-145459, a flaw that can lead to arbitrary code execution."),
+        article("Apple patches MobileBackup zero-day flaw exploited in attacks", hours_ago=2,
+                text="Apple has released security updates to fix a high-severity zero-day flaw exploited in targeted attacks against iOS devices."),
+        *[article(f"Firm {n * 7919} confirms data breach", hours_ago=n + 1) for n in range(12)],
+    )
+    apple = next(s for s in merged if "Apple" in s["title"])
+    assert len(apple["sources"]) == 2 and apple["summary"].startswith("Apple has released security updates")
+
+
+def test_the_same_fact_is_not_said_twice():
+    story = article("1 Million Email Addresses Exposed in Acme Data Breach", text="The leak contains email addresses.")
+    assert [fact["text"] for fact in story["why"]] == ["1 million email addresses affected."]

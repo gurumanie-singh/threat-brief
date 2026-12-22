@@ -167,8 +167,11 @@ def _jpcert_title(title: str) -> str:
 def _summary_from_facts(source: str, facts: list[dict[str, Any]]) -> str:
     """For alerts that arrive as a headline only."""
     scores = [f["score"] for f in facts if f.get("score") is not None]
-    if not scores:
+    if not facts:
         return f"{source} published this alert."
+    if not scores:
+        flaws, have = ("one flaw", "has") if len(facts) == 1 else (f"{len(facts)} flaws", "have")
+        return f"{source} published this alert about {flaws} that {have} no official severity score yet."
     if len(facts) == 1:
         return f"{source} published this alert. The flaw scores {scores[0]:g} out of 10."
     return f"{source} published this alert about {len(facts)} flaws. The most serious scores {max(scores):g} out of 10."
@@ -275,7 +278,24 @@ def _affected_products(title: str, facts: list[dict[str, Any]], vendors: list[st
                 return name_products([name]) if name in vendors else name
     in_title = [v for v in vendors if re.search(rf"(?<!\w){re.escape(v)}(?!\w)", title, re.I)]
     chosen = in_title if 1 <= len(in_title) <= 3 else vendors if len(vendors) == 1 else []
-    return name_products(chosen)
+    return name_products(chosen) or _product_in_headline(title)
+
+
+# "OpenWrt Patches 13-Year-Old ..." and "... Vulnerabilities in Movable Type".
+_MAKER = re.compile(
+    r"^([A-Z][\w.\-]*(?: [A-Z][\w.\-]*){0,2}) (?:(?i:patche[sd]|fixe[sd]|releases|resolves|ships|addresses|plugs|urges|tells))\b"
+)
+_FLAW_IN = re.compile(r"(?i:flaws?|vulnerabilit(?:y|ies)|bugs?|zero-days?) in ([A-Z][\w.\-]*(?: [A-Z][\w.\-]*){0,3})(?=$|[,:;(]| [a-z])")
+_NOT_A_MAKER = re.compile(r"^(?:CISA|FBI|NSA|NCSC|JPCERT|Researchers?|Hackers?|Attackers?|Experts?|Emergency|Critical|New|US|UK)\b", re.I)
+
+
+def _product_in_headline(title: str) -> str:
+    """The product a headline names outright, or "" when that takes guessing."""
+    for pattern in (_MAKER, _FLAW_IN):
+        match = pattern.search(title)
+        if match and not _NOT_A_MAKER.match(match.group(1)):
+            return match.group(1)
+    return ""
 
 
 _SEVERAL = re.compile(
@@ -331,6 +351,8 @@ def why_it_matters(
         if people:
             label = people[1]
             add("people", f"{label[0].upper()}{label[1:]} affected.")
+        # "1 million email addresses affected" already says what was exposed.
+        exposed = [kind for kind in exposed if not (people and kind in people[1])]
         if exposed:
             add("data", f"Exposed: {_join(exposed, 'and')}.")
         if topic == "attacks" and "spreads" in powers:
@@ -396,7 +418,7 @@ def describe(
     if _KEV_NOTICE.match(title):
         display_title = _kev_notice_title(title, facts)
     if "jpcert.or.jp/" in link:
-        display_title = _jpcert_title(title)
+        title = display_title = _jpcert_title(title)
         summary = summary or _summary_from_facts("Japan’s national response team", facts)
     kind = kind_of(display_title, summary)
     if kind == "news" and not mostly_english(title):

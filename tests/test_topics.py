@@ -16,6 +16,8 @@ from scripts.topics import kind_of, topic_for
     ("Hackers target Libyan state-owned telecom provider, disrupting government services", "The company is working to contain an attack.", "attacks"),
     ("Pig Butchering Scam Adds Mobile Malware to Steal Crypto, Keychains", "A cryptocurrency investment scam found new ways to steal funds.", "scams"),
     ("OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access", "It fixes a critical flaw.", "flaws"),
+    ("OpenAI warns GPT-6.2 Astra will hit usage limits 40% faster because it fixed a bug", "The bug discounted usage.", "research"),
+    ("Microsoft fixes Microsoft 365 bug blocking access to Office apps", "Customers could not open Office applications.", "research"),
 ])
 def test_topic(title, summary, topic):
     assert topic_for(title, summary) == topic
@@ -53,6 +55,7 @@ def test_an_alert_without_text_is_summed_up_from_official_scores():
     story = describe("Security Alert: Alert Regarding Vulnerabilities in Movable Type", "", JAPAN,
                      stored_cves=list(facts), vuln_facts=facts)
     assert story["summary"].endswith("about 2 flaws. The most serious scores 9.8 out of 10.")
+    assert story["todo"] == "If you use Movable Type, install the latest update."
 
 
 @pytest.mark.parametrize("says, shown", [
@@ -64,3 +67,16 @@ def test_equipment_advisories_read_as_sentences(says, shown):
     link = "https://www.cisa.gov/news-events/ics-advisories/icsa-26-1"
     story = describe("Acme PLC", f"Successful exploitation of this vulnerability could {says}.", link)
     assert story["summary"] == f"A flaw in Acme PLC {shown}"
+
+
+@pytest.mark.parametrize("title, product", [
+    ("OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access", "OpenWrt"),
+    ("FL Studio tells users 'please update' to fix code execution flaw", "FL Studio"),
+    ("JPCERT/CC Warns of Multiple Vulnerabilities in Movable Type", "Movable Type"),
+    ("CISA warns of critical unpatched flaw in Danfoss refrigeration controllers", "Danfoss"),
+    ("Hackers Exploit Critical Flaw to Hijack Routers", ""),
+    ("Researchers Fix Flaw Nobody Noticed", ""),
+])
+def test_advice_names_the_product_only_when_the_headline_does(title, product):
+    from scripts.enrich import _product_in_headline
+    assert _product_in_headline(title) == product

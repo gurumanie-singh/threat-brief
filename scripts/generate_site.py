@@ -86,23 +86,25 @@ def explain(text: str, terms: list[str], story_id: str) -> Markup:
     for term in terms:
         match = term_pattern(term).search(text or "")
         if match and not any(match.start() < end and start < match.end() for start, end, _ in spots):
-            spots.append((match.start(), match.end(), term))
+            whole = _FLAW_ID.match(text, match.start())  # "CVE-2026-1234", not just "CVE"
+            spots.append((match.start(), (whole or match).end(), term))
     pieces, position = [], 0
     for start, end, term in sorted(spots):
-        pieces.append(escape(text[position:start]))
+        pieces.append(headline(text[position:start]))
         pieces.append(Markup(
             '<button class="term" type="button" aria-expanded="false" aria-controls="notes-{}" data-term="{}">{}</button>'
-        ).format(story_id, term, text[start:end]))
+        ).format(story_id, term, headline(text[start:end])))
         position = end
-    pieces.append(escape((text or "")[position:]))
+    pieces.append(headline((text or "")[position:]))
     return Markup("").join(pieces)
 
 
+_FLAW_ID = re.compile(r"CVE-\d{4}-\d+")
 _KEEP_TOGETHER = re.compile(r"\b(?:(?:zero|0)-(?:day|click)s?|iOS \d[\d.]*|CVE-\d{4}-\d+|[\d,.]+ (?:million|billion))\b", re.I)
 
 
 def headline(text: str) -> Markup:
-    """Escape a headline and stop "zero-day" or "2 million" from splitting across lines."""
+    """Escape text and stop "zero-day" or "2 million" from splitting across lines."""
     pieces, position = [], 0
     for match in _KEEP_TOGETHER.finditer(text):
         pieces += [escape(text[position:match.start()]), Markup('<span class="nb">{}</span>').format(match.group(0))]

@@ -32,6 +32,7 @@ USER_AGENT = "threat-brief (+https://github.com/gurumanie-singh/threat-brief)"
 
 MAX_LOOKUPS_PER_RUN = 80
 RECHECK_AFTER = timedelta(hours=20)
+RECHECK_UNSCORED = timedelta(hours=3)  # scores often appear a few hours after the news
 
 
 def fetch_json(url: str, timeout: int = 20) -> Any:
@@ -115,8 +116,9 @@ def _needs_lookup(entry: dict[str, Any] | None, now: datetime) -> bool:
         return True
     if entry.get("score") is not None and entry.get("exploited"):
         return False
+    wait = RECHECK_UNSCORED if entry.get("score") is None else RECHECK_AFTER
     try:
-        return now - datetime.fromisoformat(entry["checked"]) > RECHECK_AFTER
+        return now - datetime.fromisoformat(entry["checked"]) > wait
     except ValueError:
         return True
 
@@ -126,11 +128,12 @@ def refresh(
     cache: dict[str, dict[str, Any]],
     *,
     now: datetime | None = None,
-    fetch: Callable[[str], Any] = fetch_json,
+    fetch: Callable[[str], Any] | None = None,
 ) -> dict[str, dict[str, Any]]:
-    """Return facts for the given CVEs, updating stale ones. Newest first."""
+    """Return facts for the given CVEs, updating stale ones in the order given."""
+    fetch = fetch or fetch_json
     now = now or datetime.now(timezone.utc)
-    wanted = sorted(set(cves), reverse=True)
+    wanted = list(dict.fromkeys(cves))
     facts = {cve: dict(cache.get(cve, {})) for cve in wanted}
 
     due = [cve for cve in wanted if _needs_lookup(facts[cve], now)][:MAX_LOOKUPS_PER_RUN]

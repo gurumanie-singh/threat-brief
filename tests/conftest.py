@@ -44,6 +44,5 @@ def workspace(tmp_path, monkeypatch):
         raise OSError("no network in tests")
 
     monkeypatch.setattr(vulns, "fetch_json", offline)
-    monkeypatch.setattr(vulns.refresh, "__kwdefaults__", {**vulns.refresh.__kwdefaults__, "fetch": offline})
     monkeypatch.setattr(fetch_feeds.feedparser, "parse", offline)
     return tmp_path

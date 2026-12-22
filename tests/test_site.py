@@ -121,3 +121,8 @@ def test_the_site_builds_with_no_stories(workspace):
     docs = workspace / "docs"
     generate_site.generate_site(now=NOW, docs=docs)
     assert "No stories yet" in read(docs / "index.html")
+
+
+def test_a_flaw_id_stays_in_one_piece():
+    marked = str(generate_site.explain("Tracked as CVE-2026-145459, it <b>runs</b> code.", ["CVE"], "abc"))
+    assert '<span class="nb">CVE-2026-145459</span></button>' in marked and "&lt;b&gt;" in marked

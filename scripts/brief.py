@@ -270,9 +270,16 @@ def _headline_difficulty(story: dict[str, Any]) -> float:
     return len(title) / 25 + 1.5 * len(_ACRONYM.findall(title)) + (3 if len(story["summary"]) < 60 else 0)
 
 
+def _off_topic(story: dict[str, Any], group: list[dict[str, Any]]) -> float:
+    """How far a summary strays from what the headlines agree on: 0 (not at all) to 1."""
+    counts = Counter(word for report in group for word in set(_tokens(report["title"])))
+    agreed = {word for word, count in counts.items() if count > 1 and count * 2 >= len(group)}
+    return 1 - len(agreed & set(_tokens(story["summary"]))) / len(agreed) if agreed else 0.0
+
+
 def merge_reports(group: list[dict[str, Any]], context: dict[str, Any]) -> dict[str, Any]:
     """One story from one or more reports, keeping every source."""
-    lead = min(group, key=_headline_difficulty)
+    lead = min(group, key=lambda report: _headline_difficulty(report) + 3 * _off_topic(report, group))
     others = [report for report in group if report is not lead]
     if others:
         combined = "\n\n".join([lead["text"]] + [f"{r['raw_title']}.\n\n{r['text']}" for r in others])

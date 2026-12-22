@@ -139,7 +139,9 @@ def process(incoming: list[dict[str, Any]] | None = None, now: datetime | None =
     records, new = merge(records, [r for r in incoming if r["published"] >= oldest])
     records = [r for r in records if r["published"] >= oldest]
 
-    facts = vulns.refresh({c for r in records for c in r["cves"]}, vulns.load_cache(VULNS_FILE), now=now)
+    # Newest stories first, so the front page is complete even when there is a backlog.
+    newest_first = sorted(records, key=lambda r: r["published"], reverse=True)
+    facts = vulns.refresh([c for r in newest_first for c in r["cves"]], vulns.load_cache(VULNS_FILE), now=now)
     vulns.save_cache(VULNS_FILE, facts)
 
     def score(record: dict[str, Any]) -> tuple[float, str]:

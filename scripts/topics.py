@@ -55,6 +55,14 @@ _CHARGES = re.compile(
 )
 
 
+# Without one of these, a fixed "bug" is an outage or a glitch, not a security flaw.
+_SECURITY = re.compile(
+    r"attack|exploit|hack|vulnerab|secur|cve-|leak|zero[- ]?day|0[- ]?day|code execution|malicious|\brce\b|bypass|"
+    r"unauthori[sz]ed|privilege|crypto|critical|\bflaw",
+    re.I,
+)
+
+
 def topic_for(title: str, summary: str, *, has_cve: bool = False, official_advisory: bool = False) -> str:
     """Pick the section a story belongs to. The headline counts three times."""
     if official_advisory:
@@ -79,6 +87,8 @@ def topic_for(title: str, summary: str, *, has_cve: bool = False, official_advis
         r"\b(?:arrest|sentenced|indict|charged|fined|settlement|seize|takedown|take down|court|police|accused|orders)", title, re.I
     ):
         scores["law"] += 9
+    if not has_cve and not _SECURITY.search(f"{title} {summary}"):
+        scores["flaws"] = 0
     best = max(scores, key=lambda key: scores[key])
     return best if scores[best] > 0 else "research"
 

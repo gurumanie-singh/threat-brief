@@ -125,11 +125,12 @@ def main() -> None:
     for feed in load_feeds_config()["feeds"]:
         print()
         records = sorted(fetch_feed(feed, fetched), key=lambda r: r["published"], reverse=True)
-        for record in records[:8]:
+        for record in records[:10]:
             story = describe(record["title"], record["text"], record["link"], stored_cves=record["cves"])
             section = story["topic"] if story["kind"] == "news" else f"{story['kind']}, left out"
             print(f"  {record['published'][:16].replace('T', ' ')}  {story['title']}  ({section})")
             print(f"      {story['summary'] or 'No summary in the feed'}")
+            print(f"      {record['link']}")
 
 
 if __name__ == "__main__":

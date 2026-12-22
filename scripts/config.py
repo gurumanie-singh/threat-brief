@@ -1,84 +1,68 @@
-"""Central configuration loaded from feeds.yaml and environment variables."""
+"""Paths, settings from feeds.yaml, and email details from the environment."""
 
 from __future__ import annotations
 
 import os
-import logging
 from pathlib import Path
 from typing import Any
 
 import yaml
 
-logger = logging.getLogger(__name__)
-
 ROOT_DIR = Path(__file__).resolve().parent.parent
 FEEDS_FILE = ROOT_DIR / "feeds.yaml"
 DATA_DIR = ROOT_DIR / "data"
 DAYS_DIR = DATA_DIR / "days"
+IMPORT_DIR = DATA_DIR / "import"
 STATE_FILE = DATA_DIR / "state.json"
+VULNS_FILE = DATA_DIR / "vulns.json"
+REFERENCE_DIR = ROOT_DIR / "reference"
 TEMPLATES_DIR = ROOT_DIR / "templates"
 DOCS_DIR = ROOT_DIR / "docs"
 
-# Legacy path — used only for one-time migration
-_LEGACY_ARTICLES_FILE = DATA_DIR / "articles.json"
-
-SMTP_HOST = os.getenv("SMTP_HOST", "").strip() or "smtp.gmail.com"
-try:
-    SMTP_PORT = int(os.getenv("SMTP_PORT", "").strip() or "587")
-except ValueError:
-    SMTP_PORT = 587
-EMAIL_SENDER = os.getenv("EMAIL_SENDER", "").strip()
-EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD", "")
-EMAIL_RECEIVER = os.getenv("EMAIL_RECEIVER", "").strip()
+DEFAULT_SETTINGS: dict[str, Any] = {
+    "timezone": "UTC",
+    "brief_minutes": 10,
+    "max_retention_days": 30,
+    "max_articles_per_day": 80,
+    "site_title": "Threat Brief",
+    "site_description": "The day's cybersecurity news in plain English.",
+    "site_base_url": "",
+}
 
 
 def load_feeds_config() -> dict[str, Any]:
     if not FEEDS_FILE.exists():
         raise FileNotFoundError(f"Feed config not found: {FEEDS_FILE}")
-    with open(FEEDS_FILE, "r", encoding="utf-8") as fh:
-        config = yaml.safe_load(fh)
-    if not config or "feeds" not in config:
-        raise ValueError("feeds.yaml must contain a 'feeds' key")
-    feeds = config["feeds"]
-    if not isinstance(feeds, list) or len(feeds) == 0:
-        raise ValueError("feeds.yaml 'feeds' must be a non-empty list")
+    with open(FEEDS_FILE, encoding="utf-8") as handle:
+        config = yaml.safe_load(handle)
+    feeds = (config or {}).get("feeds")
+    if not isinstance(feeds, list) or not feeds:
+        raise ValueError("feeds.yaml needs a non-empty 'feeds' list")
     for feed in feeds:
-        if "url" not in feed or "name" not in feed:
-            raise ValueError(f"Each feed entry needs 'name' and 'url': {feed}")
+        if not feed.get("url") or not feed.get("name"):
+            raise ValueError(f"Each feed needs a 'name' and a 'url': {feed}")
     return config
 
 
 def get_settings(config: dict[str, Any] | None = None) -> dict[str, Any]:
-    defaults = {
-        "timezone": "UTC",
-        "active_days": 7,
-        "max_retention_days": 30,
-        "max_articles_per_day": 20,
-        "max_articles_per_page": 30,
-        "email_max_articles": 15,
-        "site_title": "Threat Brief",
-        "site_description": "Daily cybersecurity intelligence briefing",
-        "site_base_url": "",
+    config = config or load_feeds_config()
+    settings = {**DEFAULT_SETTINGS, **(config.get("settings") or {})}
+    settings["site_base_url"] = str(settings["site_base_url"] or "").rstrip("/")
+    return settings
+
+
+def email_settings() -> dict[str, Any]:
+    """Email details, read when needed so tests and local runs can change them."""
+    port = os.getenv("SMTP_PORT", "").strip()
+    return {
+        "sender": os.getenv("EMAIL_SENDER", "").strip(),
+        "password": os.getenv("EMAIL_PASSWORD", ""),
+        "receiver": os.getenv("EMAIL_RECEIVER", "").strip(),
+        "host": os.getenv("SMTP_HOST", "").strip() or "smtp.gmail.com",
+        "port": int(port) if port.isdigit() else 587,
     }
-    if config is None:
-        config = load_feeds_config()
-    settings = config.get("settings", {})
-    return {**defaults, **(settings or {})}
 
 
-def get_tag_keywords(config: dict[str, Any] | None = None) -> dict[str, list[str]]:
-    if config is None:
-        config = load_feeds_config()
-    return config.get("tag_keywords", {})
-
-
-def get_vendor_keywords(config: dict[str, Any] | None = None) -> dict[str, list[str]]:
-    if config is None:
-        config = load_feeds_config()
-    return config.get("vendor_keywords", {})
-
-
-def get_personalization(config: dict[str, Any] | None = None) -> dict[str, Any]:
-    if config is None:
-        config = load_feeds_config()
-    return config.get("personalization", {})
+def email_is_set_up() -> bool:
+    details = email_settings()
+    return bool(details["sender"] and details["password"] and details["receiver"])

@@ -1,0 +1,135 @@
+# Places the brief can recognise in a story, and where to light them on the globe.
+#
+#   CODE: {name: shown to readers, at: [latitude, longitude], words: [exact spellings]}
+#
+# Words match whole and case-sensitively, so "Polish" is a nationality and
+# "polish" is not. Names that are also common words or US states (Georgia,
+# Jordan, Chad) are left out on purpose; their nationalities still work.
+
+US: {name: United States, at: [39.5, -98.0], words: [United States, U.S., US, USA, America, American, Americans, Washington, FBI, CISA, NSA, FTC, FCC, NIST, Pentagon, White House, Justice Department, Department of Justice, DOJ, Homeland Security, California, Texas, Florida, New York]}
+CA: {name: Canada, at: [56.0, -100.0], words: [Canada, Canadian, Canadians, Ottawa, Toronto]}
+MX: {name: Mexico, at: [23.6, -102.5], words: [Mexico, Mexican, Mexicans]}
+GT: {name: Guatemala, at: [15.7, -90.2], words: [Guatemala, Guatemalan]}
+CR: {name: Costa Rica, at: [9.7, -84.0], words: [Costa Rica, Costa Rican]}
+PA: {name: Panama, at: [8.5, -80.0], words: [Panama, Panamanian]}
+CU: {name: Cuba, at: [21.5, -78.0], words: [Cuba, Cuban]}
+DO: {name: Dominican Republic, at: [18.9, -70.5], words: [Dominican Republic]}
+CO: {name: Colombia, at: [4.0, -73.0], words: [Colombia, Colombian]}
+VE: {name: Venezuela, at: [7.0, -66.0], words: [Venezuela, Venezuelan]}
+EC: {name: Ecuador, at: [-1.5, -78.5], words: [Ecuador, Ecuadorian]}
+PE: {name: Peru, at: [-9.5, -75.0], words: [Peru, Peruvian]}
+BR: {name: Brazil, at: [-10.0, -53.0], words: [Brazil, Brazilian, Brazilians]}
+CL: {name: Chile, at: [-33.0, -71.0], words: [Chile, Chilean]}
+AR: {name: Argentina, at: [-35.0, -65.0], words: [Argentina, Argentine, Argentinian]}
+UY: {name: Uruguay, at: [-33.0, -56.0], words: [Uruguay, Uruguayan]}
+LATAM: {name: Latin America, at: [-8.0, -60.0], words: [Latin America, Latin American]}
+
+GB: {name: United Kingdom, at: [53.5, -1.8], words: [United Kingdom, U.K., UK, Britain, British, England, Scotland, Wales, London, NCSC]}
+IE: {name: Ireland, at: [53.2, -8.0], words: [Ireland, Irish, Dublin]}
+FR: {name: France, at: [46.6, 2.4], words: [France, French, Paris]}
+BE: {name: Belgium, at: [50.6, 4.6], words: [Belgium, Belgian]}
+NL: {name: Netherlands, at: [52.2, 5.4], words: [Netherlands, Dutch, Amsterdam, Rotterdam]}
+DE: {name: Germany, at: [51.1, 10.4], words: [Germany, German, Germans, Berlin]}
+CH: {name: Switzerland, at: [46.8, 8.2], words: [Switzerland, Swiss]}
+AT: {name: Austria, at: [47.6, 14.1], words: [Austria, Austrian, Vienna]}
+IT: {name: Italy, at: [42.8, 12.6], words: [Italy, Italian, Italians, Rome]}
+ES: {name: Spain, at: [40.2, -3.6], words: [Spain, Spanish, Madrid, Barcelona]}
+PT: {name: Portugal, at: [39.6, -8.0], words: [Portugal, Portuguese, Lisbon]}
+DK: {name: Denmark, at: [56.0, 9.5], words: [Denmark, Danish]}
+"NO": {name: Norway, at: [61.5, 9.0], words: [Norway, Norwegian]}
+SE: {name: Sweden, at: [62.0, 15.0], words: [Sweden, Swedish, Stockholm]}
+FI: {name: Finland, at: [63.0, 26.0], words: [Finland, Finnish, Helsinki]}
+IS: {name: Iceland, at: [64.9, -18.5], words: [Iceland, Icelandic]}
+EE: {name: Estonia, at: [58.7, 25.5], words: [Estonia, Estonian]}
+LV: {name: Latvia, at: [56.9, 24.9], words: [Latvia, Latvian]}
+LT: {name: Lithuania, at: [55.3, 23.9], words: [Lithuania, Lithuanian]}
+PL: {name: Poland, at: [52.1, 19.4], words: [Poland, Polish, Warsaw]}
+CZ: {name: Czech Republic, at: [49.8, 15.4], words: [Czech Republic, Czechia, Czech, Prague]}
+SK: {name: Slovakia, at: [48.7, 19.6], words: [Slovakia, Slovak]}
+HU: {name: Hungary, at: [47.2, 19.4], words: [Hungary, Hungarian, Budapest]}
+RO: {name: Romania, at: [45.9, 25.0], words: [Romania, Romanian]}
+BG: {name: Bulgaria, at: [42.7, 25.4], words: [Bulgaria, Bulgarian]}
+MD: {name: Moldova, at: [47.2, 28.5], words: [Moldova, Moldovan]}
+RS: {name: Serbia, at: [44.2, 20.8], words: [Serbia, Serbian]}
+HR: {name: Croatia, at: [45.2, 15.5], words: [Croatia, Croatian]}
+SI: {name: Slovenia, at: [46.1, 14.8], words: [Slovenia, Slovenian]}
+BA: {name: Bosnia and Herzegovina, at: [44.2, 17.8], words: [Bosnia, Bosnian]}
+AL: {name: Albania, at: [41.1, 20.0], words: [Albania, Albanian]}
+MK: {name: North Macedonia, at: [41.6, 21.7], words: [North Macedonia, Macedonian]}
+GR: {name: Greece, at: [39.0, 22.5], words: [Greece, Greek, Athens]}
+CY: {name: Cyprus, at: [35.0, 33.2], words: [Cyprus, Cypriot]}
+MT: {name: Malta, at: [35.9, 14.4], words: [Malta, Maltese]}
+UA: {name: Ukraine, at: [49.0, 31.5], words: [Ukraine, Ukrainian, Ukrainians, Kyiv]}
+BY: {name: Belarus, at: [53.5, 28.0], words: [Belarus, Belarusian]}
+RU: {name: Russia, at: [58.0, 60.0], words: [Russia, Russian, Russians, Moscow, Kremlin]}
+EU: {name: Europe, at: [50.0, 9.0], words: [European Union, EU, Europe, European, Europeans, European Commission, Europol, Brussels]}
+
+TR: {name: Turkey, at: [39.0, 35.2], words: [Turkey, Türkiye, Turkish, Istanbul]}
+GE: {name: Georgia, at: [42.0, 43.5], words: [Tbilisi, Georgian]}
+AM: {name: Armenia, at: [40.2, 44.9], words: [Armenia, Armenian]}
+AZ: {name: Azerbaijan, at: [40.3, 47.7], words: [Azerbaijan, Azerbaijani]}
+IL: {name: Israel, at: [31.4, 35.0], words: [Israel, Israeli, Israelis, Tel Aviv]}
+PS: {name: Palestinian territories, at: [31.9, 35.2], words: [Palestinian, Palestinians, Gaza, West Bank]}
+LB: {name: Lebanon, at: [33.9, 35.9], words: [Lebanon, Lebanese, Hezbollah]}
+SY: {name: Syria, at: [35.0, 38.5], words: [Syria, Syrian]}
+JO: {name: Jordan, at: [31.2, 36.5], words: [Jordanian, Amman]}
+IQ: {name: Iraq, at: [33.1, 43.8], words: [Iraq, Iraqi]}
+IR: {name: Iran, at: [32.5, 54.3], words: [Iran, Iranian, Iranians, Tehran]}
+SA: {name: Saudi Arabia, at: [24.0, 45.0], words: [Saudi Arabia, Saudi, Saudis]}
+AE: {name: United Arab Emirates, at: [24.0, 54.0], words: [United Arab Emirates, UAE, U.A.E., Emirati, Dubai, Abu Dhabi]}
+QA: {name: Qatar, at: [25.3, 51.2], words: [Qatar, Qatari]}
+KW: {name: Kuwait, at: [29.3, 47.6], words: [Kuwait, Kuwaiti]}
+OM: {name: Oman, at: [21.0, 57.0], words: [Oman, Omani]}
+BH: {name: Bahrain, at: [26.0, 50.5], words: [Bahrain, Bahraini]}
+YE: {name: Yemen, at: [15.6, 47.6], words: [Yemen, Yemeni, Houthi]}
+
+EG: {name: Egypt, at: [26.6, 30.0], words: [Egypt, Egyptian, Cairo]}
+LY: {name: Libya, at: [27.0, 17.0], words: [Libya, Libyan]}
+TN: {name: Tunisia, at: [34.1, 9.6], words: [Tunisia, Tunisian]}
+DZ: {name: Algeria, at: [28.0, 2.6], words: [Algeria, Algerian]}
+MA: {name: Morocco, at: [31.8, -7.0], words: [Morocco, Moroccan]}
+SN: {name: Senegal, at: [14.4, -14.5], words: [Senegal, Senegalese]}
+CI: {name: Ivory Coast, at: [7.6, -5.6], words: [Ivory Coast, Ivorian]}
+GH: {name: Ghana, at: [7.9, -1.2], words: [Ghana, Ghanaian]}
+NG: {name: Nigeria, at: [9.6, 8.1], words: [Nigeria, Nigerian, Nigerians, Lagos]}
+CM: {name: Cameroon, at: [5.7, 12.7], words: [Cameroon, Cameroonian]}
+CD: {name: DR Congo, at: [-2.9, 23.6], words: [Congo, Congolese]}
+ET: {name: Ethiopia, at: [8.6, 39.6], words: [Ethiopia, Ethiopian]}
+KE: {name: Kenya, at: [0.5, 37.9], words: [Kenya, Kenyan, Nairobi]}
+UG: {name: Uganda, at: [1.3, 32.3], words: [Uganda, Ugandan]}
+TZ: {name: Tanzania, at: [-6.3, 34.8], words: [Tanzania, Tanzanian]}
+RW: {name: Rwanda, at: [-2.0, 29.9], words: [Rwanda, Rwandan]}
+AO: {name: Angola, at: [-12.3, 17.5], words: [Angola, Angolan]}
+ZM: {name: Zambia, at: [-13.5, 27.8], words: [Zambia, Zambian]}
+ZW: {name: Zimbabwe, at: [-19.0, 29.9], words: [Zimbabwe, Zimbabwean]}
+ZA: {name: South Africa, at: [-29.0, 25.1], words: [South Africa, South African, Johannesburg, Cape Town]}
+AF-REGION: {name: Africa, at: [2.0, 21.0], words: [Africa, African]}
+
+KZ: {name: Kazakhstan, at: [48.2, 67.3], words: [Kazakhstan, Kazakh]}
+UZ: {name: Uzbekistan, at: [41.8, 63.1], words: [Uzbekistan, Uzbek]}
+KG: {name: Kyrgyzstan, at: [41.5, 74.6], words: [Kyrgyzstan, Kyrgyz]}
+TJ: {name: Tajikistan, at: [38.5, 71.0], words: [Tajikistan, Tajik]}
+AF: {name: Afghanistan, at: [33.8, 66.0], words: [Afghanistan, Afghan, Taliban]}
+PK: {name: Pakistan, at: [30.0, 69.4], words: [Pakistan, Pakistani, Karachi, Islamabad]}
+IN: {name: India, at: [22.9, 79.6], words: [India, Indian, Indians, New Delhi, Delhi, Mumbai, Bengaluru, CERT-In]}
+NP: {name: Nepal, at: [28.2, 84.0], words: [Nepal, Nepali, Nepalese]}
+BD: {name: Bangladesh, at: [23.9, 90.2], words: [Bangladesh, Bangladeshi]}
+LK: {name: Sri Lanka, at: [7.6, 80.7], words: [Sri Lanka, Sri Lankan]}
+CN: {name: China, at: [35.0, 103.0], words: [China, Chinese, Beijing, Shanghai]}
+HK: {name: Hong Kong, at: [22.4, 114.1], words: [Hong Kong]}
+TW: {name: Taiwan, at: [23.7, 121.0], words: [Taiwan, Taiwanese, Taipei]}
+MN: {name: Mongolia, at: [46.8, 103.1], words: [Mongolia, Mongolian]}
+KP: {name: North Korea, at: [40.2, 127.2], words: [North Korea, North Korean, North Koreans, DPRK, Pyongyang, Lazarus Group]}
+KR: {name: South Korea, at: [36.4, 127.8], words: [South Korea, South Korean, South Koreans, Seoul]}
+JP: {name: Japan, at: [36.5, 138.0], words: [Japan, Japanese, Tokyo, JPCERT]}
+MM: {name: Myanmar, at: [21.2, 96.5], words: [Myanmar, Burmese]}
+TH: {name: Thailand, at: [15.1, 101.0], words: [Thailand, Thai, Bangkok]}
+LA: {name: Laos, at: [18.5, 103.8], words: [Laos, Laotian]}
+KH: {name: Cambodia, at: [12.7, 104.9], words: [Cambodia, Cambodian]}
+VN: {name: Vietnam, at: [16.5, 107.0], words: [Vietnam, Vietnamese, Hanoi]}
+MY: {name: Malaysia, at: [3.8, 109.7], words: [Malaysia, Malaysian, Kuala Lumpur]}
+SG: {name: Singapore, at: [1.35, 103.8], words: [Singapore, Singaporean, Singaporeans]}
+ID: {name: Indonesia, at: [-2.2, 117.3], words: [Indonesia, Indonesian, Jakarta]}
+PH: {name: Philippines, at: [11.8, 122.9], words: [Philippines, Philippine, Filipino, Manila]}
+AU: {name: Australia, at: [-25.0, 134.0], words: [Australia, Australian, Australians, Sydney, Melbourne, Canberra]}
+NZ: {name: New Zealand, at: [-41.8, 172.0], words: [New Zealand]}

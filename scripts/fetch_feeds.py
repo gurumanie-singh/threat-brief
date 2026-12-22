@@ -1,153 +1,123 @@
-"""Fetch articles from configured RSS feeds with full content extraction."""
+"""Fetch every feed and turn each entry into one plain record."""
 
 from __future__ import annotations
 
+import calendar
 import logging
 import socket
 import sys
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 import feedparser
 
-_FEED_TIMEOUT_SECONDS = 30
-
-from scripts.config import load_feeds_config, get_tag_keywords, get_settings
-from scripts.utils import (
-    article_id,
-    is_safe_url,
-    parse_date,
-    strip_html,
-    strip_emoji,
-    truncate,
-    now_utc,
-)
+from scripts.config import load_feeds_config
+from scripts.severity import extract_cves
+from scripts.textclean import one_line, plain_text, shorten
+from scripts.utils import article_id, is_safe_url, now_utc, url_key, utc_string
 
 logger = logging.getLogger(__name__)
 
+USER_AGENT = "threat-brief/2.0 (+https://github.com/gurumanie-singh/threat-brief)"
+TIMEOUT_SECONDS = 30
 
-def _apply_tags(text: str, tag_keywords: dict[str, list[str]]) -> list[str]:
-    """Return matching tag names when any keyword appears in text."""
-    lower = text.lower()
-    return sorted({
-        tag for tag, keywords in tag_keywords.items()
-        if any(kw in lower for kw in keywords)
-    })
-
-
-def _extract_full_content(entry: Any) -> str:
-    """Pull the richest content available from a feedparser entry."""
-    if hasattr(entry, "content") and entry.content:
-        for c in entry.content:
-            if c.get("type", "") in ("text/html", "text/plain"):
-                return strip_emoji(strip_html(c.get("value", "")))
-        # Fall back to first content entry regardless of type
-        first_val = entry.content[0].get("value", "") if entry.content else ""
-        if first_val:
-            return strip_emoji(strip_html(first_val))
-
-    raw = entry.get("summary") or entry.get("description") or ""
-    return strip_emoji(strip_html(raw))
+# How much of a feed's own text to keep. News feeds get an excerpt; government
+# advisories are public documents and hold the details in the body.
+NEWS_CHARACTERS = 1200
+OFFICIAL_CHARACTERS = 9000
 
 
-def _parse_entry(
-    entry: Any, source_name: str, tag_keywords: dict[str, list[str]]
-) -> dict[str, Any] | None:
-    """Convert a single feedparser entry to our normalised schema."""
-    title = strip_emoji((entry.get("title") or "").strip())
+def _body(entry: Any) -> str:
+    """The fullest text the feed itself provides."""
+    candidates = [part.get("value", "") for part in entry.get("content") or []]
+    candidates.append(entry.get("summary") or entry.get("description") or "")
+    return max((plain_text(c) for c in candidates), key=len, default="")
+
+
+def _published(entry: Any, fetched: datetime) -> datetime:
+    """Publication time in UTC. feedparser has already applied the feed's own offset."""
+    parsed = entry.get("published_parsed") or entry.get("updated_parsed")
+    if not parsed:
+        return fetched
+    moment = datetime.fromtimestamp(calendar.timegm(parsed), tz=timezone.utc)
+    # A feed clock that runs fast must not pin a story to the top.
+    return fetched if moment > fetched + timedelta(minutes=5) else moment
+
+
+def parse_entry(entry: Any, feed: dict[str, Any], fetched: datetime) -> dict[str, Any] | None:
+    title = one_line(entry.get("title") or "")
     link = (entry.get("link") or "").strip()
-    if not title or not link:
+    if not title or not is_safe_url(link):
+        if title:
+            logger.warning("Skipped %r: unsafe or missing link", title[:60])
         return None
-    if not is_safe_url(link):
-        logger.warning("Rejected unsafe URL scheme in '%s': %s", title[:60], link[:80])
-        return None
-
-    full_content = _extract_full_content(entry)
-    summary = truncate(
-        full_content.split("\n")[0] if full_content else title,
-        400,
+    full_text = _body(entry)
+    official = bool(feed.get("official"))
+    limit = OFFICIAL_CHARACTERS if official else NEWS_CHARACTERS
+    text = full_text if len(full_text) <= limit else (
+        full_text[:limit].rsplit("\n", 1)[0] if official else shorten(full_text, limit)
     )
-
-    published_raw = entry.get("published") or entry.get("updated") or ""
-    published_dt = parse_date(published_raw)
-
-    searchable = f"{title} {full_content}"
-    tags = _apply_tags(searchable, tag_keywords)
-
     return {
         "id": article_id(title, link),
         "title": title,
-        "source": source_name,
+        "source": feed["name"],
         "link": link,
-        "published": published_dt.isoformat(),
-        "fetched_at": now_utc().isoformat(),
-        "summary": summary,
-        "full_content": full_content,
-        "tags": tags,
-        "day": published_dt.strftime("%Y-%m-%d"),
+        "published": utc_string(_published(entry, fetched)),
+        "fetched": utc_string(fetched),
+        "text": text,
+        # Taken from the full text, before it is shortened.
+        "cves": extract_cves(f"{title} {full_text}")[:60],
     }
 
 
-def fetch_all_feeds() -> list[dict[str, Any]]:
-    """Fetch every configured feed and return a flat list of articles."""
-    config = load_feeds_config()
-    tag_keywords = get_tag_keywords(config)
-    feeds = config["feeds"]
+def fetch_feed(feed: dict[str, Any], fetched: datetime) -> list[dict[str, Any]]:
+    previous = socket.getdefaulttimeout()
+    try:
+        socket.setdefaulttimeout(TIMEOUT_SECONDS)
+        parsed = feedparser.parse(feed["url"], agent=USER_AGENT)
+    except Exception as exc:
+        logger.error("%s: could not be fetched (%s)", feed["name"], exc)
+        return []
+    finally:
+        socket.setdefaulttimeout(previous)
 
-    articles: list[dict[str, Any]] = []
-    seen_ids: set[str] = set()
-
-    for feed_cfg in feeds:
-        name = feed_cfg["name"]
-        url = feed_cfg["url"]
-        logger.info("Fetching feed: %s (%s)", name, url)
-
-        prev_timeout = socket.getdefaulttimeout()
+    records = []
+    for entry in parsed.entries:
         try:
-            socket.setdefaulttimeout(_FEED_TIMEOUT_SECONDS)
-            parsed = feedparser.parse(url)
+            record = parse_entry(entry, feed, fetched)
         except Exception as exc:
-            logger.error("Failed to fetch %s: %s", name, exc)
+            logger.warning("%s: skipped a broken entry (%s)", feed["name"], exc)
             continue
-        finally:
-            socket.setdefaulttimeout(prev_timeout)
+        if record:
+            records.append(record)
 
-        if parsed.bozo and not parsed.entries:
-            logger.warning(
-                "Feed %s returned no entries (bozo: %s)", name, parsed.bozo_exception
-            )
-            continue
+    if records:
+        newest = max(r["published"] for r in records)
+        logger.info("%s: %d entries, newest %s", feed["name"], len(records), newest[:16].replace("T", " "))
+    else:
+        reason = getattr(parsed, "bozo_exception", "") or f"HTTP {parsed.get('status', '?')}"
+        logger.warning("%s: no entries (%s)", feed["name"], reason)
+    return records
 
-        count = 0
-        for entry in parsed.entries:
-            try:
-                article = _parse_entry(entry, name, tag_keywords)
-            except Exception as exc:
-                logger.warning("Skipping bad entry in %s: %s", name, exc)
-                continue
 
-            if article is None:
-                continue
-            if article["id"] in seen_ids:
-                continue
-
-            seen_ids.add(article["id"])
-            articles.append(article)
-            count += 1
-
-        logger.info("  → %d articles from %s", count, name)
-
-    articles.sort(key=lambda a: a["published"], reverse=True)
-    logger.info("Total fetched: %d unique articles", len(articles))
-    return articles
+def fetch_all_feeds(config: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+    """Every entry from every feed, newest first, one record per page."""
+    config = config or load_feeds_config()
+    fetched = now_utc().replace(microsecond=0)
+    by_page: dict[str, dict[str, Any]] = {}
+    for feed in config["feeds"]:
+        for record in fetch_feed(feed, fetched):
+            by_page.setdefault(url_key(record["link"]), record)
+    records = sorted(by_page.values(), key=lambda r: r["published"], reverse=True)
+    logger.info("Fetched %d entries from %d feeds", len(records), len(config["feeds"]))
+    return records
 
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    articles = fetch_all_feeds()
-    print(f"Fetched {len(articles)} articles")
-    for a in articles[:5]:
-        print(f"  [{a['day']}] {a['title'][:80]}")
+    for record in fetch_all_feeds()[:10]:
+        print(f"  {record['published']}  {record['source']:<18} {record['title'][:80]}")
 
 
 if __name__ == "__main__":
-    sys.exit(main() or 0)
+    sys.exit(main())

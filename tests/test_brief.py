@@ -126,3 +126,35 @@ def test_names_in_the_news_are_names():
     names = [n["name"] for n in names_in_the_news(groups, NOW - timedelta(days=7))]
     assert "ShinyHunters" in names
     assert not {"critical", "attack", "hackers", "breach"} & {n.lower() for n in names}
+
+
+# ── From the first live run with the new feeds, 22 December 2026 ──
+
+
+def test_accents_do_not_split_a_story():
+    merged = stories(
+        article("1 Million Email Addresses Exposed in Nestle Data Breach", source="SecurityWeek", hours_ago=2,
+                text="A leaked copy of Nestle’s Entra ID directory contains employee and guest information, including email addresses and names."),
+        article("Nestlé data breach exposed information of 1 million accounts", hours_ago=12,
+                text="Breach notification service Have I Been Pwned says attackers who breached the systems of Swiss food giant "
+                     "Nestlé stole the email addresses and other personal information of more than 1 million accounts."),
+        *[article(f"Firm {n * 7919} confirms data breach", hours_ago=n + 1) for n in range(12)],
+    )
+    assert len([s for s in merged if "nestl" in s["title"].lower()]) == 1
+
+
+def test_the_worst_critical_flaws_are_in_the_first_section():
+    brief = build_brief(stories(
+        article("OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access",
+                text="OpenWrt released version 25.12.7 this week to fix a critical flaw that lets anyone able to reach a router's "
+                     "web interface run commands as root without logging in, the project said."),
+        article("Acme confirms data breach"),
+    ), now=NOW)
+    assert [s["title"][:7] for s in brief.urgent] == ["OpenWrt"]
+    assert brief.headline == "One serious flaw needs a patch today."
+
+
+def test_a_vendor_named_in_passing_does_not_lift_a_breach():
+    passing = article("Acme data breach exposes staff files", text="A leaked copy of the Microsoft directory was posted online.")
+    plain = article("Acme data breach exposes staff files", text="A leaked copy of the staff directory was posted online.")
+    assert stories(passing)[0]["points"] == stories(plain)[0]["points"]

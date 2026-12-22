@@ -21,7 +21,7 @@ TOPICS: dict[str, str] = {
 
 _RULES: list[tuple[str, re.Pattern[str], int]] = [
     ("law", re.compile(
-        r"\b(?:arrest(?:s|ed)?|sentenced|indict(?:s|ed|ment)?|pleads?|pleaded|charged|extradit\w+|convicted|"
+        r"\b(?:arrest(?:s|ed)?|sentenced|indict(?:s|ed|ments?)?|unseal(?:s|ed)?|pleads?|pleaded|charged|extradit\w+|convicted|"
         r"prosecut\w+|on trial|lawsuit|sues?|sued|fine[sd]?|settle(?:s|ment)|sanction(?:s|ed)|court|judge|"
         r"seize[sd]?|takedown|takes? down|dismantl\w+|accused of|verdict|jail(?:ed)?|prison|bail|"
         r"regulat\w+|legislation|\bbill\b|\blaws?\b|\bban(?:s|ned)?\b|orders?|mandate[sd]?|FTC|Europol|Interpol)\b", re.I), 4),
@@ -42,8 +42,17 @@ _RULES: list[tuple[str, re.Pattern[str], int]] = [
         r"patch tuesday|sandbox[- ]escape|gain root)\b", re.I), 5),
     ("research", re.compile(
         r"\b(?:researchers?|study|report|survey|post-quantum|quantum|framework|predictions?|trends?|startup|"
-        r"acqui\w+|funding|raises|launch(?:es|ed)?|unveils?|tool|guidance|statement|settings?|feature)\b", re.I), 2),
+        r"acqui\w+|funding|raises|launch(?:es|ed)?|unveils?|tool|guidance|statement|settings?|feature|"
+        r"CEO|pricing|market|migration|roadmap|partnership|layoffs)\b", re.I), 2),
 ]
+
+# "US charges two suspected hackers" is a court case; "service charges" and "charges ahead" are not.
+_CHARGES = re.compile(
+    r"\b(?:US|U\.S\.|UK|U\.K\.|DOJ|FBI|feds?|police|prosecutors?|authorities|court|justice department)\b"
+    r"(?: \w+){0,2} (?:charges?|charging)\b|"
+    r"\bcharges (?:\w+ )?(?:suspected|alleged|former|suspects?|hackers?|men|man|woman)\b",
+    re.I,
+)
 
 
 def topic_for(title: str, summary: str, *, has_cve: bool = False, official_advisory: bool = False) -> str:
@@ -64,9 +73,11 @@ def topic_for(title: str, summary: str, *, has_cve: bool = False, official_advis
         r"attack|exploit|hack|vulnerab|security|cve-|leak", summary, re.I
     ):
         scores["flaws"] += 9  # "bug" alone is often just a glitch
-    if re.search(r"\bbreach|leak(?:s|ed)\b|security incident|offline\b", title, re.I):
+    if re.search(r"\bbreach(?:es|ed)?\b|\bleak(?:s|ed)\b|security incident|offline\b", title, re.I):
         scores["breaches"] += 9
-    if re.search(r"\b(?:arrest|sentenced|indict|charged|fined|settlement|seize|takedown|take down|court|police|accused|orders)", title, re.I):
+    if _CHARGES.search(title) or re.search(
+        r"\b(?:arrest|sentenced|indict|charged|fined|settlement|seize|takedown|take down|court|police|accused|orders)", title, re.I
+    ):
         scores["law"] += 9
     best = max(scores, key=lambda key: scores[key])
     return best if scores[best] > 0 else "research"
@@ -98,7 +109,7 @@ _COLUMN_TITLE = re.compile(
     re.I,
 )
 _COLUMN_TITLE_ANYWHERE = re.compile(
-    r"\bhere'?s (?:what|how|why)\b|\bwhat (?:to|you|cisos|leaders) (?:do|need|must|should|test)\b|\bcan afford to\b|"
+    r"^\d{4}: |\byear in review\b|\bthe year (?:of|that|in|\w+ \w+ed)\b|\bhere'?s (?:what|how|why)\b|\bwhat (?:to|you|cisos|leaders) (?:do|need|must|should|test)\b|\bcan afford to\b|"
     r"\bpredictions? for\b|\bbest practices\b|\bwake-up call\b|\bneeds? (?:more|five|better|\w+ deadlines)\b|"
     r"\bwho controls it\b|\blessons (?:from|learned)\b|\?$|"
     r"\bisn['’]t the\b|\bis your (?:largest|biggest)\b|\band your biggest risk\b|\bmaking margin calls\b|\bfront line of\b|"

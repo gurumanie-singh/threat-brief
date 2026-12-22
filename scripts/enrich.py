@@ -103,7 +103,8 @@ def terms_in(text: str, limit: int = 4) -> list[str]:
 
 _ICS_LINK = re.compile(r"cisa\.gov/news-events/ics(?:-medical)?-advisories/", re.I)
 _CONSEQUENCE = re.compile(
-    r"Successful exploitation of (?:this|these) vulnerabilit(?:y|ies) (?:could|may|might) (?:allow|result in|lead to|enable|cause) ([^.]{10,260})\.",
+    r"Successful exploitation of (?:this|these) vulnerabilit(?:y|ies) (?:could|may|might) "
+    r"(allow|result in|lead to|enable|cause) ([^.]{10,260})\.",
     re.I,
 )
 
@@ -136,12 +137,41 @@ def _ics_summary(text: str, product: str) -> str:
     match = _CONSEQUENCE.search(re.sub(r"\s+", " ", text))
     if not match:
         return f"CISA published a security advisory for {product}."
-    result = match.group(1).strip()
-    result = re.sub(r"^(?:an|the) (?:unauthenticated |remote |authenticated |local )*attackers? to ", "", result, flags=re.I)
-    result = re.sub(r"^attackers? to ", "", result, flags=re.I)
-    if re.match(r"^(?:a|an|the|in|arbitrary|remote|unauthorized|denial|code|loss|memory)\b", result, re.I):
-        return f"A flaw in {product} could lead to {result}."
-    return f"A flaw in {product} could let an attacker {result}."
+    verb, result = match.group(1).lower(), match.group(2).strip()
+    someone = re.match(r"(?:(?:an?|the) )?(?:[\w\-]+,? ){0,4}?attackers? to (.+)", result, re.I)
+    if someone:
+        action = re.sub(r"^disclosure\b", "disclose", someone.group(1), flags=re.I)  # a slip CISA makes
+        return f"A flaw in {product} could let an attacker {action}."
+    return f"A flaw in {product} could {verb} {result}."
+
+
+# ── Alerts from Japan's response team ────────────────────────────────────
+
+_JPCERT_TITLE = re.compile(r"^Security Alert:\s*(?:\[Updated\]\s*)?(Alert Regarding\s+)?(.+)$", re.I)
+_ID_LIST = re.compile(r"\s*\((?:CVE|APSB)[^)]*\)")
+
+
+def _jpcert_title(title: str) -> str:
+    """"Security Alert: Alert Regarding Vulnerabilities (CVE-...) in X" -> "JPCERT/CC Warns of Vulnerabilities in X"."""
+    match = _JPCERT_TITLE.match(title)
+    if not match:
+        return title
+    subject = _ID_LIST.sub("", match.group(2)).strip()
+    if not match.group(1):
+        return subject
+    several = re.match(r"(?:multiple|several|vulnerabilities|\w+ vulnerabilities)\b", subject, re.I)
+    article = "" if several else "an " if subject[:1].upper() in "AEIOU" else "a "
+    return f"JPCERT/CC Warns of {article}{subject}"
+
+
+def _summary_from_facts(source: str, facts: list[dict[str, Any]]) -> str:
+    """For alerts that arrive as a headline only."""
+    scores = [f["score"] for f in facts if f.get("score") is not None]
+    if not scores:
+        return f"{source} published this alert."
+    if len(facts) == 1:
+        return f"{source} published this alert. The flaw scores {scores[0]:g} out of 10."
+    return f"{source} published this alert about {len(facts)} flaws. The most serious scores {max(scores):g} out of 10."
 
 
 # Boilerplate that says "phishing" or "exploitation" in every CISA advisory.
@@ -365,7 +395,10 @@ def describe(
     facts = [dict(vuln_facts[c], id=c) for c in cves if vuln_facts.get(c)]
     if _KEV_NOTICE.match(title):
         display_title = _kev_notice_title(title, facts)
-    kind = kind_of(title, summary)
+    if "jpcert.or.jp/" in link:
+        display_title = _jpcert_title(title)
+        summary = summary or _summary_from_facts("Japan’s national response team", facts)
+    kind = kind_of(display_title, summary)
     if kind == "news" and not mostly_english(title):
         kind = "other-language"
     topic = topic_for(title, summary, has_cve=bool(cves), official_advisory=ics)
@@ -447,7 +480,9 @@ def importance(story: dict[str, Any], sources: int = 1) -> float:
         points += 5 * ("spreads" in story["powers"])
     essential = {"energy", "water", "healthcare", "transport", "government", "finance"} & set(story["services"])
     points += 7 * bool(essential)
-    points += 9 * bool(story["vendors"])
+    # A product you may run matters most for a flaw. Elsewhere it has to be what the story is about.
+    title = story["title"].lower()
+    points += 9 * bool(story["vendors"]) if story["topic"] == "flaws" else 5 * any(v.lower() in title for v in story["vendors"])
     points += 9 * min(sources - 1, 3)
     if story["ics"]:
         points -= 30

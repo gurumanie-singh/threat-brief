@@ -10,6 +10,7 @@ from __future__ import annotations
 import logging
 import math
 import re
+import unicodedata
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -58,8 +59,14 @@ _PATCH_DAY = re.compile(
 )
 
 
+def _plain(text: str) -> str:
+    """Lower case without accents, so that Nestlé and Nestle are one name."""
+    split = unicodedata.normalize("NFKD", text.lower().replace("’", "'"))
+    return "".join(c for c in split if not unicodedata.combining(c))
+
+
 def _tokens(text: str) -> list[str]:
-    words = (_stem(w) for w in _WORD.findall(text.lower().replace("’", "'")))
+    words = (_stem(w) for w in _WORD.findall(_plain(text)))
     kept = [w for w in words if len(w) > 2 and w not in _STOP]
     return kept + ["~patchday"] * 4 if _PATCH_DAY.search(text) else kept
 
@@ -95,6 +102,7 @@ class _Similarity:
 # Two reports are one story when they are alike overall, or somewhat alike and
 # both headlines carry the same rare name ("SonicWall", but not "Microsoft").
 ALIKE, ALIKE_WITH_RARE_NAME, ALIKE_WHEN_ATTACKED = 0.36, 0.30, 0.27
+ALIKE_ON_AVERAGE = 0.2  # to a whole group, when only one of its reports is a close match
 UNCOMMON, RARE = 12, 5  # headlines per month that use the word
 MAX_GAP = timedelta(hours=60)
 
@@ -151,7 +159,14 @@ def group_coverage(stories: list[dict[str, Any]]) -> list[list[dict[str, Any]]]:
                 continue
             scores = [match(index, member) for member in group]
             # At least half the group must match, so one loose link cannot join two events.
-            if sum(1 for value in scores if value) * 2 < len(scores):
+            # One close match is enough when the rest of the group is also about the same names.
+            matches = sum(1 for value in scores if value)
+            if matches * 2 < len(scores) and not (
+                max(scores) >= ALIKE
+                and sum(compare.between(index, member) for member in group) / len(group) >= ALIKE_ON_AVERAGE
+                and any(frequency[w] <= UNCOMMON for w in set.intersection(
+                    headline_words[index], *(headline_words[member] for member in group)))
+            ):
                 continue
             if max(scores) > best_score:
                 best_group, best_score = group, max(scores)
@@ -319,6 +334,9 @@ GROUPS: list[tuple[str, tuple[str, ...]]] = [
 ]
 
 URGENT_LIMIT, MAIN_LIMIT, MAIN_PER_TOPIC = 5, 5, 3
+# Points a critical flaw needs for the first section while nobody attacks it yet: enough for one
+# that runs code without a login, or that is in a product many people use.
+PRESSING = 32
 FEWEST_STORIES = 8
 
 
@@ -432,7 +450,7 @@ def _headline(urgent: list[dict[str, Any]], main: list[dict[str, Any]], everythi
     if len(attacked) > 1:
         return f"{spell(len(attacked)).capitalize()} software flaws are being attacked right now.", start_here
     if attacked or (suspected and len(urgent) == 1):
-        how = "Attackers are using a flaw in it" if attacked else "A newly reported flaw may already be in use by attackers"
+        how = "Attackers are using a flaw in its software" if attacked else "A newly reported flaw may already be in use by attackers"
         if names:
             return f"{names[0]} users should update today.", f"{how}{' right now' if attacked else ''}. It is the first story below."
         return "One software flaw needs attention today.", "It is the first story below."
@@ -472,7 +490,7 @@ def build_brief(
 
     pressing = [
         s for s in ranked
-        if s["topic"] == "flaws" and (s["attacked"] or (s["severity"] == "critical" and s["points"] >= 36))
+        if s["topic"] == "flaws" and (s["attacked"] or (s["severity"] == "critical" and s["points"] >= PRESSING))
     ]
     brief.urgent = pressing[:URGENT_LIMIT]
     brief.urgent_more = [dict(s, style="short") for s in pressing[URGENT_LIMIT:] if s["attacked"]]

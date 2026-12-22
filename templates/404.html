@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Page not found | {{ site.title }}{% endblock %}
+{% block content %}
+<div class="page wrap">
+  <div class="column">
+    <h1>This page is gone.</h1>
+    <p class="lead">Stories are kept for {{ retention }} days, then removed. The link may be older than that.</p>
+    <p class="source-links"><a class="button" href="{{ root }}index.html">Read today’s brief</a> <a class="quiet-link" href="{{ root }}archive/index.html">Search the archive</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,294 +1,323 @@
-"""Generate the static GitHub Pages site into docs/.
+"""Build the website into docs/ from the stored stories.
 
-Produces:
-  docs/index.html            -- homepage with recent articles (last active_days)
-  docs/daily/YYYY-MM-DD.html -- per-day briefing pages
-  docs/articles/{id}.html    -- individual article pages with structured sections
-  docs/archive/index.html    -- archive listing
-  docs/assets/style.css      -- design system stylesheet
-  docs/assets/app.js         -- client-side interactions
-
-Reads from data/days/YYYY-MM-DD.json (per-day article files).
-Cleans up stale generated pages for articles/days that no longer exist.
+  index.html               today's brief
+  daily/YYYY-MM-DD.html    the brief for each past day
+  articles/<id>.html       one page per story with something to add
+  archive/index.html       every story, searchable
+  404.html                 for links to stories that have expired
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
+import re
 import shutil
 import sys
-from collections import Counter, defaultdict
-from datetime import timedelta
+from datetime import datetime, timedelta, tzinfo
 from pathlib import Path
 from typing import Any
 
 from jinja2 import Environment, FileSystemLoader
-from markupsafe import Markup
+from markupsafe import Markup, escape
 
-from scripts.config import (
-    DATA_DIR,
-    DAYS_DIR,
-    DOCS_DIR,
-    TEMPLATES_DIR,
-    load_feeds_config,
-    get_settings,
+from scripts import vulns
+from scripts.brief import (
+    WORDS_PER_MINUTE, Brief, build_brief, count_words, group_coverage, merge_reports, names_in_the_news, relate,
 )
-from scripts.enrich import generate_landscape_bullets, extract_top_threats
-from scripts.utils import (
-    load_all_days, list_day_files, load_day,
-    format_date_human, format_datetime_local, now_utc,
-)
-from scripts.scheduler import get_local_today, get_timezone, local_now
+from scripts.config import DATA_DIR, DOCS_DIR, ROOT_DIR, TEMPLATES_DIR, VULNS_FILE, get_settings, load_feeds_config
+from scripts.enrich import describe, glossary, readable_date, term_pattern
+from scripts.process_articles import load_records
+from scripts.topics import TOPICS
+from scripts.utils import day_of, get_timezone, human_date, now_utc, to_utc, utc_string, write_json
 
 logger = logging.getLogger(__name__)
 
+STATIC_DIR = ROOT_DIR / "static"
 
-def _paragraphs_filter(text: str) -> Markup:
-    if not text:
-        return Markup("")
-    paras = text.strip().split("\n\n")
-    html_parts = []
-    for p in paras:
-        cleaned = p.strip().replace("\n", " ")
-        if cleaned:
-            html_parts.append(f"<p>{Markup.escape(cleaned)}</p>")
-    return Markup("\n".join(html_parts))
+SECTION_NOTES = {
+    "fix-first": "Flaws that are under attack, and critical ones to patch before they are.",
+    "big-stories": "The rest of the news, most important first.",
+}
 
 
-def _group_by_day(articles: list[dict[str, Any]]) -> list[tuple[str, list[dict[str, Any]]]]:
-    grouped: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for article in articles:
-        grouped[article["day"]].append(article)
-    return sorted(grouped.items(), key=lambda x: x[0], reverse=True)
+# ── Stories ──────────────────────────────────────────────────────────────
 
 
-def _collect_all(articles: list[dict[str, Any]], key: str) -> list[str]:
-    counter: Counter = Counter()
-    for a in articles:
-        counter.update(a.get(key, []))
-    return [item for item, _ in counter.most_common()]
+def load_stories(config: dict[str, Any], zone: tzinfo) -> tuple[list[dict[str, Any]], list[list[dict[str, Any]]]]:
+    """Every stored article, grouped into stories. Returns (stories, groups)."""
+    context = {
+        "vuln_facts": vulns.load_cache(VULNS_FILE),
+        "tag_keywords": config.get("tag_keywords") or {},
+        "vendor_keywords": config.get("vendor_keywords") or {},
+    }
+    articles = []
+    for record in load_records():
+        try:
+            details = describe(record["title"], record["text"], record["link"], stored_cves=record["cves"], **context)
+        except Exception as exc:  # one odd story must not take the site down
+            logger.warning("Left out %r: %s", record["title"][:60], exc)
+            continue
+        articles.append({
+            **details, "id": record["id"], "source": record["source"], "link": record["link"],
+            "raw_title": record["title"], "text": record["text"],
+            "published": record["published"], "when": to_utc(record["published"]),
+        })
+    groups = group_coverage(articles)
+    stories = [merge_reports(group, context) for group in groups]
+    relate(stories)
+    for story in stories:
+        story["day"] = day_of(story["when"], zone)
+        # A page exists only when it can say more than the brief already does.
+        story["has_page"] = bool(
+            story["kind"] == "news"
+            and (story["cve_facts"] or story["more"] or len(story["sources"]) > 1 or story["related"])
+        )
+    return stories, groups
 
 
-def _setup_jinja(settings: dict[str, Any]) -> Environment:
+# ── Templates ────────────────────────────────────────────────────────────
+
+
+def explain(text: str, terms: list[str], story_id: str) -> Markup:
+    """Escape the text and make the first use of each glossary term tappable."""
+    spots: list[tuple[int, int, str]] = []
+    for term in terms:
+        match = term_pattern(term).search(text or "")
+        if match and not any(match.start() < end and start < match.end() for start, end, _ in spots):
+            spots.append((match.start(), match.end(), term))
+    pieces, position = [], 0
+    for start, end, term in sorted(spots):
+        pieces.append(escape(text[position:start]))
+        pieces.append(Markup(
+            '<button class="term" type="button" aria-expanded="false" aria-controls="notes-{}" data-term="{}">{}</button>'
+        ).format(story_id, term, text[start:end]))
+        position = end
+    pieces.append(escape((text or "")[position:]))
+    return Markup("").join(pieces)
+
+
+_KEEP_TOGETHER = re.compile(r"\b(?:(?:zero|0)-(?:day|click)s?|iOS \d[\d.]*|CVE-\d{4}-\d+|[\d,.]+ (?:million|billion))\b", re.I)
+
+
+def headline(text: str) -> Markup:
+    """Escape a headline and stop "zero-day" or "2 million" from splitting across lines."""
+    pieces, position = [], 0
+    for match in _KEEP_TOGETHER.finditer(text):
+        pieces += [escape(text[position:match.start()]), Markup('<span class="nb">{}</span>').format(match.group(0))]
+        position = match.end()
+    return Markup("").join(pieces + [escape(text[position:])])
+
+
+def as_used(term: str, story: dict[str, Any]) -> str:
+    """The term as this story writes it, so a note matches the words it explains."""
+    match = term_pattern(term).search(story["summary"]) or term_pattern(term).search(story["title"])
+    return match.group(0) if match else term
+
+
+def sentence_list(items: list[str]) -> str:
+    items = [str(item) for item in items]
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1] if items else ""
+
+
+def _affected(fact: dict[str, Any]) -> str:
+    kev = fact.get("kev") or {}
+    vendor, product = kev.get("vendor") or fact.get("vendor", ""), kev.get("product") or fact.get("product", "")
+    if not product:
+        return vendor or "Not stated"
+    return product if not vendor or vendor.lower() in product.lower() else f"{vendor} {product}"
+
+
+def _search_text(story: dict[str, Any]) -> str:
+    """Extra words a reader might search for that are not already on the row."""
+    from scripts.enrich import places
+    names = [places()[code]["name"] for code in story["places"]]
+    words = story["cves"][:12] + story["vendors"] + story["tags"] + names + [story["summary"]]
+    return re.sub(r"\s+", " ", " ".join(words))[:420]
+
+
+def _environment(site: dict[str, Any], zone: tzinfo) -> Environment:
     env = Environment(
-        loader=FileSystemLoader(str(TEMPLATES_DIR)),
-        autoescape=True,
-        trim_blocks=True,
-        lstrip_blocks=True,
+        loader=FileSystemLoader(str(TEMPLATES_DIR)), autoescape=True, trim_blocks=True, lstrip_blocks=True,
     )
-    env.globals["site_title"] = settings["site_title"]
-    env.globals["site_description"] = settings["site_description"]
-    env.globals["site_base_url"] = settings.get("site_base_url", "")
-    env.filters["paragraphs"] = _paragraphs_filter
-    env.filters["human_date"] = format_date_human
-    tz = get_timezone()
-    env.filters["article_time"] = lambda iso_str: format_datetime_local(iso_str, tz)
+    versions = {
+        name: hashlib.sha256((STATIC_DIR / name).read_bytes()).hexdigest()[:8]
+        for name in ("style.css", "theme.js", "app.js", "globe.js")
+    }
+    env.globals.update(
+        site=site, glossary=glossary(), pace=WORDS_PER_MINUTE,
+        asset=lambda name: f"assets/{name}?v={versions[name]}",
+    )
+
+    def date_time(moment: datetime) -> str:
+        local = moment.astimezone(zone)
+        return f"{local.day} {local:%B, %H:%M %Z}"
+
+    env.filters.update(
+        explain=explain, headline=headline, as_used=as_used, sentence=sentence_list, human_date=human_date, date_time=date_time,
+        iso=utc_string, readable=readable_date, word_count=count_words, affected=_affected,
+        search_text=_search_text, weekday_name=lambda day: f"{datetime.strptime(day, '%Y-%m-%d'):%A}",
+    )
     return env
 
 
-def _copy_static_assets() -> None:
-    dst = DOCS_DIR / "assets"
-    dst.mkdir(parents=True, exist_ok=True)
-    for filename in ("style.css", "app.js"):
-        src = TEMPLATES_DIR / filename
-        if src.exists():
-            shutil.copy2(src, dst / filename)
+# ── Pages ────────────────────────────────────────────────────────────────
 
 
-def _write_last_updated(iso_str: str, human: str, timezone_str: str) -> None:
-    """Write site freshness metadata to data/last_updated.json."""
-    path = DATA_DIR / "last_updated.json"
+def _key(title: str) -> str:
+    return re.sub(r"[^a-z]+", "-", title.lower()).strip("-")
+
+
+def _sections(brief: Brief) -> list[dict[str, Any]]:
+    sections = []
+    if brief.urgent:
+        stories = [dict(s, style="full") for s in brief.urgent] + brief.urgent_more
+        sections.append({"title": "Fix first", "stories": stories})
+    if brief.main:
+        sections.append({"title": "Big stories", "stories": [dict(s, style="full") for s in brief.main]})
+    for group in brief.groups:
+        sections.append(dict(group, equipment=brief.equipment if group["title"] == "Flaws and fixes" else None))
+    for section in sections:
+        section["key"] = _key(section["title"])
+        section["note"] = SECTION_NOTES.get(section["key"], "")
+        section["count"] = len(section["stories"]) + bool(section.get("equipment"))
+    return sections
+
+
+def _globe_places(brief: Brief) -> list[dict[str, Any]]:
+    """One light per place, each pointing at its most important story."""
+    by_id = {story["id"]: story for story in brief.stories}
+    lights = []
+    for place in brief.places:
+        stories = [by_id[story_id] for story_id in place["stories"]]
+        lead = max(stories, key=lambda s: s["points"])
+        lights.append({
+            "name": place["name"], "at": place["at"], "count": len(stories), "title": lead["title"],
+            "story": f"s-{lead['id']}", "alert": any(s["attacked"] == "yes" for s in stories),
+        })
+    return lights
+
+
+def _window_text(brief: Brief) -> str:
+    return "everything from the last 24 hours" if brief.hours <= 24 else f"everything from the last {brief.hours} hours"
+
+
+def _write(path: Path, html: str) -> bool:
+    """Write a page only when it changed, so commits stay small."""
+    html = re.sub(r"\n\s*\n+", "\n", html).strip() + "\n"
+    if path.exists() and path.read_text(encoding="utf-8") == html:
+        return False
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = {
-        "updated_at_iso": iso_str,
-        "updated_at_human": human,
-        "timezone": timezone_str,
+    path.write_text(html, encoding="utf-8")
+    return True
+
+
+def _redirect(target: str, title: str) -> str:
+    """For a report that was merged into another story's page."""
+    return (
+        f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>{escape(title)}</title>\n'
+        f'<meta http-equiv="refresh" content="0; url={escape(target)}"><link rel="canonical" href="{escape(target)}">\n'
+        f'<meta name="robots" content="noindex"></head><body><a href="{escape(target)}">{escape(title)}</a></body></html>\n'
+    )
+
+
+def _copy_assets(site: dict[str, Any], docs: Path) -> None:
+    shutil.copytree(STATIC_DIR, docs / "assets", dirs_exist_ok=True)
+    manifest = {
+        "name": site["title"], "short_name": site["title"], "description": site["description"],
+        "start_url": "./index.html", "scope": "./", "display": "standalone",
+        "background_color": "#000000", "theme_color": "#000000",
+        "icons": [
+            {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+            {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png"},
+            {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        ],
     }
-    with open(path, "w", encoding="utf-8") as fh:
-        json.dump(data, fh, indent=2, ensure_ascii=False)
-        fh.write("\n")
+    (docs / "manifest.webmanifest").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
 
 
-def _cleanup_stale_pages(
-    valid_article_ids: set[str], valid_days: set[str]
-) -> None:
-    """Delete generated HTML pages for articles/days no longer in the dataset."""
-    articles_dir = DOCS_DIR / "articles"
-    if articles_dir.exists():
-        deleted = 0
-        for f in articles_dir.glob("*.html"):
-            if f.stem not in valid_article_ids:
-                f.unlink()
-                deleted += 1
-        if deleted:
-            logger.info("Cleaned %d stale article pages", deleted)
-
-    daily_dir = DOCS_DIR / "daily"
-    if daily_dir.exists():
-        deleted = 0
-        for f in daily_dir.glob("*.html"):
-            if f.stem not in valid_days:
-                f.unlink()
-                deleted += 1
-        if deleted:
-            logger.info("Cleaned %d stale daily pages", deleted)
+def _remove_stale(folder: Path, keep: set[str]) -> int:
+    stale = [page for page in folder.glob("*.html") if page.name not in keep]
+    for page in stale:
+        page.unlink()
+    return len(stale)
 
 
-def generate_site() -> None:
+def generate_site(now: datetime | None = None, docs: Path = DOCS_DIR) -> Brief:
     config = load_feeds_config()
     settings = get_settings(config)
-    env = _setup_jinja(settings)
+    zone = get_timezone(settings["timezone"])
+    now = now or now_utc()
+    site = {
+        "title": settings["site_title"], "description": settings["site_description"],
+        "base_url": settings["site_base_url"], "sources": [feed["name"] for feed in config["feeds"]],
+    }
+    env = _environment(site, zone)
+    stories, groups = load_stories(config, zone)
+    docs.mkdir(parents=True, exist_ok=True)
+    _copy_assets(site, docs)
 
-    articles = load_all_days(DAYS_DIR)
-    if not articles:
-        logger.warning("No articles found -- generating empty site")
+    news = [s for s in stories if s["kind"] == "news"]
+    today = day_of(now, zone)
+    days = sorted({s["day"] for s in news if s["day"] <= today}, reverse=True)
+    minutes = settings["brief_minutes"]
+    changed = 0
 
-    active_days_count = settings.get("active_days", 7)
-    all_days_grouped = _group_by_day(articles)
-    today = get_local_today()
-    today_human = format_date_human(today)
+    # Today
+    brief = build_brief(stories, now=now, max_minutes=minutes)
+    earlier = [day for day in days if day < today]
+    brief_page = env.get_template("brief.html")
+    changed += _write(docs / "index.html", brief_page.render(
+        root="", path="", here="today", past=False, day=today, brief=brief, sections=_sections(brief),
+        globe_places=_globe_places(brief), window_text=_window_text(brief), previous_day=earlier[0] if earlier else None,
+        names=names_in_the_news(groups, now - timedelta(days=7)),
+    ))
 
-    now_local = local_now()
-    last_updated_human = (
-        f"{now_local.day} {now_local.strftime('%B')} {now_local.year}, "
-        f"{now_local.strftime('%H:%M')}"
-    )
-    last_updated_iso = now_local.isoformat()
-    _write_last_updated(last_updated_iso, last_updated_human, str(get_timezone()))
+    # Each day
+    for day in days:
+        of_day = [s for s in stories if s["day"] == day]
+        day_brief = build_brief(of_day, now=max(s["when"] for s in of_day), max_minutes=minutes, whole_day=True)
+        changed += _write(docs / "daily" / f"{day}.html", brief_page.render(
+            root="../", path=f"daily/{day}.html", here="", past=True, day=day, brief=day_brief,
+            sections=_sections(day_brief), globe_places=_globe_places(day_brief), window_text="", previous_day=None, names=[],
+        ))
 
-    active_cutoff = (now_utc() - timedelta(days=active_days_count)).strftime("%Y-%m-%d")
-    active_articles = [a for a in articles if a["day"] >= active_cutoff]
+    # Each story, plus a pointer for every report merged into it
+    pages: set[str] = set()
+    story_page = env.get_template("story.html")
+    for story in stories:
+        target = f"{story['id']}.html"
+        if story["has_page"]:
+            pages.add(target)
+            changed += _write(docs / "articles" / target, story_page.render(
+                root="../", path=f"articles/{target}", here="", story=story,
+            ))
+        for report in story["reports"]:
+            name = f"{report}.html"
+            if name != target or not story["has_page"]:
+                pages.add(name)
+                changed += _write(docs / "articles" / name, _redirect(
+                    target if story["has_page"] else story["link"], story["title"]))
 
-    DOCS_DIR.mkdir(parents=True, exist_ok=True)
-    (DOCS_DIR / "daily").mkdir(parents=True, exist_ok=True)
-    (DOCS_DIR / "articles").mkdir(parents=True, exist_ok=True)
-    (DOCS_DIR / "archive").mkdir(parents=True, exist_ok=True)
+    # Archive
+    listing = [{"date": day, "stories": sorted(
+        (s for s in news if s["day"] == day), key=lambda s: (-s["points"], -s["when"].timestamp())
+    )} for day in days]
+    changed += _write(docs / "archive" / "index.html", env.get_template("archive.html").render(
+        root="../", path="archive/index.html", here="archive", days=listing, topics=list(TOPICS.items()),
+        total=sum(len(d["stories"]) for d in listing), retention=settings["max_retention_days"],
+    ))
+    # GitHub serves 404.html at any depth, so its links must be absolute.
+    absolute = f"{site['base_url']}/" if site["base_url"] else "/"
+    changed += _write(docs / "404.html", env.get_template("404.html").render(
+        root=absolute, path="404.html", here="", retention=settings["max_retention_days"],
+    ))
 
-    _copy_static_assets()
-
-    all_tags = _collect_all(active_articles, "tags")
-    all_vendors = _collect_all(active_articles, "vendors")
-    all_severities = []
-    for sev in ("critical", "high", "medium", "low"):
-        if any(a.get("severity") == sev for a in active_articles):
-            all_severities.append(sev)
-
-    todays_articles = [a for a in articles if a["day"] == today]
-    if not todays_articles and all_days_grouped:
-        todays_articles = all_days_grouped[0][1]
-
-    severity_counts: dict[str, int] = {}
-    action_count = 0
-    for a in todays_articles:
-        sev = a.get("severity")
-        if sev:
-            severity_counts[sev] = severity_counts.get(sev, 0) + 1
-        if a.get("action_required"):
-            action_count += 1
-
-    tz_abbr = now_local.strftime("%Z") or str(get_timezone())
-
-    landscape_bullets = generate_landscape_bullets(todays_articles)
-
-    cutoff_7d = (now_utc() - timedelta(days=7)).strftime("%Y-%m-%d")
-    week_articles = [a for a in articles if a["day"] >= cutoff_7d]
-    top_threats = extract_top_threats(week_articles)
-
-    # -- Homepage (active articles only) --------------------------------------
-    max_homepage = settings["max_articles_per_page"]
-    homepage_articles = active_articles[:max_homepage]
-    homepage_days = _group_by_day(homepage_articles)
-
-    index_tpl = env.get_template("index.html")
-    index_html = index_tpl.render(
-        prefix="",
-        articles=homepage_articles,
-        days_grouped=homepage_days,
-        generated_at=today,
-        generated_at_human=today_human,
-        last_updated_human=last_updated_human,
-        last_updated_iso=last_updated_iso,
-        timezone_abbr=tz_abbr,
-        severity_counts=severity_counts,
-        action_count=action_count,
-        total_today=len(todays_articles),
-        landscape_bullets=landscape_bullets,
-        top_threats=top_threats,
-        all_tags=all_tags,
-        all_vendors=all_vendors,
-        all_severities=all_severities,
-    )
-    (DOCS_DIR / "index.html").write_text(index_html, encoding="utf-8")
-    logger.info("Generated docs/index.html with %d articles", len(homepage_articles))
-
-    # -- Daily pages ----------------------------------------------------------
-    day_tpl = env.get_template("day.html")
-    for day_str, day_articles in all_days_grouped:
-        day_tags = _collect_all(day_articles, "tags")
-        day_vendors = _collect_all(day_articles, "vendors")
-        day_severities = []
-        for sev in ("critical", "high", "medium", "low"):
-            if any(a.get("severity") == sev for a in day_articles):
-                day_severities.append(sev)
-        day_bullets = generate_landscape_bullets(day_articles)
-
-        day_html = day_tpl.render(
-            prefix="../",
-            day=day_str,
-            day_human=format_date_human(day_str),
-            articles=day_articles,
-            landscape_bullets=day_bullets,
-            all_tags=day_tags,
-            all_vendors=day_vendors,
-            all_severities=day_severities,
-        )
-        (DOCS_DIR / "daily" / f"{day_str}.html").write_text(day_html, encoding="utf-8")
-    logger.info("Generated %d daily pages", len(all_days_grouped))
-
-    # -- Individual article pages ---------------------------------------------
-    article_tpl = env.get_template("article.html")
-    for article in articles:
-        sections = article.get("sections", {})
-        art_html = article_tpl.render(
-            prefix="../",
-            article=article,
-            sections=sections,
-        )
-        (DOCS_DIR / "articles" / f"{article['id']}.html").write_text(art_html, encoding="utf-8")
-    logger.info("Generated %d individual article pages", len(articles))
-
-    # -- Archive index --------------------------------------------------------
-    archive_tpl = env.get_template("archive_index.html")
-    day_summaries = []
-    for day_str, day_articles in all_days_grouped:
-        tag_counter: Counter = Counter()
-        sev_counter: Counter = Counter()
-        for a in day_articles:
-            tag_counter.update(a.get("tags", []))
-            s = a.get("severity")
-            if s:
-                sev_counter[s] += 1
-        top_tags = [t for t, _ in tag_counter.most_common(4)]
-        top_sev = sev_counter.most_common(1)[0][0] if sev_counter else None
-        day_summaries.append({
-            "day": day_str,
-            "day_human": format_date_human(day_str),
-            "count": len(day_articles),
-            "top_tags": top_tags,
-            "top_severity": top_sev,
-        })
-
-    archive_html = archive_tpl.render(prefix="../", days=day_summaries)
-    (DOCS_DIR / "archive" / "index.html").write_text(archive_html, encoding="utf-8")
-    logger.info("Generated docs/archive/index.html with %d days", len(day_summaries))
-
-    # -- Clean up stale generated pages ---------------------------------------
-    valid_ids = {a["id"] for a in articles}
-    valid_days = {day_str for day_str, _ in all_days_grouped}
-    _cleanup_stale_pages(valid_ids, valid_days)
-
-    logger.info("Site generation complete")
+    removed = _remove_stale(docs / "articles", pages) + _remove_stale(docs / "daily", {f"{d}.html" for d in days})
+    write_json(DATA_DIR / "last_updated.json", {"updated_at_iso": utc_string(now), "timezone": settings["timezone"]})
+    logger.info("Site: %d stories, %d days, %d pages changed, %d removed", len(news), len(days), changed, removed)
+    return brief
 
 
 def main() -> None:
@@ -297,4 +326,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    sys.exit(main() or 0)
+    sys.exit(main())

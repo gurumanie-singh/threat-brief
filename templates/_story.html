@@ -1,0 +1,53 @@
+{#- How a story is drawn in the brief. "full" shows everything known; "short" is a
+    headline and a summary; "line" is only a headline. -#}
+
+{% macro sources(story) -%}
+<span class="sources">{% for source in story.sources %}<a href="{{ source.link }}" target="_blank" rel="noopener">{{ source.name }}</a>{% if not loop.last %}{{ " and " if loop.revindex0 == 1 else ", " }}{% endif %}{% endfor %}</span>
+{%- endmacro %}
+
+{% macro when(story) -%}
+<time datetime="{{ story.when|iso }}">{{ story.when|date_time }}</time>
+{%- endmacro %}
+
+{% macro notes(story, explained) -%}
+{% if story.terms %}
+<div class="notes" id="notes-{{ story.id }}" role="note" aria-label="Words explained">
+  <dl>
+    {% for term in story.terms[:3] %}
+    <div data-term="{{ term }}"{% if term in explained %} class="again"{% endif %}><dt>{{ term|as_used(story) }}</dt><dd>{{ glossary[term].means }}</dd></div>
+    {% if term not in explained %}{% set _ = explained.append(term) %}{% endif %}
+    {% endfor %}
+  </dl>
+</div>
+{% endif %}
+{%- endmacro %}
+
+{% macro story_block(story, style, root, explained) -%}
+<article class="story {{ style }}" id="s-{{ story.id }}" data-id="{{ story.id }}" data-words="{{ story|word_count(style) }}">
+  <div>
+    <h3><a href="{{ story.link }}" target="_blank" rel="noopener">{{ story.title|headline }}</a></h3>
+    {% if style != "line" and story.summary %}
+    <p class="summary">{{ story.summary|explain(story.terms[:3], story.id) }}</p>
+    {% endif %}
+    {% if style == "full" and story.why %}
+    <ul class="why">
+      {% for fact in story.why %}
+      <li data-kind="{{ fact.kind }}">{{ fact.text }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if style == "full" and story.todo %}
+    <p class="todo"><strong>What to do</strong>{{ story.todo }}</p>
+    {% endif %}
+    <div class="meta">
+      {{ sources(story) }}
+      {{ when(story) }}
+      {% if story.has_page %}<a href="{{ root }}articles/{{ story.id }}.html">Details</a>{% endif %}
+      {% if style != "line" and story.terms %}
+      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-{{ story.id }}">Explain {{ story.terms[0]|as_used(story) }}{% if story.terms|length > 1 %} and {{ story.terms[1]|as_used(story) }}{% endif %}</button>
+      {% endif %}
+    </div>
+  </div>
+  {% if style != "line" %}{{ notes(story, explained) }}{% endif %}
+</article>
+{%- endmacro %}

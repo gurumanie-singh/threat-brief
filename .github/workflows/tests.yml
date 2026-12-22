@@ -23,8 +23,8 @@ jobs:
       - run: pip install -r requirements.txt pytest==8.3.4
       - run: python -m pytest
 
-  # Builds the site from the live feeds without publishing it. The result can be
-  # downloaded from the run's page, to look at a change before merging it.
+  # Builds the site from the live feeds without publishing it. The log shows the
+  # brief as text, and the whole site can be downloaded from the run's page.
   preview:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -37,6 +37,10 @@ jobs:
           cache: "pip"
       - run: pip install -r requirements.txt
       - run: python -m scripts.run_hourly
+      - name: Show the brief as text
+        run: python -m scripts.send_email --preview
+      - name: Show the newest stories of each feed
+        run: python -m scripts.fetch_feeds
       - uses: actions/upload-artifact@v6
         with:
           name: site-preview

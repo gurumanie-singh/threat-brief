@@ -114,10 +114,23 @@ def fetch_all_feeds(config: dict[str, Any] | None = None) -> list[dict[str, Any]
 
 
 def main() -> None:
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
-    for record in fetch_all_feeds()[:10]:
-        print(f"  {record['published']}  {record['source']:<18} {record['title'][:80]}")
+    """Print the newest stories of each feed the way readers will see them.
+
+    Run this after adding a feed to feeds.yaml: python -m scripts.fetch_feeds
+    """
+    from scripts.enrich import describe
+
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s", stream=sys.stdout)
+    fetched = now_utc().replace(microsecond=0)
+    for feed in load_feeds_config()["feeds"]:
+        print()
+        records = sorted(fetch_feed(feed, fetched), key=lambda r: r["published"], reverse=True)
+        for record in records[:8]:
+            story = describe(record["title"], record["text"], record["link"], stored_cves=record["cves"])
+            section = story["topic"] if story["kind"] == "news" else f"{story['kind']}, left out"
+            print(f"  {record['published'][:16].replace('T', ' ')}  {story['title']}  ({section})")
+            print(f"      {story['summary'] or 'No summary in the feed'}")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

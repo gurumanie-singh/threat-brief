@@ -87,6 +87,7 @@ pip install -r requirements.txt pytest
 
 python -m scripts.run_hourly             # fetch stories and build the site
 python -m http.server -d docs 8000       # open http://localhost:8000
+python -m scripts.fetch_feeds            # show what each feed sends, after adding one
 python -m scripts.send_email --preview   # print today's email
 python -m scripts.scheduler              # is an email due?
 python -m pytest                         # run the tests

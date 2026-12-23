@@ -86,6 +86,22 @@ def test_only_our_own_scripts_can_run(site):
                 assert "assets/" in attributes["src"]
 
 
+def test_a_page_reaches_no_other_site(site):
+    for page in site.rglob("*.html"):
+        policy = Tags(read(page)).having("http-equiv", "Content-Security-Policy")[0]["content"]
+        sources = dict(rule.split(" ", 1) for rule in policy.split("; "))
+        assert {value for rule, value in sources.items() if rule.endswith("-src")} == {"'none'", "'self'"}
+
+
+def test_every_page_knows_the_front_page(site):
+    # app.js asks for it from here, to replace the redirect that some browsers saved for it.
+    for page in site.rglob("*.html"):
+        tags = Tags(read(page))
+        if page.name == "404.html" or tags.having("http-equiv", "refresh"):
+            continue
+        assert (page.parent / tags.having("class", "wordmark")[0]["href"]).resolve() == (site / "index.html").resolve()
+
+
 def test_details_are_offered_only_when_there_are_some(site):
     html = read(site / "index.html")
     for story_id in re.findall(r'articles/(\w+)\.html">Details', html):

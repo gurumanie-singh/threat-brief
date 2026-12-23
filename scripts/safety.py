@@ -14,9 +14,9 @@ from urllib.parse import urlsplit
 REPOSITORY = "https://github.com/gurumanie-singh/threat-brief"
 
 # What a page may do. Browsers block everything else, so a script that slipped
-# into a story could not run, load anything or send anything.
+# into a story could not run, load anything or send anything to another site.
 POLICY = "; ".join((
-    "default-src 'none'", "script-src 'self'", "style-src 'self'", "img-src 'self'", "font-src 'self'",
+    "default-src 'none'", "script-src 'self'", "style-src 'self'", "img-src 'self'", "font-src 'self'", "connect-src 'self'",
     "manifest-src 'self'", "base-uri 'none'", "form-action 'none'", "require-trusted-types-for 'script'", "trusted-types 'none'",
 ))
 

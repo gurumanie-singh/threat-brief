@@ -97,7 +97,7 @@ def topic_for(title: str, summary: str, *, has_cve: bool = False, official_advis
 
 _PROMO = re.compile(
     r"\[(?:virtual event|webinar|sponsored|podcast|video|guest)[^\]]*\]|\bwebinars?\b|\bvirtual (?:event|summit)\b|"
-    r"\bregister now\b|\b\d{1,2}% off\b|\bblack friday\b|\bfree monthly credits\b|\bpre-?series [a-e]\b|\bseries [a-e] (?:round|funding)\b|\bpodcast\b|\bebook\b|\bwhitepaper\b",
+    r"\bregister now\b|\b\d{1,2}% off\b|\b(?:black friday|cyber monday) (?:deals?|sales?|offers?|discounts?|savings)\b|\bfree monthly credits\b|\bpre-?series [a-e]\b|\bseries [a-e] (?:round|funding)\b|\bpodcast\b|\bebook\b|\bwhitepaper\b",
     re.I,
 )
 _ROUNDUP = re.compile(

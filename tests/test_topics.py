@@ -29,6 +29,8 @@ def test_topic(title, summary, topic):
     ("Hollie Hennessy: OT has no air gap. Here's what leaders must fix", "column"),
     ("Weekly Recap: 1Password Breach, iPhone Attacks, Drupal Exploit", "roundup"),
     ("[Webinar] Stop Ransomware Before It Starts", "promo"),
+    ("NordVPN Black Friday Deal: Get 78% off VPN plans in 2026", "promo"),
+    ("Guitar Center says 4.3 million had payment card info stolen during Black Friday breach", "news"),
     ("Hackers Hit 2 Polish Energy Companies, Cause Disruption", "news"),
     ("Microsoft Releases December 2026 Security Updates", "news"),
 ])

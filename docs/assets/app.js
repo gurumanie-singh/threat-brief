@@ -251,6 +251,16 @@
     }, { threshold: 0.25 }).observe(end);
   }
 
+  /* ── The front page's old redirect ────────────────
+     Until December 2026 this address sent everybody on to forfriendsake.com, for good. A browser
+     that saved that never asks for the front page again, but it does open the other pages.
+     Asking for a fresh copy from one of those, once, replaces what it saved. Not needed after 2027. */
+
+  var front = new URL(".", document.querySelector(".wordmark").href).href;
+  if (location.href.split(/[?#]/)[0] !== front && !recall("tb-front", false)) {
+    fetch(front, { cache: "reload" }).then(function () { remember("tb-front", true); }, function () { /* offline */ });
+  }
+
   /* ── Archive search ───────────────────────────── */
 
   var query = byId("q");

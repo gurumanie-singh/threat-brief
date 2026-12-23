@@ -502,7 +502,12 @@ select.field { flex: 1 1 0; min-width: 0; max-width: 260px; }
 /* ── Moving between pages, switching themes, moving less ──── */
 
 @view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+/* The new page fades in over the old one, which holds still. That looks the same as the browser's own fade, which
+   makes both see-through and adds them up, for much less drawing. */
+::view-transition-image-pair(root) { isolation: auto; }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: page-in .28s ease both; mix-blend-mode: normal; }
+@keyframes page-in { from { opacity: 0; } }
 .site-header { view-transition-name: header; }
 
 /* The old theme holds still while a circle of the new one grows out of the switch.

@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Critical binary-parser Flaw Enables JavaScript Injection via Malicious Parser Definitions | Threat Brief</title>
   <meta name="description" content="A critical security flaw has been disclosed in the popular binary-parser library that could allow an attacker who controls parser definitions to execute arbitrary code. The vulnerability, tracked as CVE-2026-134814 (CVSS score: 9.2 / 8.1), is a case of code injection impacting binary-parser versions prior to 2.3.1.">
   <meta name="theme-color" content="#000000">
@@ -47,12 +48,28 @@
 <li data-kind="power">It lets an attacker run their own code.</li>
 <li data-kind="score">Severity: <b>9.2</b> out of 10.</li>
     </ul>
-    <p class="source-links">
+<p class="todo"><strong>What to do</strong>If you use binary-parser, install the latest update.</p>    <p class="source-links">
       <a class="button" href="https://thehackernews.com/2026/11/critical-binary-parser-flaw-enables.html" target="_blank" rel="noopener">Read it at The Hacker News</a>
     </p>
     <section class="block">
       <h2>More from The Hacker News</h2>
 <p>&#34;Binary-parser before 2.3.1 contains a code injection vulnerability that allows A critical security flaw has been disclosed in the popular binary-parser library that could allow an attacker who controls parser definitions to execute arbitrary code.</p>
+    </section>
+    <section class="block">
+      <h2>The flaw</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Flaws in this story">
+        <table>
+          <thead><tr><th scope="col">ID</th><th scope="col">Score</th><th scope="col">Affects</th><th scope="col">Attacks confirmed by CISA</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-134814" target="_blank" rel="noopener">CVE-2026-134814</a></td>
+              <td>8.1</td>
+              <td>keichi binary-parser</td>
+              <td>Not yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
     <section class="block">
       <h2>Words explained</h2>

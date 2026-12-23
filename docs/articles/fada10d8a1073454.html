@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Google and Anthropic AI Found an 18-Year-Old UEFI Flaw That Can Bypass Secure Boot | Threat Brief</title>
   <meta name="description" content="AI models at Google and Anthropic independently found a critical flaw in EDK II&#39;s network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday.">
   <meta name="theme-color" content="#000000">
@@ -44,11 +45,27 @@
     <h1>Google and Anthropic AI Found an 18-Year-Old UEFI Flaw That Can Bypass Secure Boot</h1>
     <div class="meta"><span class="sources"><a href="https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html" target="_blank" rel="noopener">The Hacker News</a></span> <time datetime="2026-12-01T16:31:45Z">1 December, 10:31 CST</time></div>
 <p class="lead">AI models at Google and Anthropic independently found a critical flaw in EDK II&#39;s network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday.</p>    <ul class="why">
-<li data-kind="score">Rated critical.</li>
+<li data-kind="score">Severity: <b>9.5</b> out of 10.</li>
     </ul>
-    <p class="source-links">
+<p class="todo"><strong>What to do</strong>If you use Google products, install the latest update.</p>    <p class="source-links">
       <a class="button" href="https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html" target="_blank" rel="noopener">Read it at The Hacker News</a>
     </p>
+    <section class="block">
+      <h2>The flaw</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Flaws in this story">
+        <table>
+          <thead><tr><th scope="col">ID</th><th scope="col">Score</th><th scope="col">Affects</th><th scope="col">Attacks confirmed by CISA</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-97631" target="_blank" rel="noopener">CVE-2026-97631</a></td>
+              <td>9.5</td>
+              <td>TianoCore EDK2</td>
+              <td>Not yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
     <section class="block">
       <h2>Words explained</h2>
       <dl class="words">

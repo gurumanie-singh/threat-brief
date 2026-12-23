@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Docker Sandboxes bug could leak AI API keys via malicious updates | Threat Brief</title>
   <meta name="description" content="A vulnerability in Docker Sandboxes, a tool for running AI coding agents in isolated environments, could leak developers&#39; API keys to an attacker distributing malicious updates to third-party agent kits.">
   <meta name="theme-color" content="#000000">
@@ -60,7 +61,6 @@
       <ul class="rows">
         <li><a href="../articles/2dd890b026583bdf.html"><b>Linux Bug Enables Sandbox Escape in Claude Cowork</b><span>Dark Reading, 9 December</span></a></li>
         <li><a href="../articles/5323f3bee28de4dc.html"><b>Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft</b><span>The Hacker News, 18 December</span></a></li>
-        <li><a href="../articles/5a449bb60300073b.html"><b>Researchers Chain Four gVisor Flaws to Escape Container Sandbox and Gain Host Root</b><span>The Hacker News, 9 December</span></a></li>
       </ul>
     </section>
   </div>

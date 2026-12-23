@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP | Threat Brief</title>
   <meta name="description" content="A critical flaw in the Linux kernel&#39;s TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not out of the flaw&#39;s reach just because Multipath TCP is switched off.">
   <meta name="theme-color" content="#000000">
@@ -63,6 +64,7 @@
       <h2>Related stories</h2>
       <ul class="rows">
         <li><a href="../articles/bf9b01b9190a6647.html"><b>Two New Linux TCP/IP Bugs Give a Low-Privilege Account Root Without a User Namespace</b><span>The Hacker News, 10 December</span></a></li>
+        <li><a href="../articles/b69ff39c7d63c8b8.html"><b>Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw</b><span>The Hacker News, 8 December</span></a></li>
         <li><a href="../articles/f1e72a1a0fa237aa.html"><b>USB2Shell Linux Kernel Flaw Lets Malicious USB Devices Gain Root Access Without Login</b><span>The Hacker News, 1 December</span></a></li>
       </ul>
     </section>

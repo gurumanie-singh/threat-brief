@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access | Threat Brief</title>
   <meta name="description" content="Hewlett Packard Enterprise (HPE) has shipped security updates for two maximum-severity security flaws in Networking Central On-Premises (COP) that, if successfully exploited, could allow an attacker to seize control of affected devices and access sensitive information.">
   <meta name="theme-color" content="#000000">
@@ -50,6 +51,22 @@
 <p class="todo"><strong>What to do</strong>If you use HPE products, install the latest update.</p>    <p class="source-links">
       <a class="button" href="https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html" target="_blank" rel="noopener">Read it at The Hacker News</a>
 <a class="quiet-link" href="https://www.bleepingcomputer.com/news/security/hpe-warns-admins-of-networking-cop-hardcoded-credentials/" target="_blank" rel="noopener">BleepingComputer</a>    </p>
+    <section class="block">
+      <h2>The flaw</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Flaws in this story">
+        <table>
+          <thead><tr><th scope="col">ID</th><th scope="col">Score</th><th scope="col">Affects</th><th scope="col">Attacks confirmed by CISA</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-137285" target="_blank" rel="noopener">CVE-2026-137285</a></td>
+              <td>10</td>
+              <td>Hewlett Packard Enterprise (HPE) Central On-Premises (COP)</td>
+              <td>Not yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
     <section class="block">
       <h2>Related stories</h2>
       <ul class="rows">

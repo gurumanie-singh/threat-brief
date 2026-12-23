@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>30 November 2026 | Threat Brief</title>
   <meta name="description" content="Two software flaws were under attack. They included Check Point and Rejetto.">
   <meta name="theme-color" content="#000000">
@@ -30,9 +31,9 @@
         <a class="today" href="../index.html">Today</a>
         <a href="../archive/index.html">Archive</a>
       </nav>
-<a class="marker" id="marker" href="#brief" data-minutes="4" data-pace="200">
+<a class="marker" id="marker" href="#brief" data-minutes="5" data-pace="200">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="night" cx="12" cy="12" r="10"/><path class="daylight" d=""/></svg>
-  <span class="sr-only">Reading time left: </span><span id="minutes-left">4 min</span>
+  <span class="sr-only">Reading time left: </span><span id="minutes-left">5 min</span>
 </a>
 <button class="theme" id="theme" type="button" aria-label="Switch to light theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -50,7 +51,7 @@
     <p class="hero-detail">They included Check Point and Rejetto.</p>
     <div class="hero-start">
       <a class="button" href="#brief">Start reading</a>
-      <p class="hero-count"><strong>18 stories, 4 minutes</strong><br>
+      <p class="hero-count"><strong>18 stories, 5 minutes</strong><br>
 Everything reported that day</p>
     </div>
   </div>
@@ -64,8 +65,7 @@ Everything reported that day</p>
           <li data-tone="alert"><a href="#fix-first">Fix first<span>2</span></a></li>
           <li><a href="#big-stories">Big stories<span>5</span></a></li>
           <li data-tone="breaches"><a href="#breaches">Breaches<span>3</span></a></li>
-          <li data-tone="attacks"><a href="#attacks-and-scams">Attacks and scams<span>4</span></a></li>
-          <li data-tone="flaws"><a href="#flaws-and-fixes">Flaws and fixes<span>1</span></a></li>
+          <li data-tone="attacks"><a href="#attacks-and-scams">Attacks and scams<span>5</span></a></li>
           <li data-tone="research"><a href="#research-and-industry">Research and industry<span>3</span></a></li>
         </ol>
         <button id="notes-switch" type="button" hidden>Hide word notes</button>
@@ -76,13 +76,14 @@ Everything reported that day</p>
         <header class="section-head">
           <h2 id="h-fix-first">Fix first</h2>
 <p>Flaws that are under attack, and critical ones to patch before they are.</p>        </header>
-        <article class="story full" id="s-5d7ef6b82aefcba5" data-id="5d7ef6b82aefcba5" data-tone="alert" data-words="79">
+        <article class="story full" id="s-5d7ef6b82aefcba5" data-id="5d7ef6b82aefcba5" data-tone="alert" data-words="86">
   <div>
 <p class="kicker"><span>United States</span></p>
     <h3><a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" target="_blank" rel="noopener">Hackers Exploit Rejetto HFS to Target Check Point Servers as CISA Flags Two Flaws</a></h3>
     <p class="summary">The U.S. Cybersecurity and Infrastructure Security Agency (<button class="term" type="button" aria-expanded="false" aria-controls="notes-5d7ef6b82aefcba5" data-term="CISA">CISA</button>) on Monday added two security flaws impacting Rejetto HTTP File Server (HFS) and TYPO3 to its <button class="term" type="button" aria-expanded="false" aria-controls="notes-5d7ef6b82aefcba5" data-term="KEV">Known Exploited Vulnerabilities</button> (KEV) catalog, citing evidence of active exploitation.</p>
     <ul class="why">
       <li data-kind="attack">Attackers are using at least one of these now.</li>
+      <li data-kind="score">Severity: up to <b>9.8</b> out of 10.</li>
     </ul>
     <p class="todo"><strong>What to do</strong>If you use Rejetto HTTP File Server (HFS), install the latest update now. US government agencies have until 3 December.</p>
     <div class="meta">
@@ -98,7 +99,7 @@ Everything reported that day</p>
   </dl>
 </div>
 </article>
-        <article class="story full" id="s-9bf47cc826dddb00" data-id="9bf47cc826dddb00" data-tone="alert" data-words="73">
+        <article class="story full" id="s-9bf47cc826dddb00" data-id="9bf47cc826dddb00" data-tone="alert" data-words="80">
   <div>
 <p class="kicker"><span>United States</span></p>
     <h3><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA confirms attackers are using flaws in Rejetto HTTP File Server (HFS) and TYPO3 CMS</a></h3>
@@ -106,6 +107,7 @@ Everything reported that day</p>
     <ul class="why">
       <li data-kind="attack">Attackers are using at least one of these now.</li>
       <li data-kind="power">They can expose private data.</li>
+      <li data-kind="score">Severity: up to <b>9.8</b> out of 10.</li>
     </ul>
     <p class="todo"><strong>What to do</strong>If you use Rejetto HTTP File Server (HFS) or TYPO3 CMS, install the latest update now. US government agencies have until 3 December.</p>
     <div class="meta">
@@ -148,6 +150,28 @@ Everything reported that day</p>
 <a href="../articles/856abac18e2c238e.html">Details</a>    </div>
   </div>
 </article>
+        <article class="story full" id="s-cb2eaac838018f35" data-id="cb2eaac838018f35" data-tone="flaws" data-words="48">
+  <div>
+<p class="kicker"><span class="topic">Software flaw</span><span>Japan</span></p>
+    <h3><a href="https://www.jpcert.or.jp/english/at/2026/at260036.html" target="_blank" rel="noopener">JPCERT/CC Warns of an OS Command Injection Vulnerability in Movable Type</a></h3>
+    <p class="summary">Japan’s national response team published this alert. The flaw scores 9.8 out of 10.</p>
+    <ul class="why">
+      <li data-kind="power">It lets an attacker run their own code.</li>
+      <li data-kind="score">Severity: <b>9.8</b> out of 10.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use Movable Type, install the latest update.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.jpcert.or.jp/english/at/2026/at260036.html" target="_blank" rel="noopener">JPCERT/CC</a></span>
+      <time datetime="2026-12-01T04:20:00Z">30 November, 22:20 CST</time>
+<a href="../articles/cb2eaac838018f35.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-cb2eaac838018f35">Explain Command Injection</button>
+    </div>
+  </div>
+<div class="notes" id="notes-cb2eaac838018f35" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="command injection"><dt>Command Injection</dt><dd>Slipping system commands into input that the software then runs.</dd></div>
+  </dl>
+</div>
+</article>
         <article class="story full" id="s-c8d86aa9310ea25f" data-id="c8d86aa9310ea25f" data-tone="flaws" data-words="61">
   <div>
 <p class="kicker"><span class="topic">Software flaw</span></p>
@@ -183,23 +207,6 @@ Everything reported that day</p>
   <dl>
     <div data-term="package registry"><dt>RubyGems</dt><dd>A public library of ready-made code that other software is built from.</dd></div>
     <div data-term="API key"><dt>API key</dt><dd>A password that programs use to talk to each other.</dd></div>
-  </dl>
-</div>
-</article>
-        <article class="story full" id="s-9109c7424b40f48c" data-id="9109c7424b40f48c" data-tone="attacks" data-words="44">
-  <div>
-<p class="kicker"><span class="topic">Attack</span><span>China</span></p>
-    <h3><a href="https://thehackernews.com/2026/11/greedyrat-botnet-turns-hijacked-android.html" target="_blank" rel="noopener">GreedyRat Botnet Turns Hijacked Android TV Boxes Into Cash via Legitimate Bandwidth-Sharing Apps</a></h3>
-    <p class="summary">A <button class="term" type="button" aria-expanded="false" aria-controls="notes-9109c7424b40f48c" data-term="botnet">botnet</button> called GreedyRat has spent years hijacking cheap Android TV boxes and selling their owners&#39; internet bandwidth, XLab, the threat research team of Chinese cybersecurity company QiAnXin, said today.</p>
-    <div class="meta">
-      <span class="sources"><a href="https://thehackernews.com/2026/11/greedyrat-botnet-turns-hijacked-android.html" target="_blank" rel="noopener">The Hacker News</a></span>
-      <time datetime="2026-11-30T16:38:52Z">30 November, 10:38 CST</time>
-      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-9109c7424b40f48c">Explain botnet</button>
-    </div>
-  </div>
-<div class="notes" id="notes-9109c7424b40f48c" role="note" aria-label="Words explained">
-  <dl>
-    <div data-term="botnet"><dt>botnet</dt><dd>Many hacked devices controlled together, often to flood sites or send spam.</dd></div>
   </dl>
 </div>
 </article>
@@ -251,6 +258,23 @@ Everything reported that day</p>
         <header class="section-head">
           <h2 id="h-attacks-and-scams">Attacks and scams</h2>
         </header>
+        <article class="story short" id="s-9109c7424b40f48c" data-id="9109c7424b40f48c" data-tone="attacks" data-words="44">
+  <div>
+<p class="kicker"><span>China</span></p>
+    <h3><a href="https://thehackernews.com/2026/11/greedyrat-botnet-turns-hijacked-android.html" target="_blank" rel="noopener">GreedyRat Botnet Turns Hijacked Android TV Boxes Into Cash via Legitimate Bandwidth-Sharing Apps</a></h3>
+    <p class="summary">A <button class="term" type="button" aria-expanded="false" aria-controls="notes-9109c7424b40f48c" data-term="botnet">botnet</button> called GreedyRat has spent years hijacking cheap Android TV boxes and selling their owners&#39; internet bandwidth, XLab, the threat research team of Chinese cybersecurity company QiAnXin, said today.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/11/greedyrat-botnet-turns-hijacked-android.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-11-30T16:38:52Z">30 November, 10:38 CST</time>
+      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-9109c7424b40f48c">Explain botnet</button>
+    </div>
+  </div>
+<div class="notes" id="notes-9109c7424b40f48c" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="botnet"><dt>botnet</dt><dd>Many hacked devices controlled together, often to flood sites or send spam.</dd></div>
+  </dl>
+</div>
+</article>
         <article class="story short" id="s-85eb12e20e62c54b" data-id="85eb12e20e62c54b" data-tone="attacks" data-words="33">
   <div>
     <h3><a href="https://www.darkreading.com/application-security/react2keys-campaign-credentials-react2shell" target="_blank" rel="noopener">&#39;React2Keys&#39; Campaign Plunders Org Credentials via React2Shell</a></h3>
@@ -311,28 +335,6 @@ Everything reported that day</p>
 </div>
 </article>
       </section>
-      <section class="section" id="flaws-and-fixes" aria-labelledby="h-flaws-and-fixes" data-tone="flaws">
-        <header class="section-head">
-          <h2 id="h-flaws-and-fixes">Flaws and fixes</h2>
-        </header>
-        <article class="story short" id="s-cb2eaac838018f35" data-id="cb2eaac838018f35" data-tone="flaws" data-words="19">
-  <div>
-<p class="kicker"><span>Japan</span></p>
-    <h3><a href="https://www.jpcert.or.jp/english/at/2026/at260036.html" target="_blank" rel="noopener">JPCERT/CC Warns of an OS Command Injection Vulnerability in Movable Type</a></h3>
-    <p class="summary">Japan’s national response team published this alert.</p>
-    <div class="meta">
-      <span class="sources"><a href="https://www.jpcert.or.jp/english/at/2026/at260036.html" target="_blank" rel="noopener">JPCERT/CC</a></span>
-      <time datetime="2026-12-01T04:20:00Z">30 November, 22:20 CST</time>
-<a href="../articles/cb2eaac838018f35.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-cb2eaac838018f35">Explain Command Injection</button>
-    </div>
-  </div>
-<div class="notes" id="notes-cb2eaac838018f35" role="note" aria-label="Words explained">
-  <dl>
-    <div data-term="command injection"><dt>Command Injection</dt><dd>Slipping system commands into input that the software then runs.</dd></div>
-  </dl>
-</div>
-</article>
-      </section>
       <section class="section" id="research-and-industry" aria-labelledby="h-research-and-industry" data-tone="research">
         <header class="section-head">
           <h2 id="h-research-and-industry">Research and industry</h2>
@@ -369,11 +371,11 @@ Everything reported that day</p>
   </dl>
 </div>
 </article>
-        <article class="story short" id="s-4716837bab394d46" data-id="4716837bab394d46" data-tone="research" data-words="46">
+        <article class="story short" id="s-4716837bab394d46" data-id="4716837bab394d46" data-tone="research" data-words="58">
   <div>
 <p class="kicker"><span>United States</span></p>
     <h3><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" target="_blank" rel="noopener">Defending Against Malicious Use of Agentic Offensive Frameworks</a></h3>
-    <p class="summary">Purpose <button class="term" type="button" aria-expanded="false" aria-controls="notes-4716837bab394d46" data-term="CISA">CISA</button> has observed cyber <button class="term" type="button" aria-expanded="false" aria-controls="notes-4716837bab394d46" data-term="threat actor">threat actors</button> using agentic offensive frameworks (AOFs), such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI, to increase the speed and scale of intrusions relative to traditional offensive cyber campaigns.</p>
+    <p class="summary">Purpose <button class="term" type="button" aria-expanded="false" aria-controls="notes-4716837bab394d46" data-term="CISA">CISA</button> has observed cyber <button class="term" type="button" aria-expanded="false" aria-controls="notes-4716837bab394d46" data-term="threat actor">threat actors</button> using agentic offensive frameworks (AOFs), such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI, to increase the speed and scale of intrusions relative to traditional offensive cyber campaigns. AOFs are large language model (LLM)-driven offensive frameworks that use super intelligence</p>
     <div class="meta">
       <span class="sources"><a href="https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks" target="_blank" rel="noopener">CISA</a></span>
       <time datetime="2026-11-30T12:00:00Z">30 November, 06:00 CST</time>

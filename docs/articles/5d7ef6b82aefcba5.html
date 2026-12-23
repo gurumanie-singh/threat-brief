@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Hackers Exploit Rejetto HFS to Target Check Point Servers as CISA Flags Two Flaws | Threat Brief</title>
   <meta name="description" content="The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added two security flaws impacting Rejetto HTTP File Server (HFS) and TYPO3 to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.">
   <meta name="theme-color" content="#000000">
@@ -45,6 +46,7 @@
     <div class="meta"><span class="sources"><a href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" target="_blank" rel="noopener">The Hacker News</a></span> <time datetime="2026-12-01T05:10:24Z">30 November, 23:10 CST</time></div>
 <p class="lead">The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Monday added two security flaws impacting Rejetto HTTP File Server (HFS) and TYPO3 to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.</p>    <ul class="why">
 <li data-kind="attack">Attackers are using at least one of these now.</li>
+<li data-kind="score">Severity: up to <b>9.8</b> out of 10.</li>
     </ul>
 <p class="todo"><strong>What to do</strong>If you use Rejetto HTTP File Server (HFS), install the latest update now. US government agencies have until 3 December.</p>    <p class="source-links">
       <a class="button" href="https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html" target="_blank" rel="noopener">Read it at The Hacker News</a>
@@ -57,7 +59,7 @@
           <tbody>
             <tr>
               <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-61500" target="_blank" rel="noopener">CVE-2026-61500</a></td>
-              <td>Not scored</td>
+              <td>9.8</td>
               <td>Rejetto HTTP File Server (HFS)</td>
               <td><span class="hot">Yes</span>, US deadline 3 December</td>
             </tr>

@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>3 December 2026 | Threat Brief</title>
   <meta name="description" content="Two serious flaws needed a patch. They included PHP and Linux.">
   <meta name="theme-color" content="#000000">
@@ -77,15 +78,15 @@ Everything reported that day</p>
         <header class="section-head">
           <h2 id="h-fix-first">Fix first</h2>
 <p>Flaws that are under attack, and critical ones to patch before they are.</p>        </header>
-        <article class="story full" id="s-672ee5c2ad0a15a3" data-id="672ee5c2ad0a15a3" data-tone="flaws" data-words="61">
+        <article class="story full" id="s-672ee5c2ad0a15a3" data-id="672ee5c2ad0a15a3" data-tone="flaws" data-words="64">
   <div>
     <h3><a href="https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/" target="_blank" rel="noopener">Critical vBulletin flaw lets attackers run commands without logging in</a></h3>
     <p class="summary">A critical <button class="term" type="button" aria-expanded="false" aria-controls="notes-672ee5c2ad0a15a3" data-term="remote code execution">remote code execution</button> flaw in the vBulletin forum software allows <button class="term" type="button" aria-expanded="false" aria-controls="notes-672ee5c2ad0a15a3" data-term="unauthenticated">unauthenticated</button> attackers to run PHP functions or OS commands with a single request to the vulnerable server.</p>
     <ul class="why">
       <li data-kind="power">It lets an attacker run their own code, with no login needed.</li>
-      <li data-kind="score">Rated critical.</li>
+      <li data-kind="score">Severity: <b>9.8</b> out of 10.</li>
     </ul>
-    <p class="todo"><strong>What to do</strong>If you use PHP, install the latest update.</p>
+    <p class="todo"><strong>What to do</strong>If you use vBulletin, install the latest update.</p>
     <div class="meta">
       <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html" target="_blank" rel="noopener">The Hacker News</a></span>
       <time datetime="2026-12-03T21:04:26Z">3 December, 15:04 CST</time>
@@ -100,14 +101,15 @@ Everything reported that day</p>
   </dl>
 </div>
 </article>
-        <article class="story full" id="s-c5aca642aed111ef" data-id="c5aca642aed111ef" data-tone="flaws" data-words="72">
+        <article class="story full" id="s-c5aca642aed111ef" data-id="c5aca642aed111ef" data-tone="flaws" data-words="83">
   <div>
     <h3><a href="https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html" target="_blank" rel="noopener">Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets</a></h3>
     <p class="summary">A critical flaw in the Linux <button class="term" type="button" aria-expanded="false" aria-controls="notes-c5aca642aed111ef" data-term="kernel">kernel&#39;s</button> Netfilter connection tracking can let a remote attacker send crafted IPv6 traffic past stateful firewall rules to services those rules are meant to block. The bug, tracked as <button class="term" type="button" aria-expanded="false" aria-controls="notes-c5aca642aed111ef" data-term="CVE"><span class="nb">CVE-2026-139281</span></button>, is rated 9.1 out of 10 by Red Hat and requires no credentials or user interaction.</p>
     <ul class="why">
       <li data-kind="power">An attacker needs no login.</li>
-      <li data-kind="score">Rated critical.</li>
+      <li data-kind="score">Severity: <b>9.1</b> out of 10.</li>
     </ul>
+    <p class="todo"><strong>What to do</strong>If you use Linux, install the latest update.</p>
     <div class="meta">
       <span class="sources"><a href="https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html" target="_blank" rel="noopener">The Hacker News</a></span>
       <time datetime="2026-12-03T18:23:43Z">3 December, 12:23 CST</time>

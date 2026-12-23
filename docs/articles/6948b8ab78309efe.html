@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Critical JetBrains TeamCity flaw exploited to hijack build agents | Threat Brief</title>
   <meta name="description" content="Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents.">
   <meta name="theme-color" content="#000000">
@@ -59,7 +60,7 @@
           <tbody>
             <tr>
               <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-136858" target="_blank" rel="noopener">CVE-2026-136858</a></td>
-              <td>Not scored</td>
+              <td>9.1</td>
               <td>JetBrains TeamCity</td>
               <td><span class="hot">Yes</span>, US deadline 13 December</td>
             </tr>

@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>CISA confirms attackers are using flaws in Optimizely Web Experimentation, Drupal Core and Idunno AntiCsrf | Threat Brief</title>
   <meta name="description" content="CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.">
   <meta name="theme-color" content="#000000">
@@ -46,7 +47,7 @@
 <p class="lead">CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation.</p>    <ul class="why">
 <li data-kind="attack">Attackers are using at least one of these now.</li>
 <li data-kind="power">They can let an attacker run their own code.</li>
-<li data-kind="score">Rated critical.</li>
+<li data-kind="score">Severity: up to <b>9.3</b> out of 10.</li>
     </ul>
 <p class="todo"><strong>What to do</strong>If you use Optimizely Web Experimentation, Drupal Core or Idunno AntiCsrf, install the latest update now. US government agencies have until 27 November.</p>    <p class="source-links">
       <a class="button" href="https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">Read it at CISA</a>
@@ -63,19 +64,19 @@
           <tbody>
             <tr>
               <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-132224" target="_blank" rel="noopener">CVE-2026-132224</a></td>
-              <td>Not scored</td>
+              <td>7.1</td>
               <td>Optimizely Web Experimentation</td>
               <td><span class="hot">Yes</span>, US deadline 27 November</td>
             </tr>
             <tr>
               <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-132165" target="_blank" rel="noopener">CVE-2026-132165</a></td>
-              <td>Not scored</td>
+              <td>8.1</td>
               <td>Drupal Core</td>
               <td><span class="hot">Yes</span>, US deadline 27 November</td>
             </tr>
             <tr>
               <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-131914" target="_blank" rel="noopener">CVE-2026-131914</a></td>
-              <td>Not scored</td>
+              <td>9.3</td>
               <td>Idunno AntiCsrf</td>
               <td><span class="hot">Yes</span>, US deadline 27 November</td>
             </tr>

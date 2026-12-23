@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Nextgen Healthcare Mirth Connect: security advisory for medical equipment | Threat Brief</title>
   <meta name="description" content="A flaw in Nextgen Healthcare Mirth Connect could let an attacker execute arbitrary scripts, obtain credentials, and impersonate a server, which would result in a man-in-the-middle attack.">
   <meta name="theme-color" content="#000000">
@@ -46,9 +47,37 @@
 <p class="lead">A flaw in Nextgen Healthcare Mirth Connect could let an attacker execute arbitrary scripts, obtain credentials, and impersonate a server, which would result in a man-in-the-middle attack.</p>    <ul class="why">
 <li data-kind="score">Severity: <b>9.8</b> out of 10.</li>
     </ul>
-    <p class="source-links">
+<p class="todo"><strong>What to do</strong>If you use Nextgen Healthcare Mirth Connect, install the latest update.</p>    <p class="source-links">
       <a class="button" href="https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01" target="_blank" rel="noopener">Read it at CISA</a>
     </p>
+    <section class="block">
+      <h2>The flaws</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Flaws in this story">
+        <table>
+          <thead><tr><th scope="col">ID</th><th scope="col">Score</th><th scope="col">Affects</th><th scope="col">Attacks confirmed by CISA</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-128062" target="_blank" rel="noopener">CVE-2026-128062</a></td>
+              <td>6.5</td>
+              <td>Innovar Healthcare BridgeLink</td>
+              <td>Not yet</td>
+            </tr>
+            <tr>
+              <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-128061" target="_blank" rel="noopener">CVE-2026-128061</a></td>
+              <td>6.4</td>
+              <td>Innovar Healthcare BridgeLink</td>
+              <td>Not yet</td>
+            </tr>
+            <tr>
+              <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-128050" target="_blank" rel="noopener">CVE-2026-128050</a></td>
+              <td>9.8</td>
+              <td>Nextgen Healthcare Mirth Connect</td>
+              <td>Not yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
     <section class="block">
       <h2>Related stories</h2>
       <ul class="rows">

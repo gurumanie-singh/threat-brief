@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Threat Brief: Two software flaws are being attacked right now.</title>
   <meta name="description" content="Two software flaws are being attacked right now. If you use Apple products, start with the first section.">
   <meta name="theme-color" content="#000000">
@@ -45,13 +46,13 @@
   <div class="planet" id="sky" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
   <canvas id="globe" aria-hidden="true" data-attacks="2"></canvas>
   <div class="wrap hero-text">
-    <p class="hero-date"><time id="today" datetime="2026-12-23T02:01:34Z">Tuesday 22 December</time></p>
+    <p class="hero-date"><time id="today" datetime="2026-12-23T03:03:26Z">Tuesday 22 December</time></p>
     <h1>Two software flaws are being attacked right now.</h1>
     <p class="hero-detail">If you use Apple products, start with the first section.</p>
     <div class="hero-start">
       <a class="button" href="#brief">Start reading</a>
-      <p class="hero-count"><strong>30 stories, 7 minutes</strong><br>
-<span id="updated">Updated <time datetime="2026-12-23T02:01:34Z">22 December, 20:01 CST</time></span></p>
+      <p class="hero-count"><strong>29 stories, 7 minutes</strong><br>
+<span id="updated">Updated <time datetime="2026-12-23T03:03:26Z">22 December, 21:03 CST</time></span></p>
     </div>
   </div>
   <a id="globe-label" href="#brief" tabindex="-1" aria-hidden="true"><b></b><span></span></a>
@@ -64,7 +65,7 @@
           <li data-tone="alert"><a href="#fix-first">Fix first<span>3</span></a></li>
           <li><a href="#big-stories">Big stories<span>5</span></a></li>
           <li data-tone="breaches"><a href="#breaches">Breaches<span>2</span></a></li>
-          <li data-tone="attacks"><a href="#attacks-and-scams">Attacks and scams<span>9</span></a></li>
+          <li data-tone="attacks"><a href="#attacks-and-scams">Attacks and scams<span>8</span></a></li>
           <li data-tone="flaws"><a href="#flaws-and-fixes">Flaws and fixes<span>4</span></a></li>
           <li data-tone="law"><a href="#law-and-policy">Law and policy<span>3</span></a></li>
           <li data-tone="research"><a href="#research-and-industry">Research and industry<span>4</span></a></li>
@@ -231,22 +232,16 @@
     </div>
   </div>
 </article>
-        <article class="story short" id="s-49139760ba84821c" data-id="49139760ba84821c" data-tone="breaches" data-words="57">
+        <article class="story short" id="s-f2c40060380d3d93" data-id="f2c40060380d3d93" data-tone="breaches" data-words="52">
   <div>
-    <h3><a href="https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html" target="_blank" rel="noopener">ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants</a></h3>
-    <p class="summary">Marketing automation platform Click (formerly ClickDimensions) has taken its service offline amid reports of &#34;unauthorized abuse&#34; of customer <button class="term" type="button" aria-expanded="false" aria-controls="notes-49139760ba84821c" data-term="API key">application secrets</button>. &#34;As a precautionary measure, we have temporarily taken our platform offline while our technical teams investigate and assess unusual activity,&#34; Click said in an alert.</p>
+<p class="kicker"><span>United States</span></p>
+    <h3><a href="https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach" target="_blank" rel="noopener">Guitar Center says <span class="nb">4.3 million</span> had payment card info stolen during Black Friday breach</a></h3>
+    <p class="summary">The California-based company filed breach notifications in four states telling victims that it suffered a cyberattack on its e-commerce system on November 27. Most of the payment cards appeared to have already expired, according to notifications.</p>
     <div class="meta">
-      <span class="sources"><a href="https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html" target="_blank" rel="noopener">The Hacker News</a></span>
-      <time datetime="2026-12-22T02:26:28Z">21 December, 20:26 CST</time>
-<a href="articles/49139760ba84821c.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-49139760ba84821c">Explain application secrets and Tenants</button>
-    </div>
+      <span class="sources"><a href="https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach" target="_blank" rel="noopener">The Record</a></span>
+      <time datetime="2026-12-22T18:51:00Z">22 December, 12:51 CST</time>
+<a href="articles/f2c40060380d3d93.html">Details</a>    </div>
   </div>
-<div class="notes" id="notes-49139760ba84821c" role="note" aria-label="Words explained">
-  <dl>
-    <div data-term="API key"><dt>application secrets</dt><dd>A password that programs use to talk to each other.</dd></div>
-    <div data-term="tenant"><dt>Tenants</dt><dd>One customer&#39;s separate space inside a shared cloud service.</dd></div>
-  </dl>
-</div>
 </article>
       </section>
       <section class="section" id="attacks-and-scams" aria-labelledby="h-attacks-and-scams" data-tone="attacks">
@@ -296,22 +291,6 @@
       <time datetime="2026-12-22T12:18:55Z">22 December, 06:18 CST</time>
 <a href="articles/e04d2ca84ae0fa69.html">Details</a>    </div>
   </div>
-</article>
-        <article class="story short" id="s-f1895ff4247eaab4" data-id="f1895ff4247eaab4" data-tone="attacks" data-words="52">
-  <div>
-    <h3><a href="https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html" target="_blank" rel="noopener">Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign</a></h3>
-    <p class="summary">Microsoft on Monday disclosed details of an artificial intelligence (AI)-assisted campaign that has targeted Ivanti&#39;s service principals and application integrations created under Entra ID <button class="term" type="button" aria-expanded="false" aria-controls="notes-f1895ff4247eaab4" data-term="tenant">tenants</button> since December 19, 2026. The campaign is being tracked by the tech giant under the moniker Storm-3429.</p>
-    <div class="meta">
-      <span class="sources"><a href="https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html" target="_blank" rel="noopener">The Hacker News</a></span>
-      <time datetime="2026-12-22T02:28:11Z">21 December, 20:28 CST</time>
-<a href="articles/f1895ff4247eaab4.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-f1895ff4247eaab4">Explain tenants</button>
-    </div>
-  </div>
-<div class="notes" id="notes-f1895ff4247eaab4" role="note" aria-label="Words explained">
-  <dl>
-    <div data-term="tenant" class="again"><dt>tenants</dt><dd>One customer&#39;s separate space inside a shared cloud service.</dd></div>
-  </dl>
-</div>
 </article>
         <article class="story short" id="s-3cf6d0d742f1b0bf" data-id="3cf6d0d742f1b0bf" data-tone="attacks" data-words="38">
   <div>
@@ -513,11 +492,11 @@
 <a href="articles/f4a31a923ee62b7a.html">Details</a>    </div>
   </div>
 </article>
-        <article class="story short" id="s-1ae9f1d214604256" data-id="1ae9f1d214604256" data-tone="research" data-words="50">
+        <article class="story short" id="s-1ae9f1d214604256" data-id="1ae9f1d214604256" data-tone="research" data-words="51">
   <div>
 <p class="kicker"><span>China</span></p>
     <h3><a href="https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html" target="_blank" rel="noopener">Tophant&#39;s MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym</a></h3>
-    <p class="summary">Shanghai-based cybersecurity and AI security firm Tophant Technology has detailed the technical architecture and dual-use safeguards behind MopMonk-DS-1.0-Preview—a domain-specific large language model developed by its MopMonk AI research unit for offensive security, specifically engineered for authorized red-teaming, penetration…</p>
+    <p class="summary">Shanghai-based cybersecurity and AI security firm Tophant Technology has detailed the technical architecture and dual-use safeguards behind MopMonk-DS-1.0-Preview—a domain-specific large language model developed by its MopMonk AI research unit for offensive security, specifically engineered for authorized red-teaming, penetration testing,</p>
     <div class="meta">
       <span class="sources"><a href="https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html" target="_blank" rel="noopener">The Hacker News</a></span>
       <time datetime="2026-12-22T12:00:00Z">22 December, 06:00 CST</time>
@@ -555,7 +534,7 @@
     </div>
   </footer>
   <script src="assets/app.js?v=62502d12" defer></script>
-<script id="globe-places" type="application/json">[{"alert": true, "at": [39.5, -98.0], "count": 6, "name": "United States", "story": "s-88d71be327925d54", "title": "CISA confirms attackers are using flaws in Apple iOS and iPadOS and ServiceNow AI Platform", "tone": "alert"}, {"alert": false, "at": [-25.0, 134.0], "count": 2, "name": "Australia", "story": "s-c71012c7ef3830b4", "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data", "tone": "breaches"}, {"alert": false, "at": [51.1, 10.4], "count": 2, "name": "Germany", "story": "s-fa1da16fc638ea94", "title": "German police investigate teen behind AI-built Prime Market drug platform", "tone": "law"}, {"alert": false, "at": [36.5, 138.0], "count": 2, "name": "Japan", "story": "s-02b7b51af5687888", "title": "Insurance giant Sompo warns of breach exposing 27.6 million records", "tone": "breaches"}, {"alert": false, "at": [53.5, -1.8], "count": 2, "name": "United Kingdom", "story": "s-3cf6d0d742f1b0bf", "title": "UK Labour Party confirms member data \u2018accessed\u2019 in cyber incident", "tone": "attacks"}, {"alert": false, "at": [35.0, 103.0], "count": 1, "name": "China", "story": "s-1ae9f1d214604256", "title": "Tophant\u0027s MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym", "tone": "research"}, {"alert": false, "at": [46.6, 2.4], "count": 1, "name": "France", "story": "s-e9b859ae958bbb49", "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge", "tone": "law"}, {"alert": false, "at": [46.8, 8.2], "count": 1, "name": "Switzerland", "story": "s-18785b7ef58a2fbf", "title": "Nestl\u00e9 data breach exposed information of 1 million accounts", "tone": "breaches"}]</script>
+<script id="globe-places" type="application/json">[{"alert": true, "at": [39.5, -98.0], "count": 7, "name": "United States", "story": "s-88d71be327925d54", "title": "CISA confirms attackers are using flaws in Apple iOS and iPadOS and ServiceNow AI Platform", "tone": "alert"}, {"alert": false, "at": [-25.0, 134.0], "count": 2, "name": "Australia", "story": "s-c71012c7ef3830b4", "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data", "tone": "breaches"}, {"alert": false, "at": [51.1, 10.4], "count": 2, "name": "Germany", "story": "s-fa1da16fc638ea94", "title": "German police investigate teen behind AI-built Prime Market drug platform", "tone": "law"}, {"alert": false, "at": [36.5, 138.0], "count": 2, "name": "Japan", "story": "s-02b7b51af5687888", "title": "Insurance giant Sompo warns of breach exposing 27.6 million records", "tone": "breaches"}, {"alert": false, "at": [53.5, -1.8], "count": 2, "name": "United Kingdom", "story": "s-3cf6d0d742f1b0bf", "title": "UK Labour Party confirms member data \u2018accessed\u2019 in cyber incident", "tone": "attacks"}, {"alert": false, "at": [35.0, 103.0], "count": 1, "name": "China", "story": "s-1ae9f1d214604256", "title": "Tophant\u0027s MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym", "tone": "research"}, {"alert": false, "at": [46.6, 2.4], "count": 1, "name": "France", "story": "s-e9b859ae958bbb49", "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge", "tone": "law"}, {"alert": false, "at": [46.8, 8.2], "count": 1, "name": "Switzerland", "story": "s-18785b7ef58a2fbf", "title": "Nestl\u00e9 data breach exposed information of 1 million accounts", "tone": "breaches"}]</script>
 <script src="assets/globe.js?v=e5458c14" defer></script>
 </body>
 </html>

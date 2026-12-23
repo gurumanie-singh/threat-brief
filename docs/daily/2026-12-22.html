@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>22 December 2026 | Threat Brief</title>
   <meta name="description" content="Two software flaws were under attack. ">
   <meta name="theme-color" content="#000000">
@@ -30,9 +31,9 @@
         <a class="today" href="../index.html">Today</a>
         <a href="../archive/index.html">Archive</a>
       </nav>
-<a class="marker" id="marker" href="#brief" data-minutes="6" data-pace="200">
+<a class="marker" id="marker" href="#brief" data-minutes="7" data-pace="200">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="night" cx="12" cy="12" r="10"/><path class="daylight" d=""/></svg>
-  <span class="sr-only">Reading time left: </span><span id="minutes-left">6 min</span>
+  <span class="sr-only">Reading time left: </span><span id="minutes-left">7 min</span>
 </a>
 <button class="theme" id="theme" type="button" aria-label="Switch to light theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -50,7 +51,7 @@
     <p class="hero-detail"></p>
     <div class="hero-start">
       <a class="button" href="#brief">Start reading</a>
-      <p class="hero-count"><strong>28 stories, 6 minutes</strong><br>
+      <p class="hero-count"><strong>29 stories, 7 minutes</strong><br>
 Everything reported that day</p>
     </div>
   </div>
@@ -63,7 +64,7 @@ Everything reported that day</p>
         <ol>
           <li data-tone="alert"><a href="#fix-first">Fix first<span>3</span></a></li>
           <li><a href="#big-stories">Big stories<span>5</span></a></li>
-          <li data-tone="breaches"><a href="#breaches">Breaches<span>1</span></a></li>
+          <li data-tone="breaches"><a href="#breaches">Breaches<span>2</span></a></li>
           <li data-tone="attacks"><a href="#attacks-and-scams">Attacks and scams<span>8</span></a></li>
           <li data-tone="flaws"><a href="#flaws-and-fixes">Flaws and fixes<span>4</span></a></li>
           <li data-tone="law"><a href="#law-and-policy">Law and policy<span>3</span></a></li>
@@ -229,6 +230,17 @@ Everything reported that day</p>
       <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/" target="_blank" rel="noopener">BleepingComputer</a></span>
       <time datetime="2026-12-22T21:25:12Z">22 December, 15:25 CST</time>
     </div>
+  </div>
+</article>
+        <article class="story short" id="s-f2c40060380d3d93" data-id="f2c40060380d3d93" data-tone="breaches" data-words="52">
+  <div>
+<p class="kicker"><span>United States</span></p>
+    <h3><a href="https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach" target="_blank" rel="noopener">Guitar Center says <span class="nb">4.3 million</span> had payment card info stolen during Black Friday breach</a></h3>
+    <p class="summary">The California-based company filed breach notifications in four states telling victims that it suffered a cyberattack on its e-commerce system on November 27. Most of the payment cards appeared to have already expired, according to notifications.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach" target="_blank" rel="noopener">The Record</a></span>
+      <time datetime="2026-12-22T18:51:00Z">22 December, 12:51 CST</time>
+<a href="../articles/f2c40060380d3d93.html">Details</a>    </div>
   </div>
 </article>
       </section>
@@ -480,11 +492,11 @@ Everything reported that day</p>
 <a href="../articles/f4a31a923ee62b7a.html">Details</a>    </div>
   </div>
 </article>
-        <article class="story short" id="s-1ae9f1d214604256" data-id="1ae9f1d214604256" data-tone="research" data-words="50">
+        <article class="story short" id="s-1ae9f1d214604256" data-id="1ae9f1d214604256" data-tone="research" data-words="51">
   <div>
 <p class="kicker"><span>China</span></p>
     <h3><a href="https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html" target="_blank" rel="noopener">Tophant&#39;s MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym</a></h3>
-    <p class="summary">Shanghai-based cybersecurity and AI security firm Tophant Technology has detailed the technical architecture and dual-use safeguards behind MopMonk-DS-1.0-Preview—a domain-specific large language model developed by its MopMonk AI research unit for offensive security, specifically engineered for authorized red-teaming, penetration…</p>
+    <p class="summary">Shanghai-based cybersecurity and AI security firm Tophant Technology has detailed the technical architecture and dual-use safeguards behind MopMonk-DS-1.0-Preview—a domain-specific large language model developed by its MopMonk AI research unit for offensive security, specifically engineered for authorized red-teaming, penetration testing,</p>
     <div class="meta">
       <span class="sources"><a href="https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html" target="_blank" rel="noopener">The Hacker News</a></span>
       <time datetime="2026-12-22T12:00:00Z">22 December, 06:00 CST</time>
@@ -514,7 +526,7 @@ Everything reported that day</p>
     </div>
   </footer>
   <script src="../assets/app.js?v=62502d12" defer></script>
-<script id="globe-places" type="application/json">[{"alert": true, "at": [39.5, -98.0], "count": 6, "name": "United States", "story": "s-88d71be327925d54", "title": "CISA confirms attackers are using flaws in Apple iOS and iPadOS and ServiceNow AI Platform", "tone": "alert"}, {"alert": false, "at": [-25.0, 134.0], "count": 2, "name": "Australia", "story": "s-c71012c7ef3830b4", "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data", "tone": "breaches"}, {"alert": false, "at": [51.1, 10.4], "count": 2, "name": "Germany", "story": "s-fa1da16fc638ea94", "title": "German police investigate teen behind AI-built Prime Market drug platform", "tone": "law"}, {"alert": false, "at": [36.5, 138.0], "count": 2, "name": "Japan", "story": "s-02b7b51af5687888", "title": "Insurance giant Sompo warns of breach exposing 27.6 million records", "tone": "breaches"}, {"alert": false, "at": [53.5, -1.8], "count": 2, "name": "United Kingdom", "story": "s-3cf6d0d742f1b0bf", "title": "UK Labour Party confirms member data \u2018accessed\u2019 in cyber incident", "tone": "attacks"}, {"alert": false, "at": [35.0, 103.0], "count": 1, "name": "China", "story": "s-1ae9f1d214604256", "title": "Tophant\u0027s MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym", "tone": "research"}, {"alert": false, "at": [46.6, 2.4], "count": 1, "name": "France", "story": "s-e9b859ae958bbb49", "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge", "tone": "law"}, {"alert": false, "at": [46.8, 8.2], "count": 1, "name": "Switzerland", "story": "s-18785b7ef58a2fbf", "title": "Nestl\u00e9 data breach exposed information of 1 million accounts", "tone": "breaches"}]</script>
+<script id="globe-places" type="application/json">[{"alert": true, "at": [39.5, -98.0], "count": 7, "name": "United States", "story": "s-88d71be327925d54", "title": "CISA confirms attackers are using flaws in Apple iOS and iPadOS and ServiceNow AI Platform", "tone": "alert"}, {"alert": false, "at": [-25.0, 134.0], "count": 2, "name": "Australia", "story": "s-c71012c7ef3830b4", "title": "Hackers breach Microsoft Cloud Partner environments at Dicker Data", "tone": "breaches"}, {"alert": false, "at": [51.1, 10.4], "count": 2, "name": "Germany", "story": "s-fa1da16fc638ea94", "title": "German police investigate teen behind AI-built Prime Market drug platform", "tone": "law"}, {"alert": false, "at": [36.5, 138.0], "count": 2, "name": "Japan", "story": "s-02b7b51af5687888", "title": "Insurance giant Sompo warns of breach exposing 27.6 million records", "tone": "breaches"}, {"alert": false, "at": [53.5, -1.8], "count": 2, "name": "United Kingdom", "story": "s-3cf6d0d742f1b0bf", "title": "UK Labour Party confirms member data \u2018accessed\u2019 in cyber incident", "tone": "attacks"}, {"alert": false, "at": [35.0, 103.0], "count": 1, "name": "China", "story": "s-1ae9f1d214604256", "title": "Tophant\u0027s MopMonk Security LLM Lifts DeepSeek Score by 58% on ExploitGym", "tone": "research"}, {"alert": false, "at": [46.6, 2.4], "count": 1, "name": "France", "story": "s-e9b859ae958bbb49", "title": "Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge", "tone": "law"}, {"alert": false, "at": [46.8, 8.2], "count": 1, "name": "Switzerland", "story": "s-18785b7ef58a2fbf", "title": "Nestl\u00e9 data breach exposed information of 1 million accounts", "tone": "breaches"}]</script>
 <script src="../assets/globe.js?v=e5458c14" defer></script>
 </body>
 </html>

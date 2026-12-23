@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>25 November 2026 | Threat Brief</title>
-  <meta name="description" content="Five software flaws were under attack. They included OSGeo, Palo Alto Networks and Vates.">
+  <meta name="description" content="Five software flaws were under attack. They included Vates, OSGeo and Palo Alto Networks.">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Threat Brief">
   <meta property="og:title" content="25 November 2026 | Threat Brief">
-  <meta property="og:description" content="Five software flaws were under attack. They included OSGeo, Palo Alto Networks and Vates.">
+  <meta property="og:description" content="Five software flaws were under attack. They included Vates, OSGeo and Palo Alto Networks.">
   <meta property="og:image" content="https://threat-brief.forfriendsake.com/assets/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://threat-brief.forfriendsake.com/daily/2026-11-25.html">
@@ -47,7 +48,7 @@
   <div class="wrap hero-text">
     <p class="hero-date">Wednesday 25 November 2026</p>
     <h1>Five software flaws were under attack.</h1>
-    <p class="hero-detail">They included OSGeo, Palo Alto Networks and Vates.</p>
+    <p class="hero-detail">They included Vates, OSGeo and Palo Alto Networks.</p>
     <div class="hero-start">
       <a class="button" href="#brief">Start reading</a>
       <p class="hero-count"><strong>17 stories, 5 minutes</strong><br>
@@ -76,6 +77,30 @@ Everything reported that day</p>
         <header class="section-head">
           <h2 id="h-fix-first">Fix first</h2>
 <p>Flaws that are under attack, and critical ones to patch before they are.</p>        </header>
+        <article class="story full" id="s-0bce7f9968a5f452" data-id="0bce7f9968a5f452" data-tone="alert" data-words="85">
+  <div>
+<p class="kicker"><span>United States</span></p>
+    <h3><a href="https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA confirms attackers are using flaws in Vates Xen Orchestra, Mitel MiCollab, Hewlett Packard Enterprise (HPE) and 1 more</a></h3>
+    <p class="summary"><button class="term" type="button" aria-expanded="false" aria-controls="notes-0bce7f9968a5f452" data-term="CISA">CISA</button> has added 10 new vulnerabilities to its <button class="term" type="button" aria-expanded="false" aria-controls="notes-0bce7f9968a5f452" data-term="KEV">Known Exploited Vulnerabilities</button> (KEV) Catalog, based on evidence of active exploitation.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using at least one of these now.</li>
+      <li data-kind="power">They can let an attacker run their own code.</li>
+      <li data-kind="score">Severity: up to <b>10</b> out of 10.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use any of the products named, install the latest update now. US government agencies have until 28 November.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a></span>
+      <time datetime="2026-11-25T12:00:00Z">25 November, 06:00 CST</time>
+<a href="../articles/0bce7f9968a5f452.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-0bce7f9968a5f452">Explain CISA and Known Exploited Vulnerabilities</button>
+    </div>
+  </div>
+<div class="notes" id="notes-0bce7f9968a5f452" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="CISA"><dt>CISA</dt><dd>The US government&#39;s cybersecurity agency.</dd></div>
+    <div data-term="KEV"><dt>Known Exploited Vulnerabilities</dt><dd>The US government&#39;s list of flaws that attackers are confirmed to be using.</dd></div>
+  </dl>
+</div>
+</article>
         <article class="story full" id="s-f1d09580b38605b4" data-id="f1d09580b38605b4" data-tone="alert" data-words="57">
   <div>
     <h3><a href="https://thehackernews.com/2026/11/hackers-exploited-cvss-100-hexpm-rce.html" target="_blank" rel="noopener">Hackers Exploited CVSS 10.0 Hex.pm RCE Flaw to Compromise 6 Package Registry Servers</a></h3>
@@ -99,13 +124,14 @@ Everything reported that day</p>
   </dl>
 </div>
 </article>
-        <article class="story full" id="s-2cfd50751b51ae71" data-id="2cfd50751b51ae71" data-tone="alert" data-words="66">
+        <article class="story full" id="s-2cfd50751b51ae71" data-id="2cfd50751b51ae71" data-tone="alert" data-words="73">
   <div>
     <h3><a href="https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html" target="_blank" rel="noopener">Hackers Exploit Two GeoServer Flaws as Researchers Warn of Unauthenticated RCE Chains</a></h3>
     <p class="summary"><button class="term" type="button" aria-expanded="false" aria-controls="notes-2cfd50751b51ae71" data-term="threat actor">Threat actors</button> are actively exploiting two newly patched security flaws in GeoServer, according to watchTowr.</p>
     <ul class="why">
       <li data-kind="attack">Attackers are using at least one of these now.</li>
       <li data-kind="power">They can let an attacker run their own code, with no login needed.</li>
+      <li data-kind="score">Severity: up to <b>8.8</b> out of 10.</li>
     </ul>
     <p class="todo"><strong>What to do</strong>If you use OSGeo GeoServer, install the latest update now. US government agencies have until 30 November.</p>
     <div class="meta">
@@ -138,29 +164,6 @@ Everything reported that day</p>
 <div class="notes" id="notes-d2a83b9f710a3436" role="note" aria-label="Words explained">
   <dl>
     <div data-term="threat actor" class="again"><dt>Threat actors</dt><dd>The person or group behind an attack.</dd></div>
-  </dl>
-</div>
-</article>
-        <article class="story full" id="s-0bce7f9968a5f452" data-id="0bce7f9968a5f452" data-tone="alert" data-words="78">
-  <div>
-<p class="kicker"><span>United States</span></p>
-    <h3><a href="https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA confirms attackers are using flaws in Vates Xen Orchestra, Mitel MiCollab, Hewlett Packard Enterprise (HPE) and 1 more</a></h3>
-    <p class="summary"><button class="term" type="button" aria-expanded="false" aria-controls="notes-0bce7f9968a5f452" data-term="CISA">CISA</button> has added 10 new vulnerabilities to its <button class="term" type="button" aria-expanded="false" aria-controls="notes-0bce7f9968a5f452" data-term="KEV">Known Exploited Vulnerabilities</button> (KEV) Catalog, based on evidence of active exploitation.</p>
-    <ul class="why">
-      <li data-kind="attack">Attackers are using at least one of these now.</li>
-      <li data-kind="power">They can let an attacker run their own code.</li>
-    </ul>
-    <p class="todo"><strong>What to do</strong>If you use any of the products named, install the latest update now. US government agencies have until 28 November.</p>
-    <div class="meta">
-      <span class="sources"><a href="https://www.cisa.gov/news-events/alerts/2026/11/25/cisa-adds-10-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a></span>
-      <time datetime="2026-11-25T12:00:00Z">25 November, 06:00 CST</time>
-<a href="../articles/0bce7f9968a5f452.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-0bce7f9968a5f452">Explain CISA and Known Exploited Vulnerabilities</button>
-    </div>
-  </div>
-<div class="notes" id="notes-0bce7f9968a5f452" role="note" aria-label="Words explained">
-  <dl>
-    <div data-term="CISA"><dt>CISA</dt><dd>The US government&#39;s cybersecurity agency.</dd></div>
-    <div data-term="KEV"><dt>Known Exploited Vulnerabilities</dt><dd>The US government&#39;s list of flaws that attackers are confirmed to be using.</dd></div>
   </dl>
 </div>
 </article>
@@ -297,10 +300,10 @@ Everything reported that day</p>
   </dl>
 </div>
 </article>
-        <article class="story short" id="s-538f2fab50eaf236" data-id="538f2fab50eaf236" data-tone="attacks" data-words="49">
+        <article class="story short" id="s-538f2fab50eaf236" data-id="538f2fab50eaf236" data-tone="attacks" data-words="63">
   <div>
     <h3><a href="https://thehackernews.com/2026/11/wordpress-blocks-six-backdoored-wp.html" target="_blank" rel="noopener">WordPress Blocks Six Backdoored WP Connect Plugins Before Malicious Releases Go Live</a></h3>
-    <p class="summary">WordPress has removed six WordPress plugins developed by WP Connect after they were <button class="term" type="button" aria-expanded="false" aria-controls="notes-538f2fab50eaf236" data-term="backdoor">backdoored</button> on November 22, 2026, to enable <button class="term" type="button" aria-expanded="false" aria-controls="notes-538f2fab50eaf236" data-term="code execution">arbitrary code</button> execution on sites that have them installed, following a suspected compromise of the developer&#39;s account.</p>
+    <p class="summary">WordPress has removed six WordPress plugins developed by WP Connect after they were <button class="term" type="button" aria-expanded="false" aria-controls="notes-538f2fab50eaf236" data-term="backdoor">backdoored</button> on November 22, 2026, to enable <button class="term" type="button" aria-expanded="false" aria-controls="notes-538f2fab50eaf236" data-term="code execution">arbitrary code</button> execution on sites that have them installed, following a suspected compromise of the developer&#39;s account. The WordPress plugins team has independently detected and blocked the threat before it could</p>
     <div class="meta">
       <span class="sources"><a href="https://thehackernews.com/2026/11/wordpress-blocks-six-backdoored-wp.html" target="_blank" rel="noopener">The Hacker News</a></span>
       <time datetime="2026-11-25T06:21:12Z">25 November, 00:21 CST</time>

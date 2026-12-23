@@ -1,724 +1,391 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Threat Brief — 18 December 2026</title>
-  <meta name="description" content="Daily cybersecurity intelligence briefing">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>18 December 2026 | Threat Brief</title>
+  <meta name="description" content="Six software flaws were under attack. They included Barracuda, SonicWall and Mitel.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Threat Brief">
+  <meta property="og:title" content="18 December 2026 | Threat Brief">
+  <meta property="og:description" content="Six software flaws were under attack. They included Barracuda, SonicWall and Mitel.">
+  <meta property="og:image" content="https://gurumanie-singh.github.io/threat-brief/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://gurumanie-singh.github.io/threat-brief/daily/2026-12-18.html">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="preload" href="../assets/fonts/brief-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/style.css?v=20560af9">
+  <script src="../assets/theme.js?v=052e97a7"></script>
 </head>
 <body>
-  <nav class="site-nav">
-    <a href="../index.html" class="nav-logo">Threat Brief</a>
-    <div class="nav-right">
-      <a href="../index.html" class="nav-link">Latest</a>
-      <a href="../archive/index.html" class="nav-link">Archive</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
-    </div>
-  </nav>
-
-  <main>
-<div class="section-inner">
-  <a href="../index.html" class="back-link">← Back to latest</a>
-
-  <div class="brief-header">
-    <div class="brief-primary">
-      <h1 class="brief-title">18 December 2026</h1>
-      <span class="brief-sub">20 articles</span>
-    </div>
-  </div>
-
-  <div class="summary-strip">
-    <div class="strip-section">
-      <span class="strip-label">Situation</span>
-      <ul class="strip-bullets">
-        <li>4 critical-severity issues detected with active exploitation reported</li>
-        <li>AWS ecosystem affected by multiple advisories</li>
-        <li>Several new data breach disclosures reported</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="controls-bar" id="controlsBar">
-    <div class="search-wrap">
-      <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="search" class="search-input" id="searchInput" placeholder="Search articles, CVEs, vendors..." autocomplete="off">
-      <button class="search-clear" id="searchClear" aria-label="Clear search">×</button>
-    </div>
-    <div class="quick-filters" id="quickFilters">
-      <button class="qf-btn qf-critical" data-filter-group="severity" data-filter-value="critical">critical</button>
-      <button class="qf-btn qf-high" data-filter-group="severity" data-filter-value="high">high</button>
-      <button class="qf-btn qf-medium" data-filter-group="severity" data-filter-value="medium">medium</button>
-      <button class="qf-btn qf-low" data-filter-group="severity" data-filter-value="low">low</button>
-      <button class="qf-btn qf-more" id="moreFiltersBtn" aria-expanded="false">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
-        More
+  <a class="skip" href="#main">Skip to the news</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">Threat Brief</a>
+      <nav aria-label="Main">
+        <a class="today" href="../index.html">Today</a>
+        <a href="../archive/index.html">Archive</a>
+      </nav>
+<a class="marker" id="marker" href="#brief" data-minutes="5" data-pace="200">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="night" cx="12" cy="12" r="10"/><path class="daylight" d=""/></svg>
+  <span class="sr-only">Reading time left: </span><span id="minutes-left">5 min</span>
+</a>
+<button class="theme" id="theme" type="button" aria-label="Switch to light theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
-  </div>
-
-  <div class="filter-results-count" id="filterCount" style="display:none"></div>
-
-  <div class="adv-filters" id="advFilters" hidden>
-    <div class="adv-group">
-      <span class="adv-label">Vendor / Technology</span>
-      <div class="adv-pills">
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="AWS">AWS</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Cisco">Cisco</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Apple">Apple</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Microsoft">Microsoft</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Linux">Linux</button>
-      </div>
-    </div>
-    <div class="adv-group">
-      <span class="adv-label">Threat Type</span>
-      <div class="adv-pills">
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="malware">malware</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="vulnerability">vulnerability</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="exploit">exploit</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="cve">cve</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="breach">breach</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="patch">patch</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="phishing">phishing</button>
-      </div>
+  </header>
+  <main id="main">
+<section class="hero" aria-label="Today in one sentence">
+  <div class="planet" id="sky" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
+  <canvas id="globe" aria-hidden="true" data-attacks="6"></canvas>
+  <div class="wrap hero-text">
+    <p class="hero-date">Friday 18 December 2026</p>
+    <h1>Six software flaws were under attack.</h1>
+    <p class="hero-detail">They included Barracuda, SonicWall and Mitel.</p>
+    <div class="hero-start">
+      <a class="button" href="#brief">Start reading</a>
+      <p class="hero-count"><strong>16 stories, 5 minutes</strong><br>
+Everything reported that day</p>
     </div>
   </div>
-
-  <div class="article-card card--medium"
-       data-tags="breach,malware,phishing"
-       data-vendors=""
-       data-severity="medium"
-       data-title="new rust-based suomirat backdoor with worming capabilities deployed via clickfix attacks"
-       data-id="6fd02d3da52624ff"
-       data-published="2026-12-18T23:15:31+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-18T23:15:31+05:30" title="18 December 2026, 11:45">18 December 2026, 11:45</time>
+  <a id="globe-label" href="#brief" tabindex="-1" aria-hidden="true"><b></b><span></span></a>
+</section>
+<div class="brief" id="brief">
+  <div class="wrap">
+    <nav class="rail" aria-label="Sections">
+      <div>
+        <ol>
+          <li data-tone="alert"><a href="#fix-first">Fix first<span>6</span></a></li>
+          <li><a href="#big-stories">Big stories<span>5</span></a></li>
+          <li data-tone="breaches"><a href="#breaches">Breaches<span>2</span></a></li>
+          <li data-tone="attacks"><a href="#attacks-and-scams">Attacks and scams<span>2</span></a></li>
+          <li data-tone="flaws"><a href="#flaws-and-fixes">Flaws and fixes<span>1</span></a></li>
+        </ol>
+        <button id="notes-switch" type="button" hidden>Hide word notes</button>
       </div>
-      <h3 class="card-title">New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks</h3>
-      <p class="card-summary">ClickFix social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based backdoor called SUOMIRAT.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Technical</span><span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">breach</span>
-          <span class="ttag">malware</span>
-          <span class="ttag">phishing</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/6fd02d3da52624ff.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--critical"
-       data-tags="cve,exploit,vulnerability"
-       data-vendors=""
-       data-severity="critical"
-       data-title="hackers exploit eight mitel micollab and mivoice flaws, including critical rce bugs"
-       data-id="9267f971186212a4"
-       data-published="2026-12-18T23:14:35+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-critical">critical</span>
-        <time class="meta-time" data-iso="2026-12-18T23:14:35+05:30" title="18 December 2026, 11:44">18 December 2026, 11:44</time>
-      </div>
-      <h3 class="card-title">Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs</h3>
-      <p class="card-summary">Mitel on Thursday confirmed that threat actors are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Technical</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">cve</span>
-          <span class="ttag">exploit</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <div class="card-related">Also: CISA Alerts</div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/9267f971186212a4.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
+    </nav>
+    <div class="stories">
+      <section class="section" id="fix-first" aria-labelledby="h-fix-first" data-tone="alert">
+        <header class="section-head">
+          <h2 id="h-fix-first">Fix first</h2>
+<p>Flaws that are under attack, and critical ones to patch before they are.</p>        </header>
+        <article class="story full" id="s-50ca7d2e5c3730ef" data-id="50ca7d2e5c3730ef" data-tone="alert" data-words="71">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html" target="_blank" rel="noopener">Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs</a></h3>
+    <p class="summary">Attackers have exploited a critical flaw in Barracuda Email Security Gateway (ESG) appliances to <button class="term" type="button" aria-expanded="false" aria-controls="notes-50ca7d2e5c3730ef" data-term="privilege escalation">gain root</button> access, install persistent malicious files, and remove log entries, Barracuda said yesterday. The appliances filter an organization&#39;s email.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using this now.</li>
+      <li data-kind="power">It lets an attacker run their own code.</li>
+      <li data-kind="score">Rated critical.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use Barracuda products, install the latest update.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html" target="_blank" rel="noopener">The Hacker News</a> and <a href="https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-18T11:24:48Z">18 December, 05:24 CST</time>
+<a href="../articles/50ca7d2e5c3730ef.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-50ca7d2e5c3730ef">Explain gain root</button>
     </div>
   </div>
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors=""
-       data-severity="medium"
-       data-title="hackers hit 2 polish energy companies, cause disruption"
-       data-id="ba31cc210b34e608"
-       data-published="2026-12-18T21:36:22+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-18T21:36:22+00:00" title="18 December 2026, 15:36">18 December 2026, 15:36</time>
-      </div>
-      <h3 class="card-title">Hackers Hit 2 Polish Energy Companies, Cause Disruption</h3>
-      <p class="card-summary">Governments are warning that major attacks on critical infrastructure targets like Poland&#39;s will grow more and more common in the AI era.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/ba31cc210b34e608.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware"
-       data-vendors=""
-       data-severity="medium"
-       data-title="how cisos are compressing post-quantum migration plans"
-       data-id="406c30e575b8044f"
-       data-published="2026-12-18T20:11:56+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-18T20:11:56+00:00" title="18 December 2026, 14:11">18 December 2026, 14:11</time>
-      </div>
-      <h3 class="card-title">How CISOs Are Compressing Post-Quantum Migration Plans</h3>
-      <p class="card-summary">Recent warnings about cryptographic weaknesses have security leaders accelerating the post-quantum cryptography migration plans, but moving faster without breaking things is hard.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/406c30e575b8044f.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/cybersecurity-operations/how-ciso-compressing-post-quantum-migration-plans" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="exploit,patch,vulnerability"
-       data-vendors="AWS,Cisco"
-       data-severity="medium"
-       data-title="max-severity cisco, barracuda edge device flaws under attack"
-       data-id="6167d5e9827032e1"
-       data-published="2026-12-18T18:38:26+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">AWS</span><span class="vtag">Cisco</span>        <time class="meta-time" data-iso="2026-12-18T18:38:26+00:00" title="18 December 2026, 12:38">18 December 2026, 12:38</time>
-      </div>
-      <h3 class="card-title">Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack</h3>
-      <p class="card-summary">Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in CISA&#39;s Known Exploited Vulnerabilities catalog.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">exploit</span>
-          <span class="ttag">patch</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/6167d5e9827032e1.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="breach,malware"
-       data-vendors=""
-       data-severity="medium"
-       data-title="quest diagnostics breach exposes health data of 2.45 million patients"
-       data-id="cc9b6ef2504b078d"
-       data-published="2026-12-18T17:41:27-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-18T17:41:27-05:00" title="18 December 2026, 16:41">18 December 2026, 16:41</time>
-      </div>
-      <h3 class="card-title">Quest Diagnostics breach exposes health data of 2.45 million patients</h3>
-      <p class="card-summary">Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals. [...]</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">breach</span>
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/cc9b6ef2504b078d.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware,vulnerability"
-       data-vendors="AWS"
-       data-severity="medium"
-       data-title="critical litellm proxy flaws enable admin takeover and ai provider api key theft"
-       data-id="5323f3bee28de4dc"
-       data-published="2026-12-18T17:32:23+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">AWS</span>        <time class="meta-time" data-iso="2026-12-18T17:32:23+05:30" title="18 December 2026, 06:02">18 December 2026, 06:02</time>
-      </div>
-      <h3 class="card-title">Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft</h3>
-      <p class="card-summary">Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the project&#39;s maintainers disclosed today in five security…</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-        </div>
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-text"><p>Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the project&#39;s maintainers disclosed today in five security advisories.</p></div>
-      <div class="detail-links">
-        <a href="../articles/5323f3bee28de4dc.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware"
-       data-vendors="Apple,Microsoft"
-       data-severity="medium"
-       data-title="suspected iranian hackers use fake atlantic council and cbs news sites to deliver backdoors"
-       data-id="d355f54e0393fc78"
-       data-published="2026-12-18T17:07:38+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">Apple</span><span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-12-18T17:07:38+05:30" title="18 December 2026, 05:37">18 December 2026, 05:37</time>
-      </div>
-      <h3 class="card-title">Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors</h3>
-      <p class="card-summary">A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows backdoors, according to new findings from Iru.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/d355f54e0393fc78.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors=""
-       data-severity="medium"
-       data-title="how to prove your ai guardrails stop real attacks"
-       data-id="7992f05b5fdb66a8"
-       data-published="2026-12-18T16:55:19+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-18T16:55:19+05:30" title="18 December 2026, 05:25">18 December 2026, 05:25</time>
-      </div>
-      <h3 class="card-title">How to Prove Your AI Guardrails Stop Real Attacks</h3>
-      <p class="card-summary">Security teams test their firewalls, EDR systems, and email gateways on a schedule, because experience has taught them that a configured control is not necessarily an effective one.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/7992f05b5fdb66a8.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--low"
-       data-tags="malware,patch,vulnerability"
-       data-vendors="AWS"
-       data-severity="low"
-       data-title="apache traffic server patches 39 vulnerabilities, including two cvss 3.1 flaws scoring 10.0"
-       data-id="73dc73215daa89ab"
-       data-published="2026-12-18T16:43:35+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-low">low</span>
-<span class="vtag">AWS</span>        <time class="meta-time" data-iso="2026-12-18T16:43:35+05:30" title="18 December 2026, 05:13">18 December 2026, 05:13</time>
-      </div>
-      <h3 class="card-title">Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0</h3>
-      <p class="card-summary">The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-          <span class="ttag">patch</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/73dc73215daa89ab.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors=""
-       data-severity="medium"
-       data-title="freshbooks takes accounting platform offline after security threat"
-       data-id="0326ef3c293b2a92"
-       data-published="2026-12-18T16:11:31-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-18T16:11:31-05:00" title="18 December 2026, 15:11">18 December 2026, 15:11</time>
-      </div>
-      <h3 class="card-title">FreshBooks takes accounting platform offline after security threat</h3>
-      <p class="card-summary">Cloud-based accounting and invoicing platform FreshBooks took its systems offline on Thursday after detecting a security threat, leaving customers unable to access their accounts for more than 24 hours. [...]</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/0326ef3c293b2a92.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="breach,malware"
-       data-vendors=""
-       data-severity="medium"
-       data-title="polish energy giants hit by cyberattacks disrupting gas station sales"
-       data-id="1ff60b70ff606d54"
-       data-published="2026-12-18T15:12:09-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-18T15:12:09-05:00" title="18 December 2026, 14:12">18 December 2026, 14:12</time>
-      </div>
-      <h3 class="card-title">Polish energy giants hit by cyberattacks disrupting gas station sales</h3>
-      <p class="card-summary">Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data. [...]</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">breach</span>
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/1ff60b70ff606d54.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors=""
-       data-severity="medium"
-       data-title="time to ownership is your largest hidden delay in reducing risk"
-       data-id="a46846cb1a716e76"
-       data-published="2026-12-18T15:00:00+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-18T15:00:00+00:00" title="18 December 2026, 09:00">18 December 2026, 09:00</time>
-      </div>
-      <h3 class="card-title">Time to Ownership Is Your Largest Hidden Delay in Reducing Risk</h3>
-      <p class="card-summary">If your team can&#39;t report time to ownership, you need to build that metric.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/a46846cb1a716e76.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/cyber-risk/ownership-is-your-largest-hidden-delay-reducing-risk" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware,vulnerability"
-       data-vendors=""
-       data-severity="medium"
-       data-title="side-channel attack could leak 1password vault data to any site"
-       data-id="76ac87d080cdafd6"
-       data-published="2026-12-18T14:54:51-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-18T14:54:51-05:00" title="18 December 2026, 13:54">18 December 2026, 13:54</time>
-      </div>
-      <h3 class="card-title">Side-channel attack could leak 1Password vault data to any site</h3>
-      <p class="card-summary">A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users&#39; names, and credit card data to any website users visit with their password vault is unlocked. [...]</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/76ac87d080cdafd6.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--critical"
-       data-tags="cve,exploit,vulnerability"
-       data-vendors="AWS"
-       data-severity="critical"
-       data-title="cisa flags 21 flaws under active attack, including pingam, barracuda esg, and drupal"
-       data-id="f37b866868dd2c47"
-       data-published="2026-12-18T14:26:08+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-critical">critical</span>
-<span class="vtag">AWS</span>        <time class="meta-time" data-iso="2026-12-18T14:26:08+05:30" title="18 December 2026, 02:56">18 December 2026, 02:56</time>
-      </div>
-      <h3 class="card-title">CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal</h3>
-      <p class="card-summary">Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active…</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-        </div>
-        <div class="card-tags">
-          <span class="ttag">cve</span>
-          <span class="ttag">exploit</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-text"><p>The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.</p></div>
-      <div class="detail-links">
-        <a href="../articles/f37b866868dd2c47.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors=""
-       data-severity="medium"
-       data-title="amid increasing attacks, small businesses need more government support"
-       data-id="0a16ee6e24f5106e"
-       data-published="2026-12-18T14:00:00+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-18T14:00:00+00:00" title="18 December 2026, 08:00">18 December 2026, 08:00</time>
-      </div>
-      <h3 class="card-title">Amid Increasing Attacks, Small Businesses Need More Government Support</h3>
-      <p class="card-summary">The G7 Working Group on Cybersecurity says attacks on small and midsize enterprises (SMEs) put supply chains and the great economy at risk.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/0a16ee6e24f5106e.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/cybersecurity-operations/increasing-attacks-small-businesses-government-support" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors=""
-       data-severity="medium"
-       data-title="1password hack began with a fake job interview and led to customer account data theft"
-       data-id="00566269763e8c01"
-       data-published="2026-12-18T11:34:58+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-18T11:34:58+05:30" title="18 December 2026, 00:04">18 December 2026, 00:04</time>
-      </div>
-      <h3 class="card-title">1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft</h3>
-      <p class="card-summary">An attacker used a stolen developer token to push unreviewed code to one of 1Password&#39;s production services and download customer account records before responders rolled the service back, the password manager said in two reports published yesterday.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Mitigation</span>        </div>
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/00566269763e8c01.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--high"
-       data-tags="exploit,vulnerability"
-       data-vendors="AWS,Linux"
-       data-severity="high"
-       data-title="hackers exploit two more acronis backup flaws in cpanel privilege escalation attacks"
-       data-id="25b06b0b57391b5f"
-       data-published="2026-12-18T11:30:54+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-high">high</span>
-<span class="vtag">AWS</span><span class="vtag">Linux</span>        <time class="meta-time" data-iso="2026-12-18T11:30:54+05:30" title="18 December 2026, 00:00">18 December 2026, 00:00</time>
-      </div>
-      <h3 class="card-title">Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks</h3>
-      <p class="card-summary">Attackers have used two more flaws in the Acronis Backup plugin for cPanel &amp; WHM in &#34;limited, targeted attacks,&#34; Acronis, the backup and data protection company, said this week.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">exploit</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/25b06b0b57391b5f.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--critical"
-       data-tags="cve,exploit,malware,vulnerability"
-       data-vendors="AWS"
-       data-severity="critical"
-       data-title="critical servicenow ai platform bug exploited in attacks allows unauthenticated code execution"
-       data-id="d3993f648a82a09a"
-       data-published="2026-12-18T10:51:43+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-critical">critical</span>
-<span class="vtag">AWS</span>        <time class="meta-time" data-iso="2026-12-18T10:51:43+05:30" title="17 December 2026, 23:21">17 December 2026, 23:21</time>
-      </div>
-      <h3 class="card-title">Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution</h3>
-      <p class="card-summary">ServiceNow has shipped updates to fix three security flaws in the ServiceNow AI Platform, including one critical-rated flaw that could allow arbitrary code execution on an affected instance.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Technical</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">cve</span>
-          <span class="ttag">exploit</span>
-          <span class="ttag">malware</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/d3993f648a82a09a.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--critical"
-       data-tags="cve,exploit,vulnerability"
-       data-vendors=""
-       data-severity="critical"
-       data-title="sonicwall warns of suspected exploitation attempts targeting critical sma 1000 vulnerability"
-       data-id="73a0144b88678820"
-       data-published="2026-12-18T10:51:26+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-critical">critical</span>
-        <time class="meta-time" data-iso="2026-12-18T10:51:26+05:30" title="17 December 2026, 23:21">17 December 2026, 23:21</time>
-      </div>
-      <h3 class="card-title">SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability</h3>
-      <p class="card-summary">SonicWall has released security fixes to address a critical vulnerability impacting SMA 1000 Series appliances that&#39;s believed to have witnessed exploitation attempts in the wild.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Technical</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">cve</span>
-          <span class="ttag">exploit</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/73a0144b88678820.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-
+<div class="notes" id="notes-50ca7d2e5c3730ef" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="privilege escalation"><dt>gain root</dt><dd>Turning a limited account into one with full control.</dd></div>
+  </dl>
 </div>
+</article>
+        <article class="story full" id="s-f37b866868dd2c47" data-id="f37b866868dd2c47" data-tone="alert" data-words="104">
+  <div>
+<p class="kicker"><span>United States</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html" target="_blank" rel="noopener">CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal</a></h3>
+    <p class="summary">The U.S. Cybersecurity and Infrastructure Security Agency (<button class="term" type="button" aria-expanded="false" aria-controls="notes-f37b866868dd2c47" data-term="CISA">CISA</button>) has added three security flaws impacting Ping Identity PingAM, Barracuda Email Security Gateway (ESG), and Drupal Core to its <button class="term" type="button" aria-expanded="false" aria-controls="notes-f37b866868dd2c47" data-term="KEV">Known Exploited Vulnerabilities</button> (KEV) catalog, citing evidence of active exploitation.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using at least one of these now.</li>
+      <li data-kind="power">They can let an attacker run their own code.</li>
+      <li data-kind="score">Severity: up to <b>9.5</b> out of 10.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use Drupal Core, Barracuda Networks Email Security Gateway (ESG) or Ping Identity PingAM, install the latest update now. US government agencies have until 20 December.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html" target="_blank" rel="noopener">The Hacker News</a> and <a href="https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a></span>
+      <time datetime="2026-12-18T08:56:08Z">18 December, 02:56 CST</time>
+<a href="../articles/f37b866868dd2c47.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-f37b866868dd2c47">Explain CISA and Known Exploited Vulnerabilities</button>
+    </div>
+  </div>
+<div class="notes" id="notes-f37b866868dd2c47" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="CISA"><dt>CISA</dt><dd>The US government&#39;s cybersecurity agency.</dd></div>
+    <div data-term="KEV"><dt>Known Exploited Vulnerabilities</dt><dd>The US government&#39;s list of flaws that attackers are confirmed to be using.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-f168e30d910b0093" data-id="f168e30d910b0093" data-tone="alert" data-words="52">
+  <div>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/" target="_blank" rel="noopener">SonicWall warns of critical SMA1000 flaw targeted in attacks</a></h3>
+    <p class="summary">SonicWall warned customers that attackers are targeting a critical SMA1000 <button class="term" type="button" aria-expanded="false" aria-controls="notes-f168e30d910b0093" data-term="authentication bypass">authentication bypass</button> vulnerability patched on Thursday.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using this now.</li>
+      <li data-kind="power">It lets an attacker in without a valid login.</li>
+      <li data-kind="score">Severity: <b>9.8</b> out of 10.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use SMA1000, install the latest update.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-18T09:16:32Z">18 December, 03:16 CST</time>
+<a href="../articles/f168e30d910b0093.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-f168e30d910b0093">Explain authentication bypass</button>
+    </div>
+  </div>
+<div class="notes" id="notes-f168e30d910b0093" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="authentication bypass"><dt>authentication bypass</dt><dd>Getting past the login without a valid password.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-9267f971186212a4" data-id="9267f971186212a4" data-tone="alert" data-words="89">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html" target="_blank" rel="noopener">Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs</a></h3>
+    <p class="summary">Mitel on Thursday confirmed that <button class="term" type="button" aria-expanded="false" aria-controls="notes-9267f971186212a4" data-term="threat actor">threat actors</button> are exploiting eight vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI), days after it released an updated hardening script to help customers mitigate their exposure.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using at least one of these now.</li>
+      <li data-kind="power">They can let an attacker run their own code.</li>
+      <li data-kind="score">Severity: up to <b>9</b> out of 10.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use Mitel MiCollab, install the latest update now. US government agencies have until 21 December.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-18T17:44:35Z">18 December, 11:44 CST</time>
+<a href="../articles/9267f971186212a4.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-9267f971186212a4">Explain RCE and threat actors</button>
+    </div>
+  </div>
+<div class="notes" id="notes-9267f971186212a4" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="remote code execution"><dt>RCE</dt><dd>An attacker can run their own programs on someone else&#39;s machine from a distance.</dd></div>
+    <div data-term="threat actor"><dt>threat actors</dt><dd>The person or group behind an attack.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-6167d5e9827032e1" data-id="6167d5e9827032e1" data-tone="alert" data-words="57">
+  <div>
+<p class="kicker"><span>United States</span></p>
+    <h3><a href="https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack" target="_blank" rel="noopener">Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack</a></h3>
+    <p class="summary">Organizations need to patch or replace their edge devices quickly to protect against exploitation of the bugs, now listed in <button class="term" type="button" aria-expanded="false" aria-controls="notes-6167d5e9827032e1" data-term="CISA">CISA&#39;s</button> <button class="term" type="button" aria-expanded="false" aria-controls="notes-6167d5e9827032e1" data-term="KEV">Known Exploited Vulnerabilities</button> catalog.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using at least one of these now.</li>
+      <li data-kind="score">Rated critical.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use Barracuda or Cisco products, install the latest update.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack" target="_blank" rel="noopener">Dark Reading</a></span>
+      <time datetime="2026-12-18T18:38:26Z">18 December, 12:38 CST</time>
+<a href="../articles/6167d5e9827032e1.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-6167d5e9827032e1">Explain CISA&#39;s and Known Exploited Vulnerabilities</button>
+    </div>
+  </div>
+<div class="notes" id="notes-6167d5e9827032e1" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="CISA" class="again"><dt>CISA&#39;s</dt><dd>The US government&#39;s cybersecurity agency.</dd></div>
+    <div data-term="KEV" class="again"><dt>Known Exploited Vulnerabilities</dt><dd>The US government&#39;s list of flaws that attackers are confirmed to be using.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story short" id="s-8c98bbee1ecbba45" data-id="8c98bbee1ecbba45" data-tone="alert" data-words="37">
+  <div>
+<p class="kicker"><span>United States</span></p>
+    <h3><a href="https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA confirms attackers are using flaws in Mitel MiCollab, Acronis Backup and Mitel MiCollab and MiVoice</a></h3>
+    <p class="summary"><button class="term" type="button" aria-expanded="false" aria-controls="notes-8c98bbee1ecbba45" data-term="CISA">CISA</button> has added 10 new vulnerabilities to its <button class="term" type="button" aria-expanded="false" aria-controls="notes-8c98bbee1ecbba45" data-term="KEV">Known Exploited Vulnerabilities</button> (KEV) Catalog, based on evidence of active exploitation.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a></span>
+      <time datetime="2026-12-18T12:00:00Z">18 December, 06:00 CST</time>
+<a href="../articles/8c98bbee1ecbba45.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-8c98bbee1ecbba45">Explain CISA and Known Exploited Vulnerabilities</button>
+    </div>
+  </div>
+<div class="notes" id="notes-8c98bbee1ecbba45" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="CISA" class="again"><dt>CISA</dt><dd>The US government&#39;s cybersecurity agency.</dd></div>
+    <div data-term="KEV" class="again"><dt>Known Exploited Vulnerabilities</dt><dd>The US government&#39;s list of flaws that attackers are confirmed to be using.</dd></div>
+  </dl>
+</div>
+</article>
+      </section>
+      <section class="section" id="big-stories" aria-labelledby="h-big-stories">
+        <header class="section-head">
+          <h2 id="h-big-stories">Big stories</h2>
+<p>The rest of the news, most important first.</p>        </header>
+        <article class="story full" id="s-cc9b6ef2504b078d" data-id="cc9b6ef2504b078d" data-tone="breaches" data-words="56">
+  <div>
+<p class="kicker"><span class="topic">Data breach</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/" target="_blank" rel="noopener">Quest Diagnostics breach exposes health data of <span class="nb">2.45 million</span> patients</a></h3>
+    <p class="summary">Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately <span class="nb">2.45 million</span> individuals.</p>
+    <ul class="why">
+      <li data-kind="people"><b>2.45 million</b> patients affected.</li>
+      <li data-kind="data">Exposed: health records.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If this includes you, be wary of calls and emails that mention it.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-18T22:41:27Z">18 December, 16:41 CST</time>
+<a href="../articles/cc9b6ef2504b078d.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story full" id="s-73dc73215daa89ab" data-id="73dc73215daa89ab" data-tone="flaws" data-words="83">
+  <div>
+<p class="kicker"><span class="topic">Software flaw</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html" target="_blank" rel="noopener">Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0</a></h3>
+    <p class="summary">The Apache Software Foundation has fixed 39 security flaws in Apache Traffic Server, an open-source caching proxy that sits in front of websites and content delivery networks. Two of the most serious let an attacker slip hidden requests past the proxy, and a third makes it skip IP-based access rules in some 10.2.x configurations.</p>
+    <ul class="why">
+      <li data-kind="score">Severity: up to <b>10</b> out of 10.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use Apache products, install the latest update.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-18T11:13:35Z">18 December, 05:13 CST</time>
+<a href="../articles/73dc73215daa89ab.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-73dc73215daa89ab">Explain CVSS</button>
+    </div>
+  </div>
+<div class="notes" id="notes-73dc73215daa89ab" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="CVSS"><dt>CVSS</dt><dd>A 0 to 10 score for how serious a flaw is. 9 and above counts as critical.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-1ff60b70ff606d54" data-id="1ff60b70ff606d54" data-tone="attacks" data-words="32">
+  <div>
+<p class="kicker"><span class="topic">Attack</span><span>Poland</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/" target="_blank" rel="noopener">Polish energy giants hit by cyberattacks disrupting gas station sales</a></h3>
+    <p class="summary">Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption" target="_blank" rel="noopener">Dark Reading</a></span>
+      <time datetime="2026-12-18T21:36:22Z">18 December, 15:36 CST</time>
+<a href="../articles/1ff60b70ff606d54.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story full" id="s-d11090de23fd7f5d" data-id="d11090de23fd7f5d" data-tone="breaches" data-words="35">
+  <div>
+<p class="kicker"><span class="topic">Data breach</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/" target="_blank" rel="noopener">1Password links November security breach to fake job interview</a></h3>
+    <p class="summary">1Password says that attackers who stole customer data in a November breach first infected a 1Password developer&#39;s personal computer with malware in a fake job interview.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-18T08:13:51Z">18 December, 02:13 CST</time>
+<a href="../articles/d11090de23fd7f5d.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story full" id="s-76ac87d080cdafd6" data-id="76ac87d080cdafd6" data-tone="attacks" data-words="42">
+  <div>
+<p class="kicker"><span class="topic">Attack</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/" target="_blank" rel="noopener">Side-channel attack could leak 1Password vault data to any site</a></h3>
+    <p class="summary">A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users&#39; names, and credit card data to any website users visit with their password vault is unlocked.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-18T19:54:51Z">18 December, 13:54 CST</time>
+<a href="../articles/76ac87d080cdafd6.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
+      <section class="section" id="breaches" aria-labelledby="h-breaches" data-tone="breaches">
+        <header class="section-head">
+          <h2 id="h-breaches">Breaches</h2>
+        </header>
+        <article class="story short" id="s-a70ac571f11165d9" data-id="a70ac571f11165d9" data-tone="breaches" data-words="35">
+  <div>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/" target="_blank" rel="noopener">Deloitte data breach exposed info of nearly 390,000 employees</a></h3>
+    <p class="summary">Deloitte, one of the world&#39;s largest accounting firms, revealed earlier this week that attackers stole the payroll data of nearly 390,000 employees in a September hack.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-18T10:20:40Z">18 December, 04:20 CST</time>
+<a href="../articles/a70ac571f11165d9.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story short" id="s-0326ef3c293b2a92" data-id="0326ef3c293b2a92" data-tone="breaches" data-words="37">
+  <div>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/" target="_blank" rel="noopener">FreshBooks takes accounting platform offline after security threat</a></h3>
+    <p class="summary">Cloud-based accounting and invoicing platform FreshBooks took its systems offline on Thursday after detecting a security threat, leaving customers unable to access their accounts for more than 24 hours.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-18T21:11:31Z">18 December, 15:11 CST</time>
+<a href="../articles/0326ef3c293b2a92.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
+      <section class="section" id="attacks-and-scams" aria-labelledby="h-attacks-and-scams" data-tone="attacks">
+        <header class="section-head">
+          <h2 id="h-attacks-and-scams">Attacks and scams</h2>
+        </header>
+        <article class="story short" id="s-6fd02d3da52624ff" data-id="6fd02d3da52624ff" data-tone="attacks" data-words="40">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html" target="_blank" rel="noopener">New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks</a></h3>
+    <p class="summary"><button class="term" type="button" aria-expanded="false" aria-controls="notes-6fd02d3da52624ff" data-term="ClickFix">ClickFix</button> social engineering lures served on compromised WordPress sites and delivered via the KongTuke traffic distribution system (TDS) are being used to deploy a new Rust-based <button class="term" type="button" aria-expanded="false" aria-controls="notes-6fd02d3da52624ff" data-term="backdoor">backdoor</button> called SUOMIRAT.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-18T17:45:31Z">18 December, 11:45 CST</time>
+<a href="../articles/6fd02d3da52624ff.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-6fd02d3da52624ff">Explain backdoor and Worming</button>
+    </div>
+  </div>
+<div class="notes" id="notes-6fd02d3da52624ff" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="backdoor"><dt>backdoor</dt><dd>A hidden way back into a system after the first break-in.</dd></div>
+    <div data-term="worm"><dt>Worming</dt><dd>Malware that spreads from machine to machine by itself.</dd></div>
+    <div data-term="ClickFix"><dt>ClickFix</dt><dd>A fake error page that gets people to paste a command, which installs malware.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story short" id="s-d355f54e0393fc78" data-id="d355f54e0393fc78" data-tone="attacks" data-words="60">
+  <div>
+<p class="kicker"><span>Iran</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html" target="_blank" rel="noopener">Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors</a></h3>
+    <p class="summary">A suspected Iranian cyber espionage campaign has leveraged fake Atlantic Council and CBS News pages to host macOS and Windows <button class="term" type="button" aria-expanded="false" aria-controls="notes-d355f54e0393fc78" data-term="backdoor">backdoors</button>, according to new findings from Iru. It&#39;s assessed that the goal of the campaign is to target think-tank fellows, former officials, and outside experts.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-18T11:37:38Z">18 December, 05:37 CST</time>
+<a href="../articles/d355f54e0393fc78.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-d355f54e0393fc78">Explain backdoors</button>
+    </div>
+  </div>
+<div class="notes" id="notes-d355f54e0393fc78" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="backdoor" class="again"><dt>backdoors</dt><dd>A hidden way back into a system after the first break-in.</dd></div>
+  </dl>
+</div>
+</article>
+      </section>
+      <section class="section" id="flaws-and-fixes" aria-labelledby="h-flaws-and-fixes" data-tone="flaws">
+        <header class="section-head">
+          <h2 id="h-flaws-and-fixes">Flaws and fixes</h2>
+        </header>
+        <article class="story short" id="s-5323f3bee28de4dc" data-id="5323f3bee28de4dc" data-tone="flaws" data-words="56">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html" target="_blank" rel="noopener">Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft</a></h3>
+    <p class="summary">Flaws in the LiteLLM proxy could let a caller with any valid key take full administrative control of the gateway and read the secrets it holds, including AI provider keys and its master key, the project&#39;s maintainers disclosed today in five security advisories.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-18T12:02:23Z">18 December, 06:02 CST</time>
+<a href="../articles/5323f3bee28de4dc.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
+    </div>
+  </div>
+</div>
+<section class="end" id="end">
+  <div class="planet" id="horizon" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
+  <div class="wrap">
+    <h2>That was 18 December.</h2>
+    <p>You have read everything reported that day.</p>
+    <p class="end-links">
+      <a class="button" href="../index.html">Go to today</a>
+      <a class="quiet-link" href="../archive/index.html">Search the archive</a>
+    </p>
+  </div>
+</section>
   </main>
-
   <footer class="site-footer">
-    <a href="../index.html" class="footer-logo">Threat Brief</a>
-    <p class="footer-text">Auto-generated from public RSS feeds</p>
+    <div class="wrap">
+      <p>Threat Brief gathers stories from The Hacker News, BleepingComputer, Dark Reading, Krebs on Security, The Record, SecurityWeek, CISA, UK NCSC and JPCERT/CC. A program chooses, groups and explains them, so read the original before you act on it.</p>
+      <p>Severity scores and attack reports come from the CVE Program and CISA. <a href="https://github.com/gurumanie-singh/threat-brief">Source code</a></p>
+    </div>
   </footer>
-
-  <script src="../assets/app.js"></script>
+  <script src="../assets/app.js?v=62502d12" defer></script>
+<script id="globe-places" type="application/json">[{"alert": true, "at": [39.5, -98.0], "count": 3, "name": "United States", "story": "s-f37b866868dd2c47", "title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal", "tone": "alert"}, {"alert": false, "at": [32.5, 54.3], "count": 1, "name": "Iran", "story": "s-d355f54e0393fc78", "title": "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors", "tone": "attacks"}, {"alert": false, "at": [52.1, 19.4], "count": 1, "name": "Poland", "story": "s-1ff60b70ff606d54", "title": "Polish energy giants hit by cyberattacks disrupting gas station sales", "tone": "attacks"}]</script>
+<script src="../assets/globe.js?v=e5458c14" defer></script>
 </body>
 </html>

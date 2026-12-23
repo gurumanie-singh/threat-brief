@@ -1,718 +1,456 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Threat Brief — 16 December 2026</title>
-  <meta name="description" content="Daily cybersecurity intelligence briefing">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>16 December 2026 | Threat Brief</title>
+  <meta name="description" content="Four software flaws were under attack. They included Fortinet, Cisco and VMware.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Threat Brief">
+  <meta property="og:title" content="16 December 2026 | Threat Brief">
+  <meta property="og:description" content="Four software flaws were under attack. They included Fortinet, Cisco and VMware.">
+  <meta property="og:image" content="https://gurumanie-singh.github.io/threat-brief/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://gurumanie-singh.github.io/threat-brief/daily/2026-12-16.html">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="preload" href="../assets/fonts/brief-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/style.css?v=20560af9">
+  <script src="../assets/theme.js?v=052e97a7"></script>
 </head>
 <body>
-  <nav class="site-nav">
-    <a href="../index.html" class="nav-logo">Threat Brief</a>
-    <div class="nav-right">
-      <a href="../index.html" class="nav-link">Latest</a>
-      <a href="../archive/index.html" class="nav-link">Archive</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
-    </div>
-  </nav>
-
-  <main>
-<div class="section-inner">
-  <a href="../index.html" class="back-link">← Back to latest</a>
-
-  <div class="brief-header">
-    <div class="brief-primary">
-      <h1 class="brief-title">16 December 2026</h1>
-      <span class="brief-sub">20 articles</span>
-    </div>
-  </div>
-
-  <div class="summary-strip">
-    <div class="strip-section">
-      <span class="strip-label">Situation</span>
-      <ul class="strip-bullets">
-        <li>3 critical-severity issues detected with active exploitation reported</li>
-        <li>1 item requires immediate action — patches or mitigations available</li>
-        <li>AWS, Microsoft ecosystems affected by multiple advisories</li>
-        <li>Several new data breach disclosures reported</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="controls-bar" id="controlsBar">
-    <div class="search-wrap">
-      <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="search" class="search-input" id="searchInput" placeholder="Search articles, CVEs, vendors..." autocomplete="off">
-      <button class="search-clear" id="searchClear" aria-label="Clear search">×</button>
-    </div>
-    <div class="quick-filters" id="quickFilters">
-      <button class="qf-btn qf-critical" data-filter-group="severity" data-filter-value="critical">critical</button>
-      <button class="qf-btn qf-high" data-filter-group="severity" data-filter-value="high">high</button>
-      <button class="qf-btn qf-medium" data-filter-group="severity" data-filter-value="medium">medium</button>
-      <button class="qf-btn qf-more" id="moreFiltersBtn" aria-expanded="false">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
-        More
+  <a class="skip" href="#main">Skip to the news</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">Threat Brief</a>
+      <nav aria-label="Main">
+        <a class="today" href="../index.html">Today</a>
+        <a href="../archive/index.html">Archive</a>
+      </nav>
+<a class="marker" id="marker" href="#brief" data-minutes="6" data-pace="200">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="night" cx="12" cy="12" r="10"/><path class="daylight" d=""/></svg>
+  <span class="sr-only">Reading time left: </span><span id="minutes-left">6 min</span>
+</a>
+<button class="theme" id="theme" type="button" aria-label="Switch to light theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
-  </div>
-
-  <div class="filter-results-count" id="filterCount" style="display:none"></div>
-
-  <div class="adv-filters" id="advFilters" hidden>
-    <div class="adv-group">
-      <span class="adv-label">Vendor / Technology</span>
-      <div class="adv-pills">
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="AWS">AWS</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Microsoft">Microsoft</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Google">Google</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Linux">Linux</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="SAP">SAP</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Fortinet">Fortinet</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Cisco">Cisco</button>
-      </div>
-    </div>
-    <div class="adv-group">
-      <span class="adv-label">Threat Type</span>
-      <div class="adv-pills">
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="malware">malware</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="exploit">exploit</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="vulnerability">vulnerability</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="breach">breach</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="patch">patch</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="cve">cve</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="phishing">phishing</button>
-      </div>
+  </header>
+  <main id="main">
+<section class="hero" aria-label="Today in one sentence">
+  <div class="planet" id="sky" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
+  <canvas id="globe" aria-hidden="true" data-attacks="4"></canvas>
+  <div class="wrap hero-text">
+    <p class="hero-date">Wednesday 16 December 2026</p>
+    <h1>Four software flaws were under attack.</h1>
+    <p class="hero-detail">They included Fortinet, Cisco and VMware.</p>
+    <div class="hero-start">
+      <a class="button" href="#brief">Start reading</a>
+      <p class="hero-count"><strong>20 stories, 6 minutes</strong><br>
+Everything reported that day</p>
     </div>
   </div>
-
-  <div class="article-card card--medium"
-       data-tags="malware"
-       data-vendors="AWS,Google"
-       data-severity="medium"
-       data-title="germany sends security alerts to keenadu-infected android devices using the backdoor itself"
-       data-id="c1d0a61377e154c7"
-       data-published="2026-12-16T22:30:55+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">AWS</span><span class="vtag">Google</span>        <time class="meta-time" data-iso="2026-12-16T22:30:55+05:30" title="16 December 2026, 11:00">16 December 2026, 11:00</time>
+  <a id="globe-label" href="#brief" tabindex="-1" aria-hidden="true"><b></b><span></span></a>
+</section>
+<div class="brief" id="brief">
+  <div class="wrap">
+    <nav class="rail" aria-label="Sections">
+      <div>
+        <ol>
+          <li data-tone="alert"><a href="#fix-first">Fix first<span>5</span></a></li>
+          <li><a href="#big-stories">Big stories<span>5</span></a></li>
+          <li data-tone="breaches"><a href="#breaches">Breaches<span>3</span></a></li>
+          <li data-tone="attacks"><a href="#attacks-and-scams">Attacks and scams<span>4</span></a></li>
+          <li data-tone="flaws"><a href="#flaws-and-fixes">Flaws and fixes<span>1</span></a></li>
+          <li data-tone="research"><a href="#research-and-industry">Research and industry<span>2</span></a></li>
+        </ol>
+        <button id="notes-switch" type="button" hidden>Hide word notes</button>
       </div>
-      <h3 class="card-title">Germany Sends Security Alerts to Keenadu-Infected Android Devices Using the Backdoor Itself</h3>
-      <p class="card-summary">Germany&#39;s Federal Office for Information Security (BSI) has begun displaying a warning on the screens of Android devices infected with Keenadu, a backdoor that ships from the factory in the firmware and preinstalled apps of low-cost tablets.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/c1d0a61377e154c7.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="breach,malware"
-       data-vendors="AWS"
-       data-severity="medium"
-       data-title="hackers breach julia programming language ci systems, steal aws keys and pypi tokens"
-       data-id="d3a3ecdf77ba4a78"
-       data-published="2026-12-16T22:26:17+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">AWS</span>        <time class="meta-time" data-iso="2026-12-16T22:26:17+05:30" title="16 December 2026, 10:56">16 December 2026, 10:56</time>
-      </div>
-      <h3 class="card-title">Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens</h3>
-      <p class="card-summary">Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project&#39;s maintainers disclosed this week.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">breach</span>
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/d3a3ecdf77ba4a78.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/hackers-breach-julia-programming.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
+    </nav>
+    <div class="stories">
+      <section class="section" id="fix-first" aria-labelledby="h-fix-first" data-tone="alert">
+        <header class="section-head">
+          <h2 id="h-fix-first">Fix first</h2>
+<p>Flaws that are under attack, and critical ones to patch before they are.</p>        </header>
+        <article class="story full" id="s-85921af09f6d8927" data-id="85921af09f6d8927" data-tone="alert" data-words="66">
+  <div>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/" target="_blank" rel="noopener">Hackers exploit critical FortiWeb flaw to create rogue admin accounts</a></h3>
+    <p class="summary">Hackers are exploiting a critical Fortinet FortiWeb <button class="term" type="button" aria-expanded="false" aria-controls="notes-85921af09f6d8927" data-term="authentication bypass">authentication bypass</button> vulnerability to create <button class="term" type="button" aria-expanded="false" aria-controls="notes-85921af09f6d8927" data-term="backdoor">backdoor</button> administrator accounts, steal device configurations, and gain access to internal applications.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using this now.</li>
+      <li data-kind="power">An attacker needs no login.</li>
+      <li data-kind="score">Severity: <b>9.8</b> out of 10.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use Fortinet FortiWeb, install the latest update now. US government agencies have until 19 December.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-17T05:16:22Z">16 December, 23:16 CST</time>
+<a href="../articles/85921af09f6d8927.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-85921af09f6d8927">Explain authentication bypass and backdoor</button>
     </div>
   </div>
-  <div class="article-card card--medium"
-       data-tags="exploit"
-       data-vendors=""
-       data-severity="medium"
-       data-title="insurance sector&#39;s cybersecurity challenges spiral amid spate of attacks"
-       data-id="fe3da0bde4f689dc"
-       data-published="2026-12-16T22:23:17+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-16T22:23:17+00:00" title="16 December 2026, 16:23">16 December 2026, 16:23</time>
-      </div>
-      <h3 class="card-title">Insurance Sector&#39;s Cybersecurity Challenges Spiral Amid Spate of Attacks</h3>
-      <p class="card-summary">Allstate, MetLife, and other insurers are valuable targets for AI-enabled attackers looking to steal vast amounts of sensitive data and exploit complex business interconnections.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">exploit</span>
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/fe3da0bde4f689dc.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/cyber-risk/insurance-sector-cybersecurity-challenges-attacks" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware"
-       data-vendors="Microsoft"
-       data-severity="medium"
-       data-title="new pendlock rust backdoor runs only on attacker-approved computers to evade detection"
-       data-id="e56eb5d9c0c7d296"
-       data-published="2026-12-16T20:46:11+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-12-16T20:46:11+05:30" title="16 December 2026, 09:16">16 December 2026, 09:16</time>
-      </div>
-      <h3 class="card-title">New Pendlock Rust Backdoor Runs Only on Attacker-Approved Computers to Evade Detection</h3>
-      <p class="card-summary">Cybersecurity researchers have disclosed details of a new Rust backdoor called Pendlock that executes only on machines the operator has approved.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span><span class="sec-hint">Mitigation</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/e56eb5d9c0c7d296.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware"
-       data-vendors=""
-       data-severity="medium"
-       data-title="randreaper uefi wiper targets israeli security ecosystem"
-       data-id="d182401f0e1b7c85"
-       data-published="2026-12-16T20:38:20+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-16T20:38:20+00:00" title="16 December 2026, 14:38">16 December 2026, 14:38</time>
-      </div>
-      <h3 class="card-title">RandReaper UEFI Wiper Targets Israeli Security Ecosystem</h3>
-      <p class="card-summary">An Iran-aligned group called Rusty Boots deployed a novel destructive malware, but a botched deployment suggests limited sophistication.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/d182401f0e1b7c85.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/cyberattacks-data-breaches/randreaper-uefi-wiper-targets-israeli-security-ecosystem" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--high"
-       data-tags="breach,exploit,malware,vulnerability"
-       data-vendors=""
-       data-severity="high"
-       data-title="us justice department confirms cyberattack amid ai hacking wave"
-       data-id="62a7d8eec3ca7ec4"
-       data-published="2026-12-16T20:34:34-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-high">high</span>
-        <time class="meta-time" data-iso="2026-12-16T20:34:34-05:00" title="16 December 2026, 19:34">16 December 2026, 19:34</time>
-      </div>
-      <h3 class="card-title">US Justice Department confirms cyberattack amid AI hacking wave</h3>
-      <p class="card-summary">Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergency communications system in an AI-powered cyberattack exploiting the critical NemesIIS vulnerability. [...]</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">breach</span>
-          <span class="ttag">exploit</span>
-          <span class="ttag">malware</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/62a7d8eec3ca7ec4.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors="Linux"
-       data-severity="medium"
-       data-title="two redis engineers&#39; github accounts hijacked in attack targeting linux package-signing key"
-       data-id="6aa7541dfa5ac1af"
-       data-published="2026-12-16T18:24:08+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">Linux</span>        <time class="meta-time" data-iso="2026-12-16T18:24:08+05:30" title="16 December 2026, 06:54">16 December 2026, 06:54</time>
-      </div>
-      <h3 class="card-title">Two Redis Engineers&#39; GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key</h3>
-      <p class="card-summary">An attacker used two Redis engineers&#39; GitHub accounts on Monday to push secret-dumping workflows to nine of Redis&#39;s code repositories, according to two security firms.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/6aa7541dfa5ac1af.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="breach,exploit,vulnerability"
-       data-vendors=""
-       data-severity="medium"
-       data-title="luxury watchmaker omega discloses data breach impacting customers"
-       data-id="2bd462274b6f9af4"
-       data-published="2026-12-16T17:32:21-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-16T17:32:21-05:00" title="16 December 2026, 16:32">16 December 2026, 16:32</time>
-      </div>
-      <h3 class="card-title">Luxury watchmaker OMEGA discloses data breach impacting customers</h3>
-      <p class="card-summary">Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers&#39; personal data. [...]</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">breach</span>
-          <span class="ttag">exploit</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/2bd462274b6f9af4.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="vulnerability"
-       data-vendors=""
-       data-severity="medium"
-       data-title="rebuild the planet"
-       data-id="5cbb3951ea35042e"
-       data-published="2026-12-16T17:16:04+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-16T17:16:04+05:30" title="16 December 2026, 05:46">16 December 2026, 05:46</time>
-      </div>
-      <h3 class="card-title">Rebuild the planet</h3>
-      <p class="card-summary">For the last twelve months, I’ve worried that I was overestimating how fast this would change. Every time I looked back, I’d underestimated it.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/5cbb3951ea35042e.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/rebuild-planet.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--critical"
-       data-tags="cve,exploit,patch,vulnerability"
-       data-vendors=""
-       data-severity="critical"
-       data-title="gitlab patches critical exiftool flaw that could enable code execution via crafted images"
-       data-id="b9de3d5b90848920"
-       data-published="2026-12-16T16:54:34+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-critical">critical</span>
-        <time class="meta-time" data-iso="2026-12-16T16:54:34+05:30" title="16 December 2026, 05:24">16 December 2026, 05:24</time>
-      </div>
-      <h3 class="card-title">GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images</h3>
-      <p class="card-summary">GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">cve</span>
-          <span class="ttag">exploit</span>
-          <span class="ttag">patch</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/b9de3d5b90848920.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="breach,exploit,vulnerability"
-       data-vendors=""
-       data-severity="medium"
-       data-title="hostelworld data breach exposes guest bookings, contact details"
-       data-id="61bbf907452b4cbe"
-       data-published="2026-12-16T16:37:40-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-16T16:37:40-05:00" title="16 December 2026, 15:37">16 December 2026, 15:37</time>
-      </div>
-      <h3 class="card-title">Hostelworld data breach exposes guest bookings, contact details</h3>
-      <p class="card-summary">Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information. [...]</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">breach</span>
-          <span class="ttag">exploit</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/61bbf907452b4cbe.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--critical"
-       data-tags="cve,exploit,patch,vulnerability"
-       data-vendors="SAP"
-       data-severity="critical"
-       data-title="hackers exploit cvss 10.0 sap netweaver flaw to target privileged accounts"
-       data-id="bd02c164620646f3"
-       data-published="2026-12-16T15:54:02+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-critical">critical</span>
-<span class="vtag">SAP</span>        <time class="meta-time" data-iso="2026-12-16T15:54:02+05:30" title="16 December 2026, 04:24">16 December 2026, 04:24</time>
-      </div>
-      <h3 class="card-title">Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts</h3>
-      <p class="card-summary">Threat actors are actively exploiting a now-patched, maximum-severity security flaw impacting the SAP NetWeaver AS ABAP and ABAP Platform, according to Onapsis.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">cve</span>
-          <span class="ttag">exploit</span>
-          <span class="ttag">patch</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <div class="card-related">Also: CISA Alerts</div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/bd02c164620646f3.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware,phishing"
-       data-vendors=""
-       data-severity="medium"
-       data-title="&#39;operation fake badge&#39; targets israelis for remote system takeover"
-       data-id="ef6b9a36fe0da55b"
-       data-published="2026-12-16T15:48:55+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-16T15:48:55+00:00" title="16 December 2026, 09:48">16 December 2026, 09:48</time>
-      </div>
-      <h3 class="card-title">&#39;Operation Fake Badge&#39; Targets Israelis for Remote System Takeover</h3>
-      <p class="card-summary">The phishing campaign uses phony police lures and a legitimate RMM tool as a payload in an attack designed to blend in with typical enterprise operations.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-        </div>
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-          <span class="ttag">phishing</span>
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/ef6b9a36fe0da55b.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/cyberattacks-data-breaches/operation-fake-badge-targets-israelis-remote-system-takeover" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors=""
-       data-severity="medium"
-       data-title="resy dining reservation service taken offline after security incident"
-       data-id="e05bc3b5ed05009c"
-       data-published="2026-12-16T15:46:03-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-16T15:46:03-05:00" title="16 December 2026, 14:46">16 December 2026, 14:46</time>
-      </div>
-      <h3 class="card-title">Resy dining reservation service taken offline after security incident</h3>
-      <p class="card-summary">Resy has confirmed it&#39;s investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday. [...]</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/e05bc3b5ed05009c.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--high"
-       data-tags="exploit,malware,vulnerability"
-       data-vendors="Fortinet"
-       data-severity="high"
-       data-title="hackers exploit critical fortiweb flaw to create rogue admin accounts"
-       data-id="85921af09f6d8927"
-       data-published="2026-12-16T15:42:34-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-high">high</span>
-<span class="vtag">Fortinet</span>        <time class="meta-time" data-iso="2026-12-16T15:42:34-05:00" title="16 December 2026, 14:42">16 December 2026, 14:42</time>
-      </div>
-      <h3 class="card-title">Hackers exploit critical FortiWeb flaw to create rogue admin accounts</h3>
-      <p class="card-summary">Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications. [...]</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">exploit</span>
-          <span class="ttag">malware</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/85921af09f6d8927.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors=""
-       data-severity="medium"
-       data-title="privacy is hard. nist updates framework to make it easier"
-       data-id="b5622b5cd51676e9"
-       data-published="2026-12-16T14:46:24+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-16T14:46:24+00:00" title="16 December 2026, 08:46">16 December 2026, 08:46</time>
-      </div>
-      <h3 class="card-title">Privacy Is Hard. NIST Updates Framework to Make It Easier</h3>
-      <p class="card-summary">Rapid adoption of artificial intelligence (AI) has introduced data privacy risks that many organizations are still unprepared to handle.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/b5622b5cd51676e9.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/data-privacy/privacy-hard-nist-update-framework-help" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--action card--critical"
-       data-tags="exploit,vulnerability"
-       data-vendors="Cisco"
-       data-severity="critical"
-       data-title="cisco warns of max severity asa, ftd firewall flaw exploited in attacks"
-       data-id="fc63f7523a54755e"
-       data-published="2026-12-16T14:04:36-05:00"
-       data-action="true">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-critical">critical</span>
-<span class="vtag">Cisco</span>        <time class="meta-time" data-iso="2026-12-16T14:04:36-05:00" title="16 December 2026, 13:04">16 December 2026, 13:04</time>
-        <span class="action-badge">Action</span>
-      </div>
-      <h3 class="card-title">Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks</h3>
-      <p class="card-summary">Cisco is warning of a maximum-severity remote code execution vulnerability in its Secure Firewall ASA and FTD software that is being actively exploited and could allow hackers to take complete control of affected devices. [...]</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">exploit</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/fc63f7523a54755e.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors=""
-       data-severity="medium"
-       data-title="new randreaper uefi wiper targets israeli defense-linked firm to destroy disk data"
-       data-id="760b813b200ea013"
-       data-published="2026-12-16T12:44:09+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-16T12:44:09+05:30" title="16 December 2026, 01:14">16 December 2026, 01:14</time>
-      </div>
-      <h3 class="card-title">New RandReaper UEFI Wiper Targets Israeli Defense-Linked Firm to Destroy Disk Data</h3>
-      <p class="card-summary">A newly identified Iran-aligned threat group has been observed targeting an Israeli company with military ties using a Rust-based Unified Extensible Firmware Interface (UEFI) wiper called RandReaper with an aim to render systems inoperable.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Mitigation</span>        </div>
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/760b813b200ea013.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware,patch"
-       data-vendors=""
-       data-severity="medium"
-       data-title="24-year-old oracle24shell database flaw lets attackers run server commands without a login"
-       data-id="703587aed6d620ff"
-       data-published="2026-12-16T11:56:32+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-16T11:56:32+05:30" title="16 December 2026, 00:26">16 December 2026, 00:26</time>
-      </div>
-      <h3 class="card-title">24-Year-Old Oracle24Shell Database Flaw Lets Attackers Run Server Commands Without a Login</h3>
-      <p class="card-summary">A flaw in Oracle Database allows an attacker to run operating-system commands on the server that hosts it, with network access to the database but no account on the database.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Mitigation</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-          <span class="ttag">patch</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/703587aed6d620ff.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware"
-       data-vendors="Microsoft"
-       data-severity="medium"
-       data-title="randreaper uefi data wiper poses as windows chkdsk while erasing drives"
-       data-id="fdfd37e1504c1301"
-       data-published="2026-12-16T11:46:07-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-12-16T11:46:07-05:00" title="16 December 2026, 10:46">16 December 2026, 10:46</time>
-      </div>
-      <h3 class="card-title">RandReaper UEFI data wiper poses as Windows CHKDSK while erasing drives</h3>
-      <p class="card-summary">A Rust-based UEFI wiper named &#39;RandReaper&#39; was deployed in a destructive attack against an Israeli company, designed to erase data on fixed and removable drives while disguising the activity as a legitimate Windows CHKDSK operation. [...]</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/fdfd37e1504c1301.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/randreaper-uefi-data-wiper-poses-as-windows-chkdsk-while-erasing-drives/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-
+<div class="notes" id="notes-85921af09f6d8927" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="authentication bypass"><dt>authentication bypass</dt><dd>Getting past the login without a valid password.</dd></div>
+    <div data-term="backdoor"><dt>backdoor</dt><dd>A hidden way back into a system after the first break-in.</dd></div>
+  </dl>
 </div>
+</article>
+        <article class="story full" id="s-fc63f7523a54755e" data-id="fc63f7523a54755e" data-tone="alert" data-words="83">
+  <div>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/" target="_blank" rel="noopener">Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks</a></h3>
+    <p class="summary">Cisco is warning of a maximum-severity <button class="term" type="button" aria-expanded="false" aria-controls="notes-fc63f7523a54755e" data-term="remote code execution">remote code execution</button> vulnerability in its Secure Firewall ASA and FTD software that is being actively exploited and could allow hackers to take complete control of affected devices.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using this now.</li>
+      <li data-kind="power">It lets an attacker run their own code.</li>
+      <li data-kind="score">Severity: <b>10</b> out of 10.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use the affected Cisco products, install the latest update now. US government agencies have until 19 December.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-16T19:04:36Z">16 December, 13:04 CST</time>
+<a href="../articles/fc63f7523a54755e.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-fc63f7523a54755e">Explain remote code execution and code execution</button>
+    </div>
+  </div>
+<div class="notes" id="notes-fc63f7523a54755e" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="remote code execution"><dt>remote code execution</dt><dd>An attacker can run their own programs on someone else&#39;s machine from a distance.</dd></div>
+    <div data-term="code execution"><dt>code execution</dt><dd>An attacker can make the machine run programs of their choosing.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-63e6dc1966f69059" data-id="63e6dc1966f69059" data-tone="alert" data-words="69">
+  <div>
+<p class="kicker"><span>United States</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/" target="_blank" rel="noopener">CISA: Ransomware gangs now exploiting VMware auth bypass flaw</a></h3>
+    <p class="summary"><button class="term" type="button" aria-expanded="false" aria-controls="notes-63e6dc1966f69059" data-term="ransomware">Ransomware</button> gangs are now actively exploiting a VMware Tools <button class="term" type="button" aria-expanded="false" aria-controls="notes-63e6dc1966f69059" data-term="authentication bypass">authentication bypass</button> flaw, the US Cybersecurity and Infrastructure Security Agency (<button class="term" type="button" aria-expanded="false" aria-controls="notes-63e6dc1966f69059" data-term="CISA">CISA</button>) warned on Tuesday.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using this now.</li>
+      <li data-kind="power">It lets an attacker in without a valid login.</li>
+      <li data-kind="score">Rated critical.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use Broadcom VMware vCenter Server, install the latest update now. US government agencies have until 18 December.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-16T08:29:14Z">16 December, 02:29 CST</time>
+<a href="../articles/63e6dc1966f69059.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-63e6dc1966f69059">Explain CISA and Ransomware</button>
+    </div>
+  </div>
+<div class="notes" id="notes-63e6dc1966f69059" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="CISA"><dt>CISA</dt><dd>The US government&#39;s cybersecurity agency.</dd></div>
+    <div data-term="ransomware"><dt>Ransomware</dt><dd>Malware that locks files and demands payment to unlock them.</dd></div>
+    <div data-term="authentication bypass" class="again"><dt>authentication bypass</dt><dd>Getting past the login without a valid password.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-f0891269cf56daad" data-id="f0891269cf56daad" data-tone="alert" data-words="79">
+  <div>
+<p class="kicker"><span>United States</span></p>
+    <h3><a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA confirms attackers are using flaws in Claris FileMaker Server, Veeam Service Provider Console, F5 BIG-IP and 15 more</a></h3>
+    <p class="summary"><button class="term" type="button" aria-expanded="false" aria-controls="notes-f0891269cf56daad" data-term="CISA">CISA</button> has added 22 new vulnerabilities to its <button class="term" type="button" aria-expanded="false" aria-controls="notes-f0891269cf56daad" data-term="KEV">Known Exploited Vulnerabilities</button> (KEV) Catalog, based on evidence of active exploitation.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using at least one of these now.</li>
+      <li data-kind="power">They can let an attacker in without a valid login.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use any of the products named, install the latest update now. US government agencies have until 19 December.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a></span>
+      <time datetime="2026-12-16T12:00:00Z">16 December, 06:00 CST</time>
+<a href="../articles/f0891269cf56daad.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-f0891269cf56daad">Explain CISA and Known Exploited Vulnerabilities</button>
+    </div>
+  </div>
+<div class="notes" id="notes-f0891269cf56daad" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="CISA" class="again"><dt>CISA</dt><dd>The US government&#39;s cybersecurity agency.</dd></div>
+    <div data-term="KEV"><dt>Known Exploited Vulnerabilities</dt><dd>The US government&#39;s list of flaws that attackers are confirmed to be using.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-b9de3d5b90848920" data-id="b9de3d5b90848920" data-tone="flaws" data-words="62">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html" target="_blank" rel="noopener">GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images</a></h3>
+    <p class="summary">GitLab has released security updates for Community Edition (CE) and Enterprise Edition (EE) to address a critical flaw in the Image::ExifTool library that could be exploited to execute arbitrary Perl code.</p>
+    <ul class="why">
+      <li data-kind="power">It lets an attacker run their own code.</li>
+      <li data-kind="score">Rated critical.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use GitLab, install the latest update.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-16T11:24:34Z">16 December, 05:24 CST</time>
+<a href="../articles/b9de3d5b90848920.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-b9de3d5b90848920">Explain Code Execution</button>
+    </div>
+  </div>
+<div class="notes" id="notes-b9de3d5b90848920" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="code execution" class="again"><dt>Code Execution</dt><dd>An attacker can make the machine run programs of their choosing.</dd></div>
+  </dl>
+</div>
+</article>
+      </section>
+      <section class="section" id="big-stories" aria-labelledby="h-big-stories">
+        <header class="section-head">
+          <h2 id="h-big-stories">Big stories</h2>
+<p>The rest of the news, most important first.</p>        </header>
+        <article class="story full" id="s-760b813b200ea013" data-id="760b813b200ea013" data-tone="attacks" data-words="52">
+  <div>
+<p class="kicker"><span class="topic">Attack</span><span>Israel, Iran</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html" target="_blank" rel="noopener">New RandReaper UEFI Wiper Targets Israeli Defense-Linked Firm to Destroy Disk Data</a></h3>
+    <p class="summary">A newly identified Iran-aligned threat group has been observed targeting an Israeli company with military ties using a Rust-based Unified Extensible <button class="term" type="button" aria-expanded="false" aria-controls="notes-760b813b200ea013" data-term="firmware">Firmware</button> Interface (<button class="term" type="button" aria-expanded="false" aria-controls="notes-760b813b200ea013" data-term="UEFI">UEFI</button>) <button class="term" type="button" aria-expanded="false" aria-controls="notes-760b813b200ea013" data-term="wiper">wiper</button> called RandReaper with an aim to render systems inoperable.</p>
+    <ul class="why">
+      <li data-kind="origin">Reported link to Iran.</li>
+    </ul>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html" target="_blank" rel="noopener">The Hacker News</a>, <a href="https://www.darkreading.com/cyberattacks-data-breaches/randreaper-uefi-wiper-targets-israeli-security-ecosystem" target="_blank" rel="noopener">Dark Reading</a> and <a href="https://www.bleepingcomputer.com/news/security/randreaper-uefi-data-wiper-poses-as-windows-chkdsk-while-erasing-drives/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-16T20:38:20Z">16 December, 14:38 CST</time>
+<a href="../articles/760b813b200ea013.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-760b813b200ea013">Explain UEFI and wiper</button>
+    </div>
+  </div>
+<div class="notes" id="notes-760b813b200ea013" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="UEFI"><dt>UEFI</dt><dd>The first software a computer runs when it is switched on.</dd></div>
+    <div data-term="wiper"><dt>wiper</dt><dd>Malware that destroys data instead of stealing it.</dd></div>
+    <div data-term="firmware"><dt>Firmware</dt><dd>The built-in software that makes a device&#39;s hardware work.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-f1b81b69024885ea" data-id="f1b81b69024885ea" data-tone="flaws" data-words="72">
+  <div>
+<p class="kicker"><span class="topic">Software flaw</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html" target="_blank" rel="noopener">New Linux &#39;Dirty Wrap&#39; Exploit Lets Unprivileged Users Gain Root Across Major Distributions</a></h3>
+    <p class="summary">A newly disclosed flaw in the Linux <button class="term" type="button" aria-expanded="false" aria-controls="notes-f1b81b69024885ea" data-term="kernel">kernel</button>, called Dirty Wrap, lets an unprivileged local user <button class="term" type="button" aria-expanded="false" aria-controls="notes-f1b81b69024885ea" data-term="privilege escalation">gain root</button> on affected systems. A security researcher also reported using it to escape from Docker containers to the host under certain conditions.</p>
+    <ul class="why">
+      <li data-kind="power">It can give an attacker full control.</li>
+      <li data-kind="score">Severity: <b>7.8</b> out of 10.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use Linux, install the latest update.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-16T19:26:51Z">16 December, 13:26 CST</time>
+<a href="../articles/f1b81b69024885ea.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-f1b81b69024885ea">Explain gain root and kernel</button>
+    </div>
+  </div>
+<div class="notes" id="notes-f1b81b69024885ea" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="privilege escalation"><dt>gain root</dt><dd>Turning a limited account into one with full control.</dd></div>
+    <div data-term="kernel"><dt>kernel</dt><dd>The core of an operating system, with full control of the machine.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-d3a3ecdf77ba4a78" data-id="d3a3ecdf77ba4a78" data-tone="breaches" data-words="65">
+  <div>
+<p class="kicker"><span class="topic">Data breach</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/hackers-breach-julia-programming.html" target="_blank" rel="noopener">Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens</a></h3>
+    <p class="summary">Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 <button class="term" type="button" aria-expanded="false" aria-controls="notes-d3a3ecdf77ba4a78" data-term="package registry">PyPI</button> publishing tokens, the project&#39;s maintainers disclosed this week. The access issue has been mitigated, and the maintainers do not believe users need to take any action.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/hackers-breach-julia-programming.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-16T16:56:17Z">16 December, 10:56 CST</time>
+<a href="../articles/d3a3ecdf77ba4a78.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-d3a3ecdf77ba4a78">Explain PyPI</button>
+    </div>
+  </div>
+<div class="notes" id="notes-d3a3ecdf77ba4a78" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="package registry"><dt>PyPI</dt><dd>A public library of ready-made code that other software is built from.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-703587aed6d620ff" data-id="703587aed6d620ff" data-tone="flaws" data-words="84">
+  <div>
+<p class="kicker"><span class="topic">Software flaw</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html" target="_blank" rel="noopener">24-Year-Old Oracle24Shell Database Flaw Lets Attackers Run Server Commands Without a Login</a></h3>
+    <p class="summary">A flaw in Oracle Database allows an attacker to run operating-system commands on the server that hosts it, with network access to the database but no account on the database. Oracle fixed the flaw yesterday in its monthly security update, and Xint, the security firm that discovered it, calls it &#34;Oracle24Shell&#34;.</p>
+    <ul class="why">
+      <li data-kind="power">It lets an attacker run their own code, with no login needed.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use Oracle products, install the latest update.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-16T06:26:32Z">16 December, 00:26 CST</time>
+<a href="../articles/703587aed6d620ff.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story full" id="s-2bd462274b6f9af4" data-id="2bd462274b6f9af4" data-tone="breaches" data-words="28">
+  <div>
+<p class="kicker"><span class="topic">Data breach</span><span>Switzerland</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/" target="_blank" rel="noopener">Luxury watchmaker OMEGA discloses data breach impacting customers</a></h3>
+    <p class="summary">Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers&#39; personal data.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-16T22:32:21Z">16 December, 16:32 CST</time>
+    </div>
+  </div>
+</article>
+      </section>
+      <section class="section" id="breaches" aria-labelledby="h-breaches" data-tone="breaches">
+        <header class="section-head">
+          <h2 id="h-breaches">Breaches</h2>
+        </header>
+        <article class="story short" id="s-61bbf907452b4cbe" data-id="61bbf907452b4cbe" data-tone="breaches" data-words="34">
+  <div>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/" target="_blank" rel="noopener">Hostelworld data breach exposes guest bookings, contact details</a></h3>
+    <p class="summary">Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-16T21:37:40Z">16 December, 15:37 CST</time>
+    </div>
+  </div>
+</article>
+        <article class="story short" id="s-e05bc3b5ed05009c" data-id="e05bc3b5ed05009c" data-tone="breaches" data-words="33">
+  <div>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/" target="_blank" rel="noopener">Resy dining reservation service taken offline after security incident</a></h3>
+    <p class="summary">Resy has confirmed it&#39;s investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-16T20:46:03Z">16 December, 14:46 CST</time>
+<a href="../articles/e05bc3b5ed05009c.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story short" id="s-4a6cd2619fb0b666" data-id="4a6cd2619fb0b666" data-tone="breaches" data-words="42">
+  <div>
+<p class="kicker"><span>United States</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/" target="_blank" rel="noopener">Insurance giant MetLife discloses breach of groups benefits portals</a></h3>
+    <p class="summary">MetLife, one of the world&#39;s largest financial services companies, confirmed Tuesday that it was forced to take some of its systems offline after a breach of its US group benefits portals.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-16T07:19:18Z">16 December, 01:19 CST</time>
+<a href="../articles/4a6cd2619fb0b666.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
+      <section class="section" id="attacks-and-scams" aria-labelledby="h-attacks-and-scams" data-tone="attacks">
+        <header class="section-head">
+          <h2 id="h-attacks-and-scams">Attacks and scams</h2>
+        </header>
+        <article class="story short" id="s-fe3da0bde4f689dc" data-id="fe3da0bde4f689dc" data-tone="attacks" data-words="33">
+  <div>
+    <h3><a href="https://www.darkreading.com/cyber-risk/insurance-sector-cybersecurity-challenges-attacks" target="_blank" rel="noopener">Insurance Sector&#39;s Cybersecurity Challenges Spiral Amid Spate of Attacks</a></h3>
+    <p class="summary">Allstate, MetLife, and other insurers are valuable targets for AI-enabled attackers looking to steal vast amounts of sensitive data and exploit complex business interconnections.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.darkreading.com/cyber-risk/insurance-sector-cybersecurity-challenges-attacks" target="_blank" rel="noopener">Dark Reading</a></span>
+      <time datetime="2026-12-16T22:23:17Z">16 December, 16:23 CST</time>
+<a href="../articles/fe3da0bde4f689dc.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story short" id="s-e56eb5d9c0c7d296" data-id="e56eb5d9c0c7d296" data-tone="attacks" data-words="54">
+  <div>
+<p class="kicker"><span>United Kingdom, Italy</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html" target="_blank" rel="noopener">New Pendlock Rust Backdoor Runs Only on Attacker-Approved Computers to Evade Detection</a></h3>
+    <p class="summary">Cybersecurity researchers have disclosed details of a new Rust <button class="term" type="button" aria-expanded="false" aria-controls="notes-e56eb5d9c0c7d296" data-term="backdoor">backdoor</button> called Pendlock that executes only on machines the operator has approved. The backdoor, according to Bitdefender, has been detected in two intrusions at a U.K. and an Italian organization.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-16T15:16:11Z">16 December, 09:16 CST</time>
+<a href="../articles/e56eb5d9c0c7d296.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-e56eb5d9c0c7d296">Explain backdoor</button>
+    </div>
+  </div>
+<div class="notes" id="notes-e56eb5d9c0c7d296" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="backdoor" class="again"><dt>backdoor</dt><dd>A hidden way back into a system after the first break-in.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story short" id="s-28c2421134f843d3" data-id="28c2421134f843d3" data-tone="attacks" data-words="34">
+  <div>
+<p class="kicker"><span>United States</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/" target="_blank" rel="noopener">Allstate blames service disruptions on AI-driven cyberattacks</a></h3>
+    <p class="summary">Allstate Corporation, one of the largest property and casualty insurers in the United States, blamed service disruptions that began in mid-November on &#34;artificial intelligence-driven cyberattacks.&#34;</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-16T09:34:00Z">16 December, 03:34 CST</time>
+<a href="../articles/28c2421134f843d3.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story short" id="s-ef6b9a36fe0da55b" data-id="ef6b9a36fe0da55b" data-tone="attacks" data-words="36">
+  <div>
+<p class="kicker"><span>Israel</span></p>
+    <h3><a href="https://www.darkreading.com/cyberattacks-data-breaches/operation-fake-badge-targets-israelis-remote-system-takeover" target="_blank" rel="noopener">&#39;Operation Fake Badge&#39; Targets Israelis for Remote System Takeover</a></h3>
+    <p class="summary">The <button class="term" type="button" aria-expanded="false" aria-controls="notes-ef6b9a36fe0da55b" data-term="phishing">phishing</button> campaign uses phony police lures and a legitimate RMM tool as a payload in an attack designed to blend in with typical enterprise operations.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.darkreading.com/cyberattacks-data-breaches/operation-fake-badge-targets-israelis-remote-system-takeover" target="_blank" rel="noopener">Dark Reading</a></span>
+      <time datetime="2026-12-16T15:48:55Z">16 December, 09:48 CST</time>
+      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-ef6b9a36fe0da55b">Explain phishing</button>
+    </div>
+  </div>
+<div class="notes" id="notes-ef6b9a36fe0da55b" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="phishing"><dt>phishing</dt><dd>Fake messages or sites that trick people into giving up passwords or money.</dd></div>
+  </dl>
+</div>
+</article>
+      </section>
+      <section class="section" id="flaws-and-fixes" aria-labelledby="h-flaws-and-fixes" data-tone="flaws">
+        <header class="section-head">
+          <h2 id="h-flaws-and-fixes">Flaws and fixes</h2>
+        </header>
+        <article class="story short" id="s-601cc98cccfff05b" data-id="601cc98cccfff05b" data-tone="flaws" data-words="29">
+  <div>
+    <h3><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-hello-issues-caused-by-december-updates/" target="_blank" rel="noopener">Microsoft fixes Windows Hello issues caused by December updates</a></h3>
+    <p class="summary">Microsoft has resolved a known issue that caused Windows Hello sign-in problems after installing the December 2026 Windows security updates.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-hello-issues-caused-by-december-updates/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-16T10:54:04Z">16 December, 04:54 CST</time>
+<a href="../articles/601cc98cccfff05b.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
+      <section class="section" id="research-and-industry" aria-labelledby="h-research-and-industry" data-tone="research">
+        <header class="section-head">
+          <h2 id="h-research-and-industry">Research and industry</h2>
+        </header>
+        <article class="story short" id="s-3d5b237662975967" data-id="3d5b237662975967" data-tone="research" data-words="22">
+  <div>
+<p class="kicker"><span>United Kingdom</span></p>
+    <h3><a href="https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography" target="_blank" rel="noopener">Supporting the UK through the migration to post-quantum cryptography</a></h3>
+    <p class="summary">How the NCSC will help organisations renew focus on <button class="term" type="button" aria-expanded="false" aria-controls="notes-3d5b237662975967" data-term="post-quantum">PQC</button> migration.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography" target="_blank" rel="noopener">UK NCSC</a></span>
+      <time datetime="2026-12-16T12:00:00Z">16 December, 06:00 CST</time>
+<a href="../articles/3d5b237662975967.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-3d5b237662975967">Explain PQC</button>
+    </div>
+  </div>
+<div class="notes" id="notes-3d5b237662975967" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="post-quantum"><dt>PQC</dt><dd>Encryption designed to hold up against future quantum computers.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story short" id="s-5cbb3951ea35042e" data-id="5cbb3951ea35042e" data-tone="research" data-words="27">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/rebuild-planet.html" target="_blank" rel="noopener">Rebuild the planet</a></h3>
+    <p class="summary">For the last twelve months, I’ve worried that I was overestimating how fast this would change. Every time I looked back, I’d underestimated it.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/rebuild-planet.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-16T11:46:04Z">16 December, 05:46 CST</time>
+    </div>
+  </div>
+</article>
+      </section>
+    </div>
+  </div>
+</div>
+<section class="end" id="end">
+  <div class="planet" id="horizon" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
+  <div class="wrap">
+    <h2>That was 16 December.</h2>
+    <p>You have read everything reported that day.</p>
+    <p class="end-links">
+      <a class="button" href="../index.html">Go to today</a>
+      <a class="quiet-link" href="../archive/index.html">Search the archive</a>
+    </p>
+  </div>
+</section>
   </main>
-
   <footer class="site-footer">
-    <a href="../index.html" class="footer-logo">Threat Brief</a>
-    <p class="footer-text">Auto-generated from public RSS feeds</p>
+    <div class="wrap">
+      <p>Threat Brief gathers stories from The Hacker News, BleepingComputer, Dark Reading, Krebs on Security, The Record, SecurityWeek, CISA, UK NCSC and JPCERT/CC. A program chooses, groups and explains them, so read the original before you act on it.</p>
+      <p>Severity scores and attack reports come from the CVE Program and CISA. <a href="https://github.com/gurumanie-singh/threat-brief">Source code</a></p>
+    </div>
   </footer>
-
-  <script src="../assets/app.js"></script>
+  <script src="../assets/app.js?v=62502d12" defer></script>
+<script id="globe-places" type="application/json">[{"alert": true, "at": [39.5, -98.0], "count": 4, "name": "United States", "story": "s-63e6dc1966f69059", "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw", "tone": "alert"}, {"alert": false, "at": [31.4, 35.0], "count": 2, "name": "Israel", "story": "s-760b813b200ea013", "title": "New RandReaper UEFI Wiper Targets Israeli Defense-Linked Firm to Destroy Disk Data", "tone": "attacks"}, {"alert": false, "at": [53.5, -1.8], "count": 2, "name": "United Kingdom", "story": "s-e56eb5d9c0c7d296", "title": "New Pendlock Rust Backdoor Runs Only on Attacker-Approved Computers to Evade Detection", "tone": "attacks"}, {"alert": false, "at": [32.5, 54.3], "count": 1, "name": "Iran", "story": "s-760b813b200ea013", "title": "New RandReaper UEFI Wiper Targets Israeli Defense-Linked Firm to Destroy Disk Data", "tone": "attacks"}, {"alert": false, "at": [42.8, 12.6], "count": 1, "name": "Italy", "story": "s-e56eb5d9c0c7d296", "title": "New Pendlock Rust Backdoor Runs Only on Attacker-Approved Computers to Evade Detection", "tone": "attacks"}, {"alert": false, "at": [46.8, 8.2], "count": 1, "name": "Switzerland", "story": "s-2bd462274b6f9af4", "title": "Luxury watchmaker OMEGA discloses data breach impacting customers", "tone": "breaches"}]</script>
+<script src="../assets/globe.js?v=e5458c14" defer></script>
 </body>
 </html>

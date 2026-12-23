@@ -1,98 +1,74 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens — Threat Brief</title>
-  <meta name="description" content="Daily cybersecurity intelligence briefing">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens | Threat Brief</title>
+  <meta name="description" content="Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project&#39;s maintainers disclosed this week. The access issue has been mitigated, and the maintainers do not believe users need to take any action.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Threat Brief">
+  <meta property="og:title" content="Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens | Threat Brief">
+  <meta property="og:description" content="Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project&#39;s maintainers disclosed this week. The access issue has been mitigated, and the maintainers do not believe users need to take any action.">
+  <meta property="og:image" content="https://gurumanie-singh.github.io/threat-brief/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://gurumanie-singh.github.io/threat-brief/articles/d3a3ecdf77ba4a78.html">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="preload" href="../assets/fonts/brief-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/style.css?v=20560af9">
+  <script src="../assets/theme.js?v=052e97a7"></script>
 </head>
 <body>
-  <nav class="site-nav">
-    <a href="../index.html" class="nav-logo">Threat Brief</a>
-    <div class="nav-right">
-      <a href="../index.html" class="nav-link">Latest</a>
-      <a href="../archive/index.html" class="nav-link">Archive</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+  <a class="skip" href="#main">Skip to the news</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">Threat Brief</a>
+      <nav aria-label="Main">
+        <a class="today" href="../index.html">Today</a>
+        <a href="../archive/index.html">Archive</a>
+      </nav>
+<button class="theme" id="theme" type="button" aria-label="Switch to light theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
     </div>
-  </nav>
-
-  <main>
-<div class="section-inner">
-  <div class="article-page">
-    <a href="../daily/2026-12-16.html" class="back-link">← 16 December 2026 briefing</a>
-
-    <header class="article-header">
-      <div class="meta-row">
-        <span class="card-source">The Hacker News</span>
-        <span class="card-date">16 December 2026, 10:56</span>
-        <span class="card-severity medium">medium</span>
-      </div>
-
-      <h1 class="title">Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens</h1>
-
-      <p class="subtitle">Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project&#39;s maintainers disclosed this week. The access issue has been mitigated, and the maintainers do not believe users need to take any action.</p>
-
-
-      <div class="article-tags">
-        <span class="vendor-tag">AWS</span>
-        <span class="tag">breach</span>
-        <span class="tag">malware</span>
-      </div>
-
-    </header>
-
-    <div class="quick-take">
-      <div class="quick-take-label">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        Quick Take
-      </div>
-      <p class="quick-take-text">Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project&#39;s maintainers…</p>
-    </div>
-
-    <div class="article-body">
-
-
-      <div class="article-section">
-        <div class="article-section-label"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Impact</div>
-        <div class="article-section-content">
-          <p>The access issue has been mitigated, and the maintainers do not believe users need to take any action.</p>
-<p>Assessed severity: MEDIUM.</p>
-        </div>
-      </div>
-
-
-      <div class="article-section">
-        <div class="article-section-label"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Context / Trends</div>
-        <div class="article-section-content">
-          <p>This fits the broader data-exposure trend where follow-on abuse of leaked information is common.</p>
-        </div>
-      </div>
-
-
-      <a href="https://thehackernews.com/2026/12/hackers-breach-julia-programming.html" class="source-card" target="_blank" rel="noopener">
-        <div class="source-card-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-        </div>
-        <div class="source-card-text">
-          <div class="source-card-label">Original source</div>
-          <div class="source-card-name">Read full article at The Hacker News</div>
-        </div>
-        <span class="source-card-arrow">→</span>
-      </a>
-    </div>
+  </header>
+  <main id="main">
+<article class="page wrap" data-tone="breaches">
+  <div class="column">
+    <a class="back" href="../daily/2026-12-16.html">Everything from 16 December</a>
+    <p class="kicker"><span class="topic">Data breach</span></p>
+    <h1>Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens</h1>
+    <div class="meta"><span class="sources"><a href="https://thehackernews.com/2026/12/hackers-breach-julia-programming.html" target="_blank" rel="noopener">The Hacker News</a></span> <time datetime="2026-12-16T16:56:17Z">16 December, 10:56 CST</time></div>
+<p class="lead">Attackers stole live secrets from the continuous integration (CI) systems that build and ship the Julia programming language, including 4 AWS access keys and 2 PyPI publishing tokens, the project&#39;s maintainers disclosed this week. The access issue has been mitigated, and the maintainers do not believe users need to take any action.</p>    <p class="source-links">
+      <a class="button" href="https://thehackernews.com/2026/12/hackers-breach-julia-programming.html" target="_blank" rel="noopener">Read it at The Hacker News</a>
+    </p>
+    <section class="block">
+      <h2>Words explained</h2>
+      <dl class="words">
+<dt>PyPI</dt><dd>A public library of ready-made code that other software is built from.</dd>
+      </dl>
+    </section>
+    <section class="block">
+      <h2>Related stories</h2>
+      <ul class="rows">
+        <li><a href="../articles/856abac18e2c238e.html"><b>easyDNS data breach exposes customer personal info, AWS keys</b><span>BleepingComputer, 30 November</span></a></li>
+        <li><a href="../articles/72e11b524a132943.html"><b>8 Malicious PyPI Packages Use Python Dependencies as Keys to Unlock Hidden Malware</b><span>The Hacker News, 3 December</span></a></li>
+        <li><a href="../articles/5323f3bee28de4dc.html"><b>Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft</b><span>The Hacker News, 18 December</span></a></li>
+      </ul>
+    </section>
   </div>
-</div>
+</article>
   </main>
-
   <footer class="site-footer">
-    <a href="../index.html" class="footer-logo">Threat Brief</a>
-    <p class="footer-text">Auto-generated from public RSS feeds</p>
+    <div class="wrap">
+      <p>Threat Brief gathers stories from The Hacker News, BleepingComputer, Dark Reading, Krebs on Security, The Record, SecurityWeek, CISA, UK NCSC and JPCERT/CC. A program chooses, groups and explains them, so read the original before you act on it.</p>
+      <p>Severity scores and attack reports come from the CVE Program and CISA. <a href="https://github.com/gurumanie-singh/threat-brief">Source code</a></p>
+    </div>
   </footer>
-
-  <script src="../assets/app.js"></script>
+  <script src="../assets/app.js?v=62502d12" defer></script>
 </body>
 </html>

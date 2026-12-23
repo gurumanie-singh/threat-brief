@@ -1,743 +1,403 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Threat Brief — 24 November 2026</title>
-  <meta name="description" content="Daily cybersecurity intelligence briefing">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>24 November 2026 | Threat Brief</title>
+  <meta name="description" content="Four software flaws were under attack. They included VMware, Optimizely and Microsoft.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Threat Brief">
+  <meta property="og:title" content="24 November 2026 | Threat Brief">
+  <meta property="og:description" content="Four software flaws were under attack. They included VMware, Optimizely and Microsoft.">
+  <meta property="og:image" content="https://gurumanie-singh.github.io/threat-brief/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://gurumanie-singh.github.io/threat-brief/daily/2026-11-24.html">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="preload" href="../assets/fonts/brief-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/style.css?v=20560af9">
+  <script src="../assets/theme.js?v=052e97a7"></script>
 </head>
 <body>
-  <nav class="site-nav">
-    <a href="../index.html" class="nav-logo">Threat Brief</a>
-    <div class="nav-right">
-      <a href="../index.html" class="nav-link">Latest</a>
-      <a href="../archive/index.html" class="nav-link">Archive</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
-    </div>
-  </nav>
-
-  <main>
-<div class="section-inner">
-  <a href="../index.html" class="back-link">← Back to latest</a>
-
-  <div class="brief-header">
-    <div class="brief-primary">
-      <h1 class="brief-title">24 November 2026</h1>
-      <span class="brief-sub">20 articles</span>
-    </div>
-  </div>
-
-  <div class="summary-strip">
-    <div class="strip-section">
-      <span class="strip-label">Situation</span>
-      <ul class="strip-bullets">
-        <li>2 critical-severity issues detected with active exploitation reported</li>
-        <li>1 item requires immediate action — patches or mitigations available</li>
-        <li>Microsoft, AWS ecosystems affected by multiple advisories</li>
-        <li>Multiple phishing campaigns identified targeting enterprises</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="controls-bar" id="controlsBar">
-    <div class="search-wrap">
-      <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="search" class="search-input" id="searchInput" placeholder="Search articles, CVEs, vendors..." autocomplete="off">
-      <button class="search-clear" id="searchClear" aria-label="Clear search">×</button>
-    </div>
-    <div class="quick-filters" id="quickFilters">
-      <button class="qf-btn qf-critical" data-filter-group="severity" data-filter-value="critical">critical</button>
-      <button class="qf-btn qf-high" data-filter-group="severity" data-filter-value="high">high</button>
-      <button class="qf-btn qf-medium" data-filter-group="severity" data-filter-value="medium">medium</button>
-      <button class="qf-btn qf-low" data-filter-group="severity" data-filter-value="low">low</button>
-      <button class="qf-btn qf-more" id="moreFiltersBtn" aria-expanded="false">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
-        More
+  <a class="skip" href="#main">Skip to the news</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">Threat Brief</a>
+      <nav aria-label="Main">
+        <a class="today" href="../index.html">Today</a>
+        <a href="../archive/index.html">Archive</a>
+      </nav>
+<a class="marker" id="marker" href="#brief" data-minutes="5" data-pace="200">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="night" cx="12" cy="12" r="10"/><path class="daylight" d=""/></svg>
+  <span class="sr-only">Reading time left: </span><span id="minutes-left">5 min</span>
+</a>
+<button class="theme" id="theme" type="button" aria-label="Switch to light theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
-  </div>
-
-  <div class="filter-results-count" id="filterCount" style="display:none"></div>
-
-  <div class="adv-filters" id="advFilters" hidden>
-    <div class="adv-group">
-      <span class="adv-label">Vendor / Technology</span>
-      <div class="adv-pills">
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Microsoft">Microsoft</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="AWS">AWS</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="VMware">VMware</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Google">Google</button>
-      </div>
-    </div>
-    <div class="adv-group">
-      <span class="adv-label">Threat Type</span>
-      <div class="adv-pills">
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="malware">malware</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="vulnerability">vulnerability</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="cve">cve</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="exploit">exploit</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="breach">breach</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="phishing">phishing</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="patch">patch</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="apt">apt</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="zero-day">zero-day</button>
-      </div>
+  </header>
+  <main id="main">
+<section class="hero" aria-label="Today in one sentence">
+  <div class="planet" id="sky" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
+  <canvas id="globe" aria-hidden="true" data-attacks="4"></canvas>
+  <div class="wrap hero-text">
+    <p class="hero-date">Tuesday 24 November 2026</p>
+    <h1>Four software flaws were under attack.</h1>
+    <p class="hero-detail">They included VMware, Optimizely and Microsoft.</p>
+    <div class="hero-start">
+      <a class="button" href="#brief">Start reading</a>
+      <p class="hero-count"><strong>18 stories, 5 minutes</strong><br>
+Everything reported that day</p>
     </div>
   </div>
-
-  <div class="article-card card--medium"
-       data-tags="vulnerability"
-       data-vendors=""
-       data-severity="medium"
-       data-title="what chasing the holy grail of hacking was like"
-       data-id="a310ae6bc8f056c8"
-       data-published="2026-11-24T23:30:19+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-11-24T23:30:19+00:00" title="24 November 2026, 17:30">24 November 2026, 17:30</time>
+  <a id="globe-label" href="#brief" tabindex="-1" aria-hidden="true"><b></b><span></span></a>
+</section>
+<div class="brief" id="brief">
+  <div class="wrap">
+    <nav class="rail" aria-label="Sections">
+      <div>
+        <ol>
+          <li data-tone="alert"><a href="#fix-first">Fix first<span>4</span></a></li>
+          <li><a href="#big-stories">Big stories<span>5</span></a></li>
+          <li data-tone="breaches"><a href="#breaches">Breaches<span>3</span></a></li>
+          <li data-tone="attacks"><a href="#attacks-and-scams">Attacks and scams<span>2</span></a></li>
+          <li data-tone="flaws"><a href="#flaws-and-fixes">Flaws and fixes<span>2</span></a></li>
+          <li data-tone="research"><a href="#research-and-industry">Research and industry<span>3</span></a></li>
+        </ol>
+        <button id="notes-switch" type="button" hidden>Hide word notes</button>
       </div>
-      <h3 class="card-title">What Chasing the Holy Grail of Hacking Was Like</h3>
-      <p class="card-summary">Xint.io&#39;s Brian Pak shares how an AI system his team built surfaced a critical, unauthenticated remote-code-execution path in nginx in just 90 minutes — and why finding it raised bigger questions about the future of vulnerability research.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/a310ae6bc8f056c8.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/vulnerabilities-threats/chasing-holy-grail-hacking" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware"
-       data-vendors=""
-       data-severity="medium"
-       data-title="iran-aligned volant manticore uses ipfs-based kuboshell backdoor in espionage campaigns"
-       data-id="9d28cd4b6ab2abc5"
-       data-published="2026-11-24T22:24:07+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-11-24T22:24:07+05:30" title="24 November 2026, 10:54">24 November 2026, 10:54</time>
-      </div>
-      <h3 class="card-title">Iran-Aligned Volant Manticore Uses IPFS-Based KuboShell Backdoor in Espionage Campaigns</h3>
-      <p class="card-summary">A previously undocumented Iran-aligned cyber espionage group called Volant Manticore has targeted telecommunications companies, airlines, and critical infrastructure in Cyprus.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Technical</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/9d28cd4b6ab2abc5.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/11/iran-aligned-volant-manticore-uses-ipfs.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
+    </nav>
+    <div class="stories">
+      <section class="section" id="fix-first" aria-labelledby="h-fix-first" data-tone="alert">
+        <header class="section-head">
+          <h2 id="h-fix-first">Fix first</h2>
+<p>Flaws that are under attack, and critical ones to patch before they are.</p>        </header>
+        <article class="story full" id="s-7837530d82173800" data-id="7837530d82173800" data-tone="alert" data-words="80">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/11/vmware-vcenter-hit-by-another-critical.html" target="_blank" rel="noopener">VMware vCenter Hit by Another Critical 9.8-Rated Auth Bypass Flaw After <span class="nb">Zero-Day</span> Exploitation</a></h3>
+    <p class="summary">Broadcom has shipped patches to address 23 vulnerabilities impacting VMware ESX, <button class="term" type="button" aria-expanded="false" aria-controls="notes-7837530d82173800" data-term="hypervisor">vCenter</button>, Workstation, Fusion, and Avi Load Balancer, including one critical bug that could be abused to <button class="term" type="button" aria-expanded="false" aria-controls="notes-7837530d82173800" data-term="authentication bypass">bypass authentication</button>.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using this now.</li>
+      <li data-kind="power">It lets an attacker in without a valid login.</li>
+      <li data-kind="score">Severity: <b>9.8</b> out of 10.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use Broadcom VMware vCenter Server, install the latest update now. US government agencies have until 18 December.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/11/vmware-vcenter-hit-by-another-critical.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-11-24T13:28:26Z">24 November, 07:28 CST</time>
+<a href="../articles/7837530d82173800.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-7837530d82173800">Explain vCenter and bypass authentication</button>
     </div>
   </div>
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors=""
-       data-severity="medium"
-       data-title="satellites have a ground-level cybersecurity problem"
-       data-id="af28594937d8fb13"
-       data-published="2026-11-24T22:05:34+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-11-24T22:05:34+00:00" title="24 November 2026, 16:05">24 November 2026, 16:05</time>
-      </div>
-      <h3 class="card-title">Satellites Have a Ground-Level Cybersecurity Problem</h3>
-      <p class="card-summary">Weaknesses in the ground-based infrastructure supporting satellite services are becoming more consequential as a new space race gathers pace.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/af28594937d8fb13.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/cyber-risk/satellites-ground-level-cybersecurity-problem" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="apt,malware,vulnerability"
-       data-vendors="Microsoft"
-       data-severity="medium"
-       data-title="webworm apt slithers into networks with customized softether vpn"
-       data-id="afc6698a3518b0f6"
-       data-published="2026-11-24T21:48:06+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-11-24T21:48:06+00:00" title="24 November 2026, 15:48">24 November 2026, 15:48</time>
-      </div>
-      <h3 class="card-title">Webworm APT Slithers Into Networks With Customized SoftEther VPN</h3>
-      <p class="card-summary">The China-aligned espionage group rebuilt the open source VPN software from source, stripping out the artifacts that would normally expose it to defenders.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">apt</span>
-          <span class="ttag">malware</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/afc6698a3518b0f6.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/perimeter/webworm-slithers-customized-softether-vpn" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware,vulnerability"
-       data-vendors="AWS"
-       data-severity="medium"
-       data-title="&#39;god mode&#39; flaws could wreak border-control havoc"
-       data-id="d1d9a60e28b33911"
-       data-published="2026-11-24T21:36:11+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">AWS</span>        <time class="meta-time" data-iso="2026-11-24T21:36:11+00:00" title="24 November 2026, 15:36">24 November 2026, 15:36</time>
-      </div>
-      <h3 class="card-title">&#39;God Mode&#39; Flaws Could Wreak Border-Control Havoc</h3>
-      <p class="card-summary">Attackers could have disrupted traveler entry into Nigeria, Ethiopia, Zambia, Sri Lanka, Fiji, and Ghana via several vulnerabilities in their online visa and immigration systems.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/d1d9a60e28b33911.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/vulnerabilities-threats/god-mode-flaws-wreak-border-control-havoc" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--critical"
-       data-tags="cve,exploit,malware,patch,vulnerability,zero-day"
-       data-vendors="VMware"
-       data-severity="critical"
-       data-title="vmware vcenter hit by another critical 9.8-rated auth bypass flaw after zero-day exploitation"
-       data-id="7837530d82173800"
-       data-published="2026-11-24T18:58:26+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-critical">critical</span>
-<span class="vtag">VMware</span>        <time class="meta-time" data-iso="2026-11-24T18:58:26+05:30" title="24 November 2026, 07:28">24 November 2026, 07:28</time>
-      </div>
-      <h3 class="card-title">VMware vCenter Hit by Another Critical 9.8-Rated Auth Bypass Flaw After Zero-Day Exploitation</h3>
-      <p class="card-summary">Broadcom has shipped patches to address 23 vulnerabilities impacting VMware ESX, vCenter, Workstation, Fusion, and Avi Load Balancer, including one critical bug that could be abused to bypass authentication.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-        </div>
-        <div class="card-tags">
-          <span class="ttag">cve</span>
-          <span class="ttag">exploit</span>
-          <span class="ttag">malware</span>
-          <span class="ttag">patch</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/7837530d82173800.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/11/vmware-vcenter-hit-by-another-critical.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="breach,malware,phishing"
-       data-vendors=""
-       data-severity="medium"
-       data-title="okta links shinyhunters-associated vishing group to new inception data leak site"
-       data-id="38eb968c48e78d2f"
-       data-published="2026-11-24T18:58:21+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-11-24T18:58:21+05:30" title="24 November 2026, 07:28">24 November 2026, 07:28</time>
-      </div>
-      <h3 class="card-title">Okta Links ShinyHunters-Associated Vishing Group to New INCEPTION Data Leak Site</h3>
-      <p class="card-summary">A threat cluster previously assessed to be affiliated with the ShinyHunters extortion crew may have rebranded and continued operations under a new name called INCEPTION, according to Okta&#39;s Threat Intelligence team.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">breach</span>
-          <span class="ttag">malware</span>
-          <span class="ttag">phishing</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/38eb968c48e78d2f.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/11/okta-links-shinyhunters-associated.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--high"
-       data-tags="vulnerability"
-       data-vendors=""
-       data-severity="high"
-       data-title="hackers found a way around github sha pinning. this webinar explains how to close the gap"
-       data-id="4bfbdc4dcce4f0fb"
-       data-published="2026-11-24T18:12:09+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-high">high</span>
-        <time class="meta-time" data-iso="2026-11-24T18:12:09+05:30" title="24 November 2026, 06:42">24 November 2026, 06:42</time>
-      </div>
-      <h3 class="card-title">Hackers Found a Way Around GitHub SHA Pinning. This Webinar Explains How to Close the Gap</h3>
-      <p class="card-summary">Pinning GitHub Actions to an exact version of their code, known as SHA pinning, has become the go-to defense against software supply chain attacks. Attackers have already found a way around it.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Technical</span><span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/4bfbdc4dcce4f0fb.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/11/hackers-found-way-around-github-sha.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="cve,malware"
-       data-vendors="Google,Microsoft"
-       data-severity="medium"
-       data-title="google researcher shows how a single bit change in .net files bypassed windows code integrity"
-       data-id="a029f4e84a4b8184"
-       data-published="2026-11-24T17:32:00+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">Google</span><span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-11-24T17:32:00+05:30" title="24 November 2026, 06:02">24 November 2026, 06:02</time>
-      </div>
-      <h3 class="card-title">Google Researcher Shows How a Single Bit Change in .NET Files Bypassed Windows Code Integrity</h3>
-      <p class="card-summary">A quirk in how the .NET Framework loads a program file let a local attacker run untrusted code past two separate protections on Windows built to block it, Google Project Zero researcher James Forshaw showed in a write-up published yesterday.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Technical</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">cve</span>
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/a029f4e84a4b8184.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/11/google-researcher-shows-how-single-bit.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="vulnerability"
-       data-vendors=""
-       data-severity="medium"
-       data-title="2027 soc budget reset: 5 priorities to cut costs and reduce cyber risk"
-       data-id="67edcabe0999857c"
-       data-published="2026-11-24T17:31:54+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-11-24T17:31:54+05:30" title="24 November 2026, 06:01">24 November 2026, 06:01</time>
-      </div>
-      <h3 class="card-title">2027 SOC Budget Reset: 5 Priorities to Cut Costs and Reduce Cyber Risk</h3>
-      <p class="card-summary">What if your biggest SOC budget problem isn&#39;t how much you spend, but how much analyst time you lose?</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Technical</span><span class="sec-hint">Mitigation</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/67edcabe0999857c.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/11/2027-soc-budget-reset-5-priorities-to.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="breach,malware"
-       data-vendors=""
-       data-severity="medium"
-       data-title="rackspace shuts down spot cloud platform after security breach"
-       data-id="a2865584838b0685"
-       data-published="2026-11-24T16:37:30-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-11-24T16:37:30-05:00" title="24 November 2026, 15:37">24 November 2026, 15:37</time>
-      </div>
-      <h3 class="card-title">Rackspace shuts down Spot cloud platform after security breach</h3>
-      <p class="card-summary">Rackspace is shutting down its Rackspace Spot cloud platform after a security breach allowed hackers to access customer Kubernetes clusters and secrets, giving customers until December 8 to migrate their services and download their data. [...]</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">breach</span>
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/a2865584838b0685.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/rackspace-shuts-down-spot-cloud-platform-after-security-breach/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="vulnerability"
-       data-vendors="Microsoft"
-       data-severity="medium"
-       data-title="microsoft fixes azure api management classic flaw as actor targets customer secrets"
-       data-id="ccc1535ab06bd87a"
-       data-published="2026-11-24T16:14:49+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-11-24T16:14:49+05:30" title="24 November 2026, 04:44">24 November 2026, 04:44</time>
-      </div>
-      <h3 class="card-title">Microsoft Fixes Azure API Management Classic Flaw as Actor Targets Customer Secrets</h3>
-      <p class="card-summary">Norway&#39;s National Security Authority (NSM) has disclosed that it became aware of a security vulnerability in Microsoft&#39;s Azure API Management (APIM) that has affected multiple businesses in the country, including energy companies Equinor and Skagerak Energi.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Technical</span><span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/ccc1535ab06bd87a.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/11/microsoft-fixes-azure-api-management.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors=""
-       data-severity="medium"
-       data-title="how southeastern university got a handle on its data"
-       data-id="2e86d56a7e5c5a52"
-       data-published="2026-11-24T15:46:46+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-11-24T15:46:46+00:00" title="24 November 2026, 09:46">24 November 2026, 09:46</time>
-      </div>
-      <h3 class="card-title">How Southeastern University Got a Handle on Its Data</h3>
-      <p class="card-summary">Data security posture management (DSPM) allowed the university to uncover sensitive information, tighten access controls, and lay the groundwork for safer AI adoption.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/2e86d56a7e5c5a52.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/cybersecurity-operations/how-southeastern-university-handle-data" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="phishing"
-       data-vendors=""
-       data-severity="medium"
-       data-title="new inception extortion gang launches large-scale vishing campaign"
-       data-id="f06e15b0544ad34a"
-       data-published="2026-11-24T15:21:20-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-11-24T15:21:20-05:00" title="24 November 2026, 14:21">24 November 2026, 14:21</time>
-      </div>
-      <h3 class="card-title">New Inception extortion gang launches large-scale vishing campaign</h3>
-      <p class="card-summary">A newly formed data extortion group named &#39;Inception&#39; has been linked to a large-scale campaign that targets single sign-on (SSO) credentials of multiple global brands and firms. [...]</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">phishing</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/f06e15b0544ad34a.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/new-inception-extortion-gang-launches-large-scale-vishing-campaign/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware,vulnerability"
-       data-vendors="AWS"
-       data-severity="medium"
-       data-title="whmcs sql injection could expose customer data and admin password hashes without login"
-       data-id="d889805ed4c014e3"
-       data-published="2026-11-24T14:04:20+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">AWS</span>        <time class="meta-time" data-iso="2026-11-24T14:04:20+05:30" title="24 November 2026, 02:34">24 November 2026, 02:34</time>
-      </div>
-      <h3 class="card-title">WHMCS SQL Injection Could Expose Customer Data and Admin Password Hashes without Login</h3>
-      <p class="card-summary">A flaw in WHMCS&#39;s shopping cart, the billing and automation platform many web hosting companies use to run their businesses, could allow anyone on the internet to retrieve customer records and administrator password hashes from an installation&#39;s database.…</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Technical</span><span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-text"><p>A flaw in WHMCS&#39;s shopping cart, the billing and automation platform many web hosting companies use to run their businesses, could allow anyone on the internet to retrieve customer records and administrator password hashes from an installation&#39;s database. No login is needed.</p></div>
-      <div class="detail-links">
-        <a href="../articles/d889805ed4c014e3.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/11/whmcs-sql-injection-flaw-could-expose.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware"
-       data-vendors=""
-       data-severity="medium"
-       data-title="turnitin discloses cyberattack affecting customer-facing systems"
-       data-id="006256fae73efcab"
-       data-published="2026-11-24T13:59:52-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-11-24T13:59:52-05:00" title="24 November 2026, 12:59">24 November 2026, 12:59</time>
-      </div>
-      <h3 class="card-title">Turnitin discloses cyberattack affecting customer-facing systems</h3>
-      <p class="card-summary">Turnitin disclosed via a statement from its CEO, Chris Caren, that it recently detected unauthorized activity involving certain customer-facing systems. [...]</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/006256fae73efcab.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/turnitin-discloses-cyberattack-affecting-customer-facing-systems/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="breach,malware"
-       data-vendors=""
-       data-severity="medium"
-       data-title="radware discloses breach exposing customer cloud access keys"
-       data-id="758ef76ef3efba2f"
-       data-published="2026-11-24T12:49:05-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-11-24T12:49:05-05:00" title="24 November 2026, 11:49">24 November 2026, 11:49</time>
-      </div>
-      <h3 class="card-title">Radware discloses breach exposing customer cloud access keys</h3>
-      <p class="card-summary">Cybersecurity company Radware says attackers gained access to some of its customers&#39; account details and cloud access keys through an unsecured internal Cloud WAF (Web Application Firewall) management API that was left exposed online. [...]</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">breach</span>
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/758ef76ef3efba2f.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/radware-discloses-breach-exposing-customer-cloud-access-keys/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--critical"
-       data-tags="breach,cve,exploit,malware,patch,vulnerability"
-       data-vendors=""
-       data-severity="critical"
-       data-title="cisa adds three known exploited vulnerabilities to catalog"
-       data-id="b877cb75bd84bec1"
-       data-published="2026-11-24T12:00:00+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-critical">critical</span>
-        <time class="meta-time" data-iso="2026-11-24T12:00:00+00:00" title="24 November 2026, 06:00">24 November 2026, 06:00</time>
-      </div>
-      <h3 class="card-title">CISA Adds Three Known Exploited Vulnerabilities to Catalog</h3>
-      <p class="card-summary">CISA has added three new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span><span class="sec-hint">Mitigation</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">breach</span>
-          <span class="ttag">cve</span>
-          <span class="ttag">exploit</span>
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">CISA Alerts</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/b877cb75bd84bec1.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--low"
-       data-tags="cve,exploit,malware,phishing,vulnerability"
-       data-vendors=""
-       data-severity="low"
-       data-title="danfoss ak-sm 8xxa series"
-       data-id="3722dc767ddb25db"
-       data-published="2026-11-24T12:00:00+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-low">low</span>
-        <time class="meta-time" data-iso="2026-11-24T12:00:00+00:00" title="24 November 2026, 06:00">24 November 2026, 06:00</time>
-      </div>
-      <h3 class="card-title">Danfoss AK-SM 8xxA Series</h3>
-      <p class="card-summary">View CSAF</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span><span class="sec-hint">Mitigation</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">cve</span>
-          <span class="ttag">exploit</span>
-          <span class="ttag">malware</span>
-          <span class="ttag">phishing</span>
-        </div>
-      </div>
-      <span class="card-source">CISA Alerts</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-text"><p>View CSAF</p>
-<p>Summary   Successful exploitation of this vulnerability could allow an attacker to execute arbitrary code with webserver privileges. The following versions of Danfoss AK-SM 8xxA Series are affected:</p>
-<p>AK-SM8xxA &lt;=5.4.0 (CVE-2026-129713)</p>
-<p>CVSS   Vendor   Equipment           v3 9.8   Danfoss   AK-SM8xxA               1 Vulnerability           Stack-based Buffer Overflow           Background     Critical Infrastructure Sectors: Commercial Facilities</p>
-<p>Countries/Areas Deployed: Worldwide</p>
-<p>Company Headquarters Location: Denmark</p>
-<p>Vulnerabilities     CVE-2026-129713   A stack-based buffer overflow in an unauthenticated CGI handler of the Danfoss AK-SM 8xxA Series controller allows remote attackers to send specially crafted HTTP/S POST requests, leading to memory corruption, webserver restart and hypothetically potential arbitrary code execution with webserver privileges.</p></div>
-      <div class="detail-links">
-        <a href="../articles/3722dc767ddb25db.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-328-03" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--action card--low"
-       data-tags="cve,exploit,malware,vulnerability"
-       data-vendors=""
-       data-severity="low"
-       data-title="schneider electric ecostruxure power build rapsody software"
-       data-id="c2ce24a117faac3e"
-       data-published="2026-11-24T12:00:00+00:00"
-       data-action="true">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-low">low</span>
-        <time class="meta-time" data-iso="2026-11-24T12:00:00+00:00" title="24 November 2026, 06:00">24 November 2026, 06:00</time>
-        <span class="action-badge">Action</span>
-      </div>
-      <h3 class="card-title">Schneider Electric EcoStruxure Power Build Rapsody software</h3>
-      <p class="card-summary">View CSAF</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Technical</span><span class="sec-hint">Impact</span><span class="sec-hint">Mitigation</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">cve</span>
-          <span class="ttag">exploit</span>
-          <span class="ttag">malware</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">CISA Alerts</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-text"><p>View CSAF</p>
-<p>Summary   Schneider Electric is aware of a vulnerability in its EcoStruxure™ Power Build Rapsody product. The EcoStruxure™ Power Build Rapsody is used to enter or import the single line diagram, to get the extensive bill of material of your switchboard, including all devices, connection items, and mounting components.</p></div>
-      <div class="detail-links">
-        <a href="../articles/c2ce24a117faac3e.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-328-02" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-
+<div class="notes" id="notes-7837530d82173800" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="hypervisor"><dt>vCenter</dt><dd>Software that runs many virtual computers on one real one.</dd></div>
+    <div data-term="authentication bypass"><dt>bypass authentication</dt><dd>Getting past the login without a valid password.</dd></div>
+    <div data-term="zero-day"><dt>Zero-Day</dt><dd>A flaw attackers can use before its maker has a fix ready.</dd></div>
+  </dl>
 </div>
+</article>
+        <article class="story full" id="s-b877cb75bd84bec1" data-id="b877cb75bd84bec1" data-tone="alert" data-words="79">
+  <div>
+<p class="kicker"><span>United States</span></p>
+    <h3><a href="https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA confirms attackers are using flaws in Optimizely Web Experimentation, Drupal Core and Idunno AntiCsrf</a></h3>
+    <p class="summary"><button class="term" type="button" aria-expanded="false" aria-controls="notes-b877cb75bd84bec1" data-term="CISA">CISA</button> has added three new vulnerabilities to its <button class="term" type="button" aria-expanded="false" aria-controls="notes-b877cb75bd84bec1" data-term="KEV">Known Exploited Vulnerabilities</button> (KEV) Catalog, based on evidence of active exploitation.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using at least one of these now.</li>
+      <li data-kind="power">They can let an attacker run their own code.</li>
+      <li data-kind="score">Rated critical.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use Optimizely Web Experimentation, Drupal Core or Idunno AntiCsrf, install the latest update now. US government agencies have until 27 November.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.cisa.gov/news-events/alerts/2026/11/24/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a></span>
+      <time datetime="2026-11-24T12:00:00Z">24 November, 06:00 CST</time>
+<a href="../articles/b877cb75bd84bec1.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-b877cb75bd84bec1">Explain CISA and Known Exploited Vulnerabilities</button>
+    </div>
+  </div>
+<div class="notes" id="notes-b877cb75bd84bec1" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="CISA"><dt>CISA</dt><dd>The US government&#39;s cybersecurity agency.</dd></div>
+    <div data-term="KEV"><dt>Known Exploited Vulnerabilities</dt><dd>The US government&#39;s list of flaws that attackers are confirmed to be using.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-57e1ab5aa4fc92c4" data-id="57e1ab5aa4fc92c4" data-tone="alert" data-words="62">
+  <div>
+<p class="kicker"><span>Norway</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials/" target="_blank" rel="noopener">Microsoft Azure flaw exploited to steal customers&#39; API credentials</a></h3>
+    <p class="summary">Microsoft is warning customers that a security vulnerability in Azure API Management (APIM) Classic tiers was exploited to steal stored <button class="term" type="button" aria-expanded="false" aria-controls="notes-57e1ab5aa4fc92c4" data-term="API key">API credentials</button>, with Norwegian authorities linking the flaw to cyberattacks against energy companies.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using this now.</li>
+      <li data-kind="power">It can expose private data.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use Microsoft products, install the latest update.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/11/microsoft-fixes-azure-api-management.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-11-24T10:44:49Z">24 November, 04:44 CST</time>
+<a href="../articles/57e1ab5aa4fc92c4.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-57e1ab5aa4fc92c4">Explain API credentials</button>
+    </div>
+  </div>
+<div class="notes" id="notes-57e1ab5aa4fc92c4" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="API key"><dt>API credentials</dt><dd>A password that programs use to talk to each other.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-50fff32c07c04cdf" data-id="50fff32c07c04cdf" data-tone="alert" data-words="69">
+  <div>
+<p class="kicker"><span>United States</span></p>
+    <h3><a href="https://thehackernews.com/2026/11/n-able-discloses-critical-mail-assure.html" target="_blank" rel="noopener">N-able Discloses Critical Mail Assure Vulnerability Found During Breach Investigation</a></h3>
+    <p class="summary">N-able yesterday disclosed a critical flaw it found while investigating the breach of its Mail Assure and SpamExperts Hosted Cloud, an email filtering service it runs for managed service providers.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using this now.</li>
+      <li data-kind="score">Severity: <b>9.3</b> out of 10.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use N-able MailAssure, install the latest update now. US government agencies have until 26 November.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/11/n-able-discloses-critical-mail-assure.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-11-24T06:02:45Z">24 November, 00:02 CST</time>
+<a href="../articles/50fff32c07c04cdf.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
+      <section class="section" id="big-stories" aria-labelledby="h-big-stories">
+        <header class="section-head">
+          <h2 id="h-big-stories">Big stories</h2>
+<p>The rest of the news, most important first.</p>        </header>
+        <article class="story full" id="s-b177f43af09643d8" data-id="b177f43af09643d8" data-tone="attacks" data-words="62">
+  <div>
+<p class="kicker"><span class="topic">Attack</span><span>China</span></p>
+    <h3><a href="https://thehackernews.com/2026/11/webworm-suspected-of-modifying.html" target="_blank" rel="noopener">Webworm Suspected of Modifying SoftEther VPN to Evade Detection and Hide Remote Access</a></h3>
+    <p class="summary">The China-aligned <button class="term" type="button" aria-expanded="false" aria-controls="notes-b177f43af09643d8" data-term="threat actor">threat actor</button> known as Webworm is suspected to be using a custom version of the open-source SoftEther VPN Bridge tool in an attempt to remove recognizable detection fingerprints, while disguising it as network-monitoring software to establish covert remote access to compromised networks.</p>
+    <ul class="why">
+      <li data-kind="origin">Reported link to China.</li>
+    </ul>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/11/webworm-suspected-of-modifying.html" target="_blank" rel="noopener">The Hacker News</a> and <a href="https://www.darkreading.com/perimeter/webworm-slithers-customized-softether-vpn" target="_blank" rel="noopener">Dark Reading</a></span>
+      <time datetime="2026-11-24T21:48:06Z">24 November, 15:48 CST</time>
+<a href="../articles/b177f43af09643d8.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-b177f43af09643d8">Explain threat actor</button>
+    </div>
+  </div>
+<div class="notes" id="notes-b177f43af09643d8" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="threat actor"><dt>threat actor</dt><dd>The person or group behind an attack.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-f06e15b0544ad34a" data-id="f06e15b0544ad34a" data-tone="attacks" data-words="35">
+  <div>
+<p class="kicker"><span class="topic">Attack</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/new-inception-extortion-gang-launches-large-scale-vishing-campaign/" target="_blank" rel="noopener">New Inception extortion gang launches large-scale vishing campaign</a></h3>
+    <p class="summary">A newly formed data extortion group named &#39;Inception&#39; has been linked to a large-scale campaign that targets <button class="term" type="button" aria-expanded="false" aria-controls="notes-f06e15b0544ad34a" data-term="single sign-on">single sign-on</button> (SSO) credentials of multiple global brands and firms.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/new-inception-extortion-gang-launches-large-scale-vishing-campaign/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/11/okta-links-shinyhunters-associated.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-11-24T20:21:20Z">24 November, 14:21 CST</time>
+<a href="../articles/f06e15b0544ad34a.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-f06e15b0544ad34a">Explain vishing and single sign-on</button>
+    </div>
+  </div>
+<div class="notes" id="notes-f06e15b0544ad34a" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="vishing"><dt>vishing</dt><dd>Phishing by phone call.</dd></div>
+    <div data-term="single sign-on"><dt>single sign-on</dt><dd>One login that opens many services.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-9d28cd4b6ab2abc5" data-id="9d28cd4b6ab2abc5" data-tone="attacks" data-words="36">
+  <div>
+<p class="kicker"><span class="topic">Attack</span><span>Iran, Cyprus</span></p>
+    <h3><a href="https://thehackernews.com/2026/11/iran-aligned-volant-manticore-uses-ipfs.html" target="_blank" rel="noopener">Iran-Aligned Volant Manticore Uses IPFS-Based KuboShell Backdoor in Espionage Campaigns</a></h3>
+    <p class="summary">A previously undocumented Iran-aligned cyber espionage group called Volant Manticore has targeted telecommunications companies, airlines, and critical infrastructure in Cyprus.</p>
+    <ul class="why">
+      <li data-kind="origin">Reported link to Iran.</li>
+    </ul>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/11/iran-aligned-volant-manticore-uses-ipfs.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-11-24T16:54:07Z">24 November, 10:54 CST</time>
+<a href="../articles/9d28cd4b6ab2abc5.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-9d28cd4b6ab2abc5">Explain Backdoor</button>
+    </div>
+  </div>
+<div class="notes" id="notes-9d28cd4b6ab2abc5" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="backdoor"><dt>Backdoor</dt><dd>A hidden way back into a system after the first break-in.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-1473b119582fdd37" data-id="1473b119582fdd37" data-tone="flaws" data-words="43">
+  <div>
+<p class="kicker"><span class="topic">Software flaw</span><span>Japan</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/new-shirudo-tool-uses-ai-to-shield-unpatched-linux-systems-from-exploits/" target="_blank" rel="noopener">New Shirudo tool uses AI to shield unpatched Linux systems from exploits</a></h3>
+    <p class="summary">OpenAI and Cisco launched an open-source Linux security tool named Shirudo that deploys temporary runtime protections to block vulnerability exploitation while administrators prepare and roll out patches, without restarting services.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/new-shirudo-tool-uses-ai-to-shield-unpatched-linux-systems-from-exploits/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/11/openai-and-cisco-unveil-ai-assisted.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-11-24T13:34:23Z">24 November, 07:34 CST</time>
+<a href="../articles/1473b119582fdd37.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story full" id="s-a2865584838b0685" data-id="a2865584838b0685" data-tone="breaches" data-words="44">
+  <div>
+<p class="kicker"><span class="topic">Data breach</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/rackspace-shuts-down-spot-cloud-platform-after-security-breach/" target="_blank" rel="noopener">Rackspace shuts down Spot cloud platform after security breach</a></h3>
+    <p class="summary">Rackspace is shutting down its Rackspace Spot cloud platform after a security breach allowed hackers to access customer Kubernetes clusters and secrets, giving customers until December 8 to migrate their services and download their data.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/rackspace-shuts-down-spot-cloud-platform-after-security-breach/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-11-24T21:37:30Z">24 November, 15:37 CST</time>
+<a href="../articles/a2865584838b0685.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
+      <section class="section" id="breaches" aria-labelledby="h-breaches" data-tone="breaches">
+        <header class="section-head">
+          <h2 id="h-breaches">Breaches</h2>
+        </header>
+        <article class="story short" id="s-758ef76ef3efba2f" data-id="758ef76ef3efba2f" data-tone="breaches" data-words="42">
+  <div>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/radware-discloses-breach-exposing-customer-cloud-access-keys/" target="_blank" rel="noopener">Radware discloses breach exposing customer cloud access keys</a></h3>
+    <p class="summary">Cybersecurity company Radware says attackers gained access to some of its customers&#39; account details and cloud access keys through an unsecured internal Cloud WAF (Web Application Firewall) management API that was left exposed online.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/radware-discloses-breach-exposing-customer-cloud-access-keys/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-11-24T17:49:05Z">24 November, 11:49 CST</time>
+    </div>
+  </div>
+</article>
+        <article class="story short" id="s-48e5a2db9af403d5" data-id="48e5a2db9af403d5" data-tone="breaches" data-words="37">
+  <div>
+<p class="kicker"><span>Japan</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/mcdonalds-japan-data-breach-exposes-customer-location-information/" target="_blank" rel="noopener">McDonald&#39;s Japan data breach exposes customer location information</a></h3>
+    <p class="summary">McDonald&#39;s Japan, the fast-food giant&#39;s Japanese subsidiary, has disclosed a data breach after attackers accessed a database containing sensitive information for users of the company&#39;s official smartphone app.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/mcdonalds-japan-data-breach-exposes-customer-location-information/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-11-24T14:09:37Z">24 November, 08:09 CST</time>
+<a href="../articles/48e5a2db9af403d5.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story short" id="s-d889805ed4c014e3" data-id="d889805ed4c014e3" data-tone="breaches" data-words="55">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/11/whmcs-sql-injection-flaw-could-expose.html" target="_blank" rel="noopener">WHMCS SQL Injection Could Expose Customer Data and Admin Password Hashes without Login</a></h3>
+    <p class="summary">A flaw in WHMCS&#39;s shopping cart, the billing and automation platform many web hosting companies use to run their businesses, could allow anyone on the internet to retrieve customer records and administrator password hashes from an installation&#39;s database. No login is needed.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/11/whmcs-sql-injection-flaw-could-expose.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-11-24T08:34:20Z">24 November, 02:34 CST</time>
+<a href="../articles/d889805ed4c014e3.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
+      <section class="section" id="attacks-and-scams" aria-labelledby="h-attacks-and-scams" data-tone="attacks">
+        <header class="section-head">
+          <h2 id="h-attacks-and-scams">Attacks and scams</h2>
+        </header>
+        <article class="story short" id="s-006256fae73efcab" data-id="006256fae73efcab" data-tone="attacks" data-words="26">
+  <div>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/turnitin-discloses-cyberattack-affecting-customer-facing-systems/" target="_blank" rel="noopener">Turnitin discloses cyberattack affecting customer-facing systems</a></h3>
+    <p class="summary">Turnitin disclosed via a statement from its CEO, Chris Caren, that it recently detected unauthorized activity involving certain customer-facing systems.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/turnitin-discloses-cyberattack-affecting-customer-facing-systems/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-11-24T18:59:52Z">24 November, 12:59 CST</time>
+<a href="../articles/006256fae73efcab.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story short" id="s-535436729fe239cb" data-id="535436729fe239cb" data-tone="attacks" data-words="22">
+  <div>
+    <h3><a href="https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks" target="_blank" rel="noopener">Familiar weaknesses, exploited faster: defending against agentic cyber attacks</a></h3>
+    <p class="summary">How to protect your organisation from cyber attacks created using ‘agentic offensive frameworks’.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks" target="_blank" rel="noopener">UK NCSC</a></span>
+      <time datetime="2026-11-24T12:00:00Z">24 November, 06:00 CST</time>
+<a href="../articles/535436729fe239cb.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
+      <section class="section" id="flaws-and-fixes" aria-labelledby="h-flaws-and-fixes" data-tone="flaws">
+        <header class="section-head">
+          <h2 id="h-flaws-and-fixes">Flaws and fixes</h2>
+        </header>
+        <article class="story short" id="s-d1d9a60e28b33911" data-id="d1d9a60e28b33911" data-tone="flaws" data-words="34">
+  <div>
+<p class="kicker"><span>Nigeria, Ethiopia</span></p>
+    <h3><a href="https://www.darkreading.com/vulnerabilities-threats/god-mode-flaws-wreak-border-control-havoc" target="_blank" rel="noopener">&#39;God Mode&#39; Flaws Could Wreak Border-Control Havoc</a></h3>
+    <p class="summary">Attackers could have disrupted traveler entry into Nigeria, Ethiopia, Zambia, Sri Lanka, Fiji, and Ghana via several vulnerabilities in their online visa and immigration systems.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.darkreading.com/vulnerabilities-threats/god-mode-flaws-wreak-border-control-havoc" target="_blank" rel="noopener">Dark Reading</a></span>
+      <time datetime="2026-11-24T21:36:11Z">24 November, 15:36 CST</time>
+    </div>
+  </div>
+</article>
+        <article class="story short" id="equipment" data-id="equipment" data-words="35">
+          <div>
+            <h3>CISA published 3 security advisories for industrial equipment</h3>
+            <p class="summary">Danfoss AK-SM 8xxA Series, AutomationDirect C-More EA9 Programming Software, Schneider Electric EcoStruxure Power Build Rapsody software. The most serious scores 9.8 out of 10.</p>
+            <details class="advisories">
+              <summary>Show all 3</summary>
+              <ul>
+                <li><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-328-03" target="_blank" rel="noopener">Danfoss AK-SM 8xxA Series</a>. A flaw in Danfoss AK-SM 8xxA Series could let an attacker execute arbitrary code with webserver privileges. Severity: 9.8 out of 10.</li>
+                <li><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-328-01" target="_blank" rel="noopener">AutomationDirect C-More EA9 Programming Software</a>. A flaw in AutomationDirect C-More EA9 Programming Software could let an attacker corrupt application memory and cause instability or a crash, potentially leading to arbitrary code execution, if a user is convinced to open a malicious file. Severity: 7.8 out of 10.</li>
+                <li><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-328-02" target="_blank" rel="noopener">Schneider Electric EcoStruxure Power Build Rapsody software</a>. CISA published a security advisory for Schneider Electric EcoStruxure Power Build Rapsody software. Severity: 5.3 out of 10.</li>
+              </ul>
+            </details>
+          </div>
+        </article>
+      </section>
+      <section class="section" id="research-and-industry" aria-labelledby="h-research-and-industry" data-tone="research">
+        <header class="section-head">
+          <h2 id="h-research-and-industry">Research and industry</h2>
+        </header>
+        <article class="story short" id="s-a029f4e84a4b8184" data-id="a029f4e84a4b8184" data-tone="research" data-words="55">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/11/google-researcher-shows-how-single-bit.html" target="_blank" rel="noopener">Google Researcher Shows How a Single Bit Change in .NET Files Bypassed Windows Code Integrity</a></h3>
+    <p class="summary">A quirk in how the .NET Framework loads a program file let a local attacker run untrusted code past two separate protections on Windows built to block it, Google Project Zero researcher James Forshaw showed in a write-up published yesterday.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/11/google-researcher-shows-how-single-bit.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-11-24T12:02:00Z">24 November, 06:02 CST</time>
+<a href="../articles/a029f4e84a4b8184.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story short" id="s-af28594937d8fb13" data-id="af28594937d8fb13" data-tone="research" data-words="25">
+  <div>
+    <h3><a href="https://www.darkreading.com/cyber-risk/satellites-ground-level-cybersecurity-problem" target="_blank" rel="noopener">Satellites Have a Ground-Level Cybersecurity Problem</a></h3>
+    <p class="summary">Weaknesses in the ground-based infrastructure supporting satellite services are becoming more consequential as a new space race gathers pace.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.darkreading.com/cyber-risk/satellites-ground-level-cybersecurity-problem" target="_blank" rel="noopener">Dark Reading</a></span>
+      <time datetime="2026-11-24T22:05:34Z">24 November, 16:05 CST</time>
+    </div>
+  </div>
+</article>
+        <article class="story short" id="s-827df377aac644bc" data-id="827df377aac644bc" data-tone="research" data-words="27">
+  <div>
+<p class="kicker"><span>United Kingdom</span></p>
+    <h3><a href="https://www.ncsc.gov.uk/blogs/introducing-cornerstone-delivering-external-services-for-the-ncsc" target="_blank" rel="noopener">Introducing CORNERSTONE: delivering external services for the NCSC</a></h3>
+    <p class="summary">The NCSC is seeking industry feedback on a new delivery model for modernising external cyber security services.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.ncsc.gov.uk/blogs/introducing-cornerstone-delivering-external-services-for-the-ncsc" target="_blank" rel="noopener">UK NCSC</a></span>
+      <time datetime="2026-11-24T12:00:00Z">24 November, 06:00 CST</time>
+<a href="../articles/827df377aac644bc.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
+    </div>
+  </div>
+</div>
+<section class="end" id="end">
+  <div class="planet" id="horizon" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
+  <div class="wrap">
+    <h2>That was 24 November.</h2>
+    <p>You have read everything reported that day.</p>
+    <p class="end-links">
+      <a class="button" href="../index.html">Go to today</a>
+      <a class="quiet-link" href="../archive/index.html">Search the archive</a>
+    </p>
+  </div>
+</section>
   </main>
-
   <footer class="site-footer">
-    <a href="../index.html" class="footer-logo">Threat Brief</a>
-    <p class="footer-text">Auto-generated from public RSS feeds</p>
+    <div class="wrap">
+      <p>Threat Brief gathers stories from The Hacker News, BleepingComputer, Dark Reading, Krebs on Security, The Record, SecurityWeek, CISA, UK NCSC and JPCERT/CC. A program chooses, groups and explains them, so read the original before you act on it.</p>
+      <p>Severity scores and attack reports come from the CVE Program and CISA. <a href="https://github.com/gurumanie-singh/threat-brief">Source code</a></p>
+    </div>
   </footer>
-
-  <script src="../assets/app.js"></script>
+  <script src="../assets/app.js?v=62502d12" defer></script>
+<script id="globe-places" type="application/json">[{"alert": false, "at": [36.5, 138.0], "count": 2, "name": "Japan", "story": "s-1473b119582fdd37", "title": "New Shirudo tool uses AI to shield unpatched Linux systems from exploits", "tone": "flaws"}, {"alert": true, "at": [39.5, -98.0], "count": 2, "name": "United States", "story": "s-b877cb75bd84bec1", "title": "CISA confirms attackers are using flaws in Optimizely Web Experimentation, Drupal Core and Idunno AntiCsrf", "tone": "alert"}, {"alert": false, "at": [35.0, 103.0], "count": 1, "name": "China", "story": "s-b177f43af09643d8", "title": "Webworm Suspected of Modifying SoftEther VPN to Evade Detection and Hide Remote Access", "tone": "attacks"}, {"alert": false, "at": [35.0, 33.2], "count": 1, "name": "Cyprus", "story": "s-9d28cd4b6ab2abc5", "title": "Iran-Aligned Volant Manticore Uses IPFS-Based KuboShell Backdoor in Espionage Campaigns", "tone": "attacks"}, {"alert": false, "at": [8.6, 39.6], "count": 1, "name": "Ethiopia", "story": "s-d1d9a60e28b33911", "title": "\u0027God Mode\u0027 Flaws Could Wreak Border-Control Havoc", "tone": "flaws"}, {"alert": false, "at": [32.5, 54.3], "count": 1, "name": "Iran", "story": "s-9d28cd4b6ab2abc5", "title": "Iran-Aligned Volant Manticore Uses IPFS-Based KuboShell Backdoor in Espionage Campaigns", "tone": "attacks"}, {"alert": false, "at": [9.6, 8.1], "count": 1, "name": "Nigeria", "story": "s-d1d9a60e28b33911", "title": "\u0027God Mode\u0027 Flaws Could Wreak Border-Control Havoc", "tone": "flaws"}, {"alert": true, "at": [61.5, 9.0], "count": 1, "name": "Norway", "story": "s-57e1ab5aa4fc92c4", "title": "Microsoft Azure flaw exploited to steal customers\u0027 API credentials", "tone": "alert"}, {"alert": false, "at": [7.6, 80.7], "count": 1, "name": "Sri Lanka", "story": "s-d1d9a60e28b33911", "title": "\u0027God Mode\u0027 Flaws Could Wreak Border-Control Havoc", "tone": "flaws"}, {"alert": false, "at": [53.5, -1.8], "count": 1, "name": "United Kingdom", "story": "s-827df377aac644bc", "title": "Introducing CORNERSTONE: delivering external services for the NCSC", "tone": "research"}, {"alert": false, "at": [-13.5, 27.8], "count": 1, "name": "Zambia", "story": "s-d1d9a60e28b33911", "title": "\u0027God Mode\u0027 Flaws Could Wreak Border-Control Havoc", "tone": "flaws"}]</script>
+<script src="../assets/globe.js?v=e5458c14" defer></script>
 </body>
 </html>

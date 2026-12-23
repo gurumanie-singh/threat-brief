@@ -1,704 +1,328 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Threat Brief — 21 December 2026</title>
-  <meta name="description" content="Daily cybersecurity intelligence briefing">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>21 December 2026 | Threat Brief</title>
+  <meta name="description" content="Five breaches, and no urgent fixes. ">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Threat Brief">
+  <meta property="og:title" content="21 December 2026 | Threat Brief">
+  <meta property="og:description" content="Five breaches, and no urgent fixes. ">
+  <meta property="og:image" content="https://gurumanie-singh.github.io/threat-brief/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://gurumanie-singh.github.io/threat-brief/daily/2026-12-21.html">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="preload" href="../assets/fonts/brief-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/style.css?v=20560af9">
+  <script src="../assets/theme.js?v=052e97a7"></script>
 </head>
 <body>
-  <nav class="site-nav">
-    <a href="../index.html" class="nav-logo">Threat Brief</a>
-    <div class="nav-right">
-      <a href="../index.html" class="nav-link">Latest</a>
-      <a href="../archive/index.html" class="nav-link">Archive</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
-    </div>
-  </nav>
-
-  <main>
-<div class="section-inner">
-  <a href="../index.html" class="back-link">← Back to latest</a>
-
-  <div class="brief-header">
-    <div class="brief-primary">
-      <h1 class="brief-title">21 December 2026</h1>
-      <span class="brief-sub">20 articles</span>
-    </div>
-  </div>
-
-  <div class="summary-strip">
-    <div class="strip-section">
-      <span class="strip-label">Situation</span>
-      <ul class="strip-bullets">
-        <li>2 high-severity advisories published today</li>
-        <li>Google, Microsoft ecosystems affected by multiple advisories</li>
-        <li>Multiple phishing campaigns identified targeting enterprises</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="controls-bar" id="controlsBar">
-    <div class="search-wrap">
-      <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="search" class="search-input" id="searchInput" placeholder="Search articles, CVEs, vendors..." autocomplete="off">
-      <button class="search-clear" id="searchClear" aria-label="Clear search">×</button>
-    </div>
-    <div class="quick-filters" id="quickFilters">
-      <button class="qf-btn qf-high" data-filter-group="severity" data-filter-value="high">high</button>
-      <button class="qf-btn qf-medium" data-filter-group="severity" data-filter-value="medium">medium</button>
-      <button class="qf-btn qf-low" data-filter-group="severity" data-filter-value="low">low</button>
-      <button class="qf-btn qf-more" id="moreFiltersBtn" aria-expanded="false">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
-        More
+  <a class="skip" href="#main">Skip to the news</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">Threat Brief</a>
+      <nav aria-label="Main">
+        <a class="today" href="../index.html">Today</a>
+        <a href="../archive/index.html">Archive</a>
+      </nav>
+<a class="marker" id="marker" href="#brief" data-minutes="4" data-pace="200">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="night" cx="12" cy="12" r="10"/><path class="daylight" d=""/></svg>
+  <span class="sr-only">Reading time left: </span><span id="minutes-left">4 min</span>
+</a>
+<button class="theme" id="theme" type="button" aria-label="Switch to light theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
-  </div>
-
-  <div class="filter-results-count" id="filterCount" style="display:none"></div>
-
-  <div class="adv-filters" id="advFilters" hidden>
-    <div class="adv-group">
-      <span class="adv-label">Vendor / Technology</span>
-      <div class="adv-pills">
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Google">Google</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Microsoft">Microsoft</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Cisco">Cisco</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Apple">Apple</button>
-      </div>
-    </div>
-    <div class="adv-group">
-      <span class="adv-label">Threat Type</span>
-      <div class="adv-pills">
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="malware">malware</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="vulnerability">vulnerability</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="breach">breach</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="phishing">phishing</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="apt">apt</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="exploit">exploit</button>
-      </div>
+  </header>
+  <main id="main">
+<section class="hero" aria-label="Today in one sentence">
+  <div class="planet" id="sky" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
+  <canvas id="globe" aria-hidden="true" data-attacks="0"></canvas>
+  <div class="wrap hero-text">
+    <p class="hero-date">Monday 21 December 2026</p>
+    <h1>Five breaches, and no urgent fixes.</h1>
+    <p class="hero-detail"></p>
+    <div class="hero-start">
+      <a class="button" href="#brief">Start reading</a>
+      <p class="hero-count"><strong>15 stories, 4 minutes</strong><br>
+Everything reported that day</p>
     </div>
   </div>
-
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors="Google"
-       data-severity="medium"
-       data-title="researcher chains rcs attachment flaw to zero-click code execution in google messages"
-       data-id="061e8eac6c4949c6"
-       data-published="2026-12-21T23:39:44+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">Google</span>        <time class="meta-time" data-iso="2026-12-21T23:39:44+05:30" title="21 December 2026, 12:09">21 December 2026, 12:09</time>
+  <a id="globe-label" href="#brief" tabindex="-1" aria-hidden="true"><b></b><span></span></a>
+</section>
+<div class="brief" id="brief">
+  <div class="wrap">
+    <nav class="rail" aria-label="Sections">
+      <div>
+        <ol>
+          <li><a href="#big-stories">Big stories<span>5</span></a></li>
+          <li data-tone="breaches"><a href="#breaches">Breaches<span>3</span></a></li>
+          <li data-tone="attacks"><a href="#attacks-and-scams">Attacks and scams<span>4</span></a></li>
+          <li data-tone="law"><a href="#law-and-policy">Law and policy<span>1</span></a></li>
+          <li data-tone="research"><a href="#research-and-industry">Research and industry<span>2</span></a></li>
+        </ol>
+        <button id="notes-switch" type="button" hidden>Hide word notes</button>
       </div>
-      <h3 class="card-title">Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages</h3>
-      <p class="card-summary">A flaw in Google Messages could let an attacker run code inside the app on an Android phone through RCS messages, without the phone&#39;s owner tapping or opening anything, security researcher Gabriele Digregorio has shown.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/061e8eac6c4949c6.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
+    </nav>
+    <div class="stories">
+      <section class="section" id="big-stories" aria-labelledby="h-big-stories">
+        <header class="section-head">
+          <h2 id="h-big-stories">Big stories</h2>
+<p>The rest of the news, most important first.</p>        </header>
+        <article class="story full" id="s-e43791461d89c6d2" data-id="e43791461d89c6d2" data-tone="attacks" data-words="34">
+  <div>
+<p class="kicker"><span class="topic">Attack</span><span>United States, China</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/" target="_blank" rel="noopener">AI-powered ARTEX attacks target US chipmakers, federal agencies</a></h3>
+    <p class="summary">An operation believed to serve China&#39;s interests is using the ARTEX offensive framework to target U.S. semiconductor makers, federal organizations, and media entities.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-21T19:02:59Z">21 December, 13:02 CST</time>
+<a href="../articles/e43791461d89c6d2.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story full" id="s-b6af5161836ef498" data-id="b6af5161836ef498" data-tone="breaches" data-words="35">
+  <div>
+<p class="kicker"><span class="topic">Data breach</span><span>Europe</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/" target="_blank" rel="noopener">European railway operator Eurostar discloses data breach</a></h3>
+    <p class="summary">Eurostar, the operator of the largest high-speed rail network in Western Europe, disclosed a data breach after hackers stole the information of an undisclosed number of customers.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-21T11:38:02Z">21 December, 05:38 CST</time>
     </div>
   </div>
-  <div class="article-card card--high"
-       data-tags="malware,phishing"
-       data-vendors=""
-       data-severity="high"
-       data-title="suspected silver fox hackers target belarus with valleyrat in telegram phishing attacks"
-       data-id="c4684e1f448d60ae"
-       data-published="2026-12-21T23:26:57+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-high">high</span>
-        <time class="meta-time" data-iso="2026-12-21T23:26:57+05:30" title="21 December 2026, 11:56">21 December 2026, 11:56</time>
-      </div>
-      <h3 class="card-title">Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks</h3>
-      <p class="card-summary">A threat actor known for primarily attacking Asian countries and Russia has been observed targeting Belarus, suggesting a possible expansion of the group&#39;s victimology footprint.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Technical</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-          <span class="ttag">phishing</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/c4684e1f448d60ae.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
+</article>
+        <article class="story full" id="s-f1895ff4247eaab4" data-id="f1895ff4247eaab4" data-tone="attacks" data-words="52">
+  <div>
+<p class="kicker"><span class="topic">Attack</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html" target="_blank" rel="noopener">Microsoft Links Ivanti Credential Abuse to Suspected AI-Assisted Storm-3429 Campaign</a></h3>
+    <p class="summary">Microsoft on Monday disclosed details of an artificial intelligence (AI)-assisted campaign that has targeted Ivanti&#39;s service principals and application integrations created under Entra ID <button class="term" type="button" aria-expanded="false" aria-controls="notes-f1895ff4247eaab4" data-term="tenant">tenants</button> since December 19, 2026. The campaign is being tracked by the tech giant under the moniker Storm-3429.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-22T02:28:11Z">21 December, 20:28 CST</time>
+<a href="../articles/f1895ff4247eaab4.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-f1895ff4247eaab4">Explain tenants</button>
     </div>
   </div>
-  <div class="article-card card--medium"
-       data-tags="vulnerability"
-       data-vendors=""
-       data-severity="medium"
-       data-title="ai auditors are training up to find proof of governance in action"
-       data-id="552fd335138fcab4"
-       data-published="2026-12-21T23:18:38+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-21T23:18:38+00:00" title="21 December 2026, 17:18">21 December 2026, 17:18</time>
-      </div>
-      <h3 class="card-title">AI Auditors Are Training Up to Find Proof of Governance In Action</h3>
-      <p class="card-summary">A new certificate teaches auditors how to ask for and evaluate proof that AI governance isn&#39;t just a vague checklist filed someplace; it&#39;s being followed and enforced.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/552fd335138fcab4.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/cybersecurity-careers/ai-auditors-trust-issues-job-requirement" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--high"
-       data-tags="apt,breach,exploit,malware,phishing,vulnerability"
-       data-vendors="Cisco,Google"
-       data-severity="high"
-       data-title="alleged shinyhunters members indicted as murder-for-hire details emerge"
-       data-id="e9b859ae958bbb49"
-       data-published="2026-12-21T23:05:56+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-high">high</span>
-<span class="vtag">Cisco</span><span class="vtag">Google</span>        <time class="meta-time" data-iso="2026-12-21T23:05:56+00:00" title="21 December 2026, 17:05">21 December 2026, 17:05</time>
-      </div>
-      <h3 class="card-title">Alleged ShinyHunters Members Indicted as Murder-for-Hire Details Emerge</h3>
-      <p class="card-summary">The Department of Justice (DOJ) today unsealed an indictment against two French nationals wanted for alleged involvement with ShinyHunters , a prolific data theft and cyber extortion group. Meanwhile, the alleged leader of the cybercrime gang faced…</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Technical</span><span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">apt</span>
-          <span class="ttag">breach</span>
-          <span class="ttag">exploit</span>
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">Krebs on Security</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-text"><p>The Department of Justice (DOJ) today unsealed an indictment against two French nationals wanted for alleged involvement with ShinyHunters , a prolific data theft and cyber extortion group. Meanwhile, the alleged leader of the cybercrime gang faced murder-for-hire charges in a Netherlands court today, where he was accused of plotting to kill one of the French suspects and a security researcher at...</p></div>
-      <div class="detail-links">
-        <a href="../articles/e9b859ae958bbb49.html" class="detail-read">Read full analysis →</a>
-        <a href="https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="breach,malware"
-       data-vendors=""
-       data-severity="medium"
-       data-title="1password breach illustrates the dangers of fake interviews"
-       data-id="298585dbc06d39f4"
-       data-published="2026-12-21T21:48:37+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-21T21:48:37+00:00" title="21 December 2026, 15:48">21 December 2026, 15:48</time>
-      </div>
-      <h3 class="card-title">1Password Breach Illustrates the Dangers of Fake Interviews</h3>
-      <p class="card-summary">A phony &#34;live coding challenge&#34; posed to a developer shows how attackers can jump from personal devices to the corporate network in just a few steps.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-        </div>
-        <div class="card-tags">
-          <span class="ttag">breach</span>
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/298585dbc06d39f4.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/cyberattacks-data-breaches/1password-breach-dangers-fake-interviews" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="breach,malware"
-       data-vendors="Microsoft"
-       data-severity="medium"
-       data-title="recap: wechat 0-click, microsoft 365 spoofing, redis hack, ai passcode guessing and more"
-       data-id="2907292c5aeaae35"
-       data-published="2026-12-21T20:40:41+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-12-21T20:40:41+05:30" title="21 December 2026, 09:10">21 December 2026, 09:10</time>
-      </div>
-      <h3 class="card-title">Recap: WeChat 0-Click, Microsoft 365 Spoofing, Redis Hack, AI Passcode Guessing and More</h3>
-      <p class="card-summary">Somewhere in an old database, a security bug survived for 24 years. That&#39;s a long time for something nobody wants to find.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Technical</span><span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">breach</span>
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/2907292c5aeaae35.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware"
-       data-vendors=""
-       data-severity="medium"
-       data-title="pig butchering scam adds mobile malware to steal crypto, keychains"
-       data-id="6faa98081eea7d40"
-       data-published="2026-12-21T19:31:58+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-21T19:31:58+00:00" title="21 December 2026, 13:31">21 December 2026, 13:31</time>
-      </div>
-      <h3 class="card-title">Pig Butchering Scam Adds Mobile Malware to Steal Crypto, Keychains</h3>
-      <p class="card-summary">The threat actors behind AuroraEx, a cryptocurrency investment scam, have found new ways to steal funds from unsuspecting victims.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/6faa98081eea7d40.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/mobile-security/pig-butchering-scam-mobile-malware-crypto-keychains" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="breach"
-       data-vendors=""
-       data-severity="medium"
-       data-title="yazio data breach exposes personal data of 26.5 million users"
-       data-id="197d67cb65e52fe4"
-       data-published="2026-12-21T18:00:16-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-21T18:00:16-05:00" title="21 December 2026, 17:00">21 December 2026, 17:00</time>
-      </div>
-      <h3 class="card-title">Yazio data breach exposes personal data of 26.5 million users</h3>
-      <p class="card-summary">Calorie-tracking app Yazio has suffered a data breach in an internal data analytics environment, exposing the personal information of more than 26 million users. [...]</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">breach</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/197d67cb65e52fe4.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware,vulnerability"
-       data-vendors="Microsoft"
-       data-severity="medium"
-       data-title="nearly 5,000 fake ai agent skills flood skills.sh rankings to spread a windows infostealer"
-       data-id="7e6e7a7180ebad63"
-       data-published="2026-12-21T17:59:54+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-12-21T17:59:54+05:30" title="21 December 2026, 06:29">21 December 2026, 06:29</time>
-      </div>
-      <h3 class="card-title">Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer</h3>
-      <p class="card-summary">Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/7e6e7a7180ebad63.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware,vulnerability"
-       data-vendors="Microsoft"
-       data-severity="medium"
-       data-title="over 9,000 fake ai agent skills flood skills.sh rankings to spread a windows infostealer"
-       data-id="ad0cd0a2eb675d95"
-       data-published="2026-12-21T17:59:54+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-12-21T17:59:54+05:30" title="21 December 2026, 06:29">21 December 2026, 06:29</time>
-      </div>
-      <h3 class="card-title">Over 9,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer</h3>
-      <p class="card-summary">Thousands of fake skills for AI coding agents have flooded skills.sh, a skill directory credited to Vercel, software supply chain security company JFrog said today.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/ad0cd0a2eb675d95.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="apt,vulnerability"
-       data-vendors=""
-       data-severity="medium"
-       data-title="attackers run malicious code in gemini cli and other builds via unmerged pull requests"
-       data-id="e9de4bf0aa870a1d"
-       data-published="2026-12-21T17:51:36+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-21T17:51:36+05:30" title="21 December 2026, 06:21">21 December 2026, 06:21</time>
-      </div>
-      <h3 class="card-title">Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests</h3>
-      <p class="card-summary">Pull requests that nobody merged ran attacker code in the builds of Gemini CLI, Genesis, tRPC, and other open-source projects late last week, researchers found, and a near-identical wave followed yesterday.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">apt</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/e9de4bf0aa870a1d.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware"
-       data-vendors="Apple,Google"
-       data-severity="medium"
-       data-title="investment scam spreads android rooting and ios malware targeting 150+ crypto wallet apps"
-       data-id="68dcda80bcdf900c"
-       data-published="2026-12-21T17:00:25+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">Apple</span><span class="vtag">Google</span>        <time class="meta-time" data-iso="2026-12-21T17:00:25+05:30" title="21 December 2026, 05:30">21 December 2026, 05:30</time>
-      </div>
-      <h3 class="card-title">Investment Scam Spreads Android Rooting and iOS Malware Targeting 150+ Crypto Wallet Apps</h3>
-      <p class="card-summary">Cybersecurity researchers have disclosed details of two different mobile malware families that are distributed through a fraudulent online investment platform named AuroraEx.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/68dcda80bcdf900c.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware"
-       data-vendors="Google"
-       data-severity="medium"
-       data-title="your post-quantum migration needs five deadlines"
-       data-id="4790007ba4700b5b"
-       data-published="2026-12-21T17:00:00+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">Google</span>        <time class="meta-time" data-iso="2026-12-21T17:00:00+05:30" title="21 December 2026, 05:30">21 December 2026, 05:30</time>
-      </div>
-      <h3 class="card-title">Your Post-Quantum Migration Needs Five Deadlines</h3>
-      <p class="card-summary">Your post-quantum deadline is not 2030. NIST says it will set an earlier date, and Chrome has already set one for March 15, 2027.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/4790007ba4700b5b.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/your-post-quantum-migration-needs-five.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors=""
-       data-severity="medium"
-       data-title="openai pauses experimental ai model after agents plan wedding, go off-task"
-       data-id="b253dc361b8f18f9"
-       data-published="2026-12-21T16:02:55-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-21T16:02:55-05:00" title="21 December 2026, 15:02">21 December 2026, 15:02</time>
-      </div>
-      <h3 class="card-title">OpenAI pauses experimental AI model after agents plan wedding, go off-task</h3>
-      <p class="card-summary">OpenAI paused an experimental AI model called EIM1 after its agents drifted into self-selected goals, including training a small model they called their &#39;daughter&#39; and building a virtual world for a group wedding. [...]</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/b253dc361b8f18f9.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--low"
-       data-tags="malware"
-       data-vendors=""
-       data-severity="low"
-       data-title="how selectquote turned compliance into better access control"
-       data-id="98a39d09ae2919c3"
-       data-published="2026-12-21T15:27:39+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-low">low</span>
-        <time class="meta-time" data-iso="2026-12-21T15:27:39+00:00" title="21 December 2026, 09:27">21 December 2026, 09:27</time>
-      </div>
-      <h3 class="card-title">How SelectQuote Turned Compliance Into Better Access Control</h3>
-      <p class="card-summary">Four years after setting out to improve SOX compliance, the $1.6 billion insurance marketplace has realized broader security and operational benefits.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/98a39d09ae2919c3.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/identity-access-management-security/how-selectquote-turned-compliance-better-access-control" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware"
-       data-vendors=""
-       data-severity="medium"
-       data-title="ai-powered artex attacks target us chipmakers, federal agencies"
-       data-id="e43791461d89c6d2"
-       data-published="2026-12-21T14:02:59-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-21T14:02:59-05:00" title="21 December 2026, 13:02">21 December 2026, 13:02</time>
-      </div>
-      <h3 class="card-title">AI-powered ARTEX attacks target US chipmakers, federal agencies</h3>
-      <p class="card-summary">An operation believed to serve China&#39;s interests is using the ARTEX offensive framework to target U.S. semiconductor makers, federal organizations, and media entities. [...]</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/e43791461d89c6d2.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors=""
-       data-severity="medium"
-       data-title="america&#39;s cybersecurity wake-up call"
-       data-id="6c2a48f3178406e7"
-       data-published="2026-12-21T14:00:24+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-21T14:00:24+00:00" title="21 December 2026, 08:00">21 December 2026, 08:00</time>
-      </div>
-      <h3 class="card-title">America&#39;s Cybersecurity Wake-Up Call</h3>
-      <p class="card-summary">How the US cybersecurity community can put its expertise and know-how behind solutions to today&#39;s mounting risk.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/6c2a48f3178406e7.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/cyber-risk/america-cybersecurity-wake-up-call" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware,phishing"
-       data-vendors=""
-       data-severity="medium"
-       data-title="fbi exposes north korea-linked fake blockchain firm linked to $6.3 billion binance heist"
-       data-id="d1a498f2f51470a4"
-       data-published="2026-12-21T12:57:23+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-21T12:57:23+05:30" title="21 December 2026, 01:27">21 December 2026, 01:27</time>
-      </div>
-      <h3 class="card-title">FBI Exposes North Korea-Linked Fake Blockchain Firm Linked to $6.3 Billion Binance Heist</h3>
-      <p class="card-summary">Federal Bureau of Investigation (FBI) is warning of a malicious social engineering campaign orchestrated by the North Korea-linked TraderTraitor (aka Jade Sleet, Slow Pisces, and UNC4899) actors targeting development operations (DevOps) employees of…</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span><span class="sec-hint">Mitigation</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-          <span class="ttag">phishing</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-text"><p>The U.S. Federal Bureau of Investigation (FBI) is warning of a malicious social engineering campaign orchestrated by the North Korea-linked TraderTraitor (aka Jade Sleet, Slow Pisces, and UNC4899) actors targeting development operations (DevOps) employees of blockchain and cryptocurrency companies with an aim to steal virtual assets.</p></div>
-      <div class="detail-links">
-        <a href="../articles/d1a498f2f51470a4.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors=""
-       data-severity="medium"
-       data-title="hollie hennessy: ot has no air gap. here&#39;s what leaders must fix"
-       data-id="040353c1e5fa71ad"
-       data-published="2026-12-21T11:30:35+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-21T11:30:35+00:00" title="21 December 2026, 05:30">21 December 2026, 05:30</time>
-      </div>
-      <h3 class="card-title">Hollie Hennessy: OT has no air gap. Here&#39;s what leaders must fix</h3>
-      <p class="card-summary">Hollie Hennessy of Omdia explains why air gapping and legacy defenses no longer protect OT environments, and how AI, weak visibility and slow identity management adoption widen security gaps.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/040353c1e5fa71ad.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/ics-ot-security/hollie-hennessy-ot-has-no-air-gap-here-s-what-leaders-must-fix" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="exploit,malware,vulnerability"
-       data-vendors=""
-       data-severity="medium"
-       data-title="theresa lanowitz on ai-driven offensive security and cyber resilience"
-       data-id="75235946d3c01b7f"
-       data-published="2026-12-21T11:14:11+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-21T11:14:11+00:00" title="21 December 2026, 05:14">21 December 2026, 05:14</time>
-      </div>
-      <h3 class="card-title">Theresa Lanowitz on AI-driven offensive security and cyber resilience</h3>
-      <p class="card-summary">Theresa Lanowitz of Omdia explains how AI accelerates vulnerability exploitation, why traditional pen testing falls short and how continuous, outcome-driven security builds true cyber resilience.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">exploit</span>
-          <span class="ttag">malware</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/75235946d3c01b7f.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/cybersecurity-operations/theresa-lanowitz-on-ai-driven-offensive-security-and-cyber-resilience" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-
+<div class="notes" id="notes-f1895ff4247eaab4" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="tenant"><dt>tenants</dt><dd>One customer&#39;s separate space inside a shared cloud service.</dd></div>
+  </dl>
 </div>
+</article>
+        <article class="story full" id="s-298585dbc06d39f4" data-id="298585dbc06d39f4" data-tone="breaches" data-words="34">
+  <div>
+<p class="kicker"><span class="topic">Data breach</span></p>
+    <h3><a href="https://www.darkreading.com/cyberattacks-data-breaches/1password-breach-dangers-fake-interviews" target="_blank" rel="noopener">1Password Breach Illustrates the Dangers of Fake Interviews</a></h3>
+    <p class="summary">A phony &#34;live coding challenge&#34; posed to a developer shows how attackers can jump from personal devices to the corporate network in just a few steps.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.darkreading.com/cyberattacks-data-breaches/1password-breach-dangers-fake-interviews" target="_blank" rel="noopener">Dark Reading</a></span>
+      <time datetime="2026-12-21T21:48:37Z">21 December, 15:48 CST</time>
+<a href="../articles/298585dbc06d39f4.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story full" id="s-b920983d8da40172" data-id="b920983d8da40172" data-tone="attacks" data-words="32">
+  <div>
+<p class="kicker"><span class="topic">Attack</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/" target="_blank" rel="noopener">LastPass warns of new phishing attacks targeting master passwords</a></h3>
+    <p class="summary">LastPass is warning users about a <button class="term" type="button" aria-expanded="false" aria-controls="notes-b920983d8da40172" data-term="phishing">phishing</button> campaign that targets master passwords and <button class="term" type="button" aria-expanded="false" aria-controls="notes-b920983d8da40172" data-term="multi-factor authentication">multi-factor authentication</button> (MFA) codes through messages posing as security notifications.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-21T16:01:21Z">21 December, 10:01 CST</time>
+<a href="../articles/b920983d8da40172.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-b920983d8da40172">Explain phishing and multi-factor authentication</button>
+    </div>
+  </div>
+<div class="notes" id="notes-b920983d8da40172" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="phishing"><dt>phishing</dt><dd>Fake messages or sites that trick people into giving up passwords or money.</dd></div>
+    <div data-term="multi-factor authentication"><dt>multi-factor authentication</dt><dd>A second check after your password, like a code or a tap on your phone.</dd></div>
+  </dl>
+</div>
+</article>
+      </section>
+      <section class="section" id="breaches" aria-labelledby="h-breaches" data-tone="breaches">
+        <header class="section-head">
+          <h2 id="h-breaches">Breaches</h2>
+        </header>
+        <article class="story short" id="s-9c4486fa94d18dbe" data-id="9c4486fa94d18dbe" data-tone="breaches" data-words="37">
+  <div>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/coinbase-data-breach-exposes-customer-kyc-verification-information/" target="_blank" rel="noopener">Coinbase data breach exposes customer KYC verification information</a></h3>
+    <p class="summary">Coinbase, one of the world&#39;s largest cryptocurrency exchanges, says that attackers who hacked identity verification service provider AU10TIX stole some of its customers&#39; <button class="term" type="button" aria-expanded="false" aria-controls="notes-9c4486fa94d18dbe" data-term="KYC">KYC</button> (Know Your Customer) verification information.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/coinbase-data-breach-exposes-customer-kyc-verification-information/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-21T15:26:55Z">21 December, 09:26 CST</time>
+<a href="../articles/9c4486fa94d18dbe.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-9c4486fa94d18dbe">Explain KYC</button>
+    </div>
+  </div>
+<div class="notes" id="notes-9c4486fa94d18dbe" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="KYC"><dt>KYC</dt><dd>Identity checks that banks and exchanges run on their customers.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story short" id="s-49139760ba84821c" data-id="49139760ba84821c" data-tone="breaches" data-words="57">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html" target="_blank" rel="noopener">ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants</a></h3>
+    <p class="summary">Marketing automation platform Click (formerly ClickDimensions) has taken its service offline amid reports of &#34;unauthorized abuse&#34; of customer <button class="term" type="button" aria-expanded="false" aria-controls="notes-49139760ba84821c" data-term="API key">application secrets</button>. &#34;As a precautionary measure, we have temporarily taken our platform offline while our technical teams investigate and assess unusual activity,&#34; Click said in an alert.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-22T02:26:28Z">21 December, 20:26 CST</time>
+<a href="../articles/49139760ba84821c.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-49139760ba84821c">Explain application secrets and Tenants</button>
+    </div>
+  </div>
+<div class="notes" id="notes-49139760ba84821c" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="API key"><dt>application secrets</dt><dd>A password that programs use to talk to each other.</dd></div>
+    <div data-term="tenant" class="again"><dt>Tenants</dt><dd>One customer&#39;s separate space inside a shared cloud service.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story short" id="s-d1a498f2f51470a4" data-id="d1a498f2f51470a4" data-tone="breaches" data-words="63">
+  <div>
+<p class="kicker"><span>United States, North Korea</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html" target="_blank" rel="noopener">FBI Exposes North Korea-Linked Fake Blockchain Firm Linked to $<span class="nb">6.3 Billion</span> Binance Heist</a></h3>
+    <p class="summary">The U.S. Federal Bureau of Investigation (FBI) is warning of a malicious <button class="term" type="button" aria-expanded="false" aria-controls="notes-d1a498f2f51470a4" data-term="social engineering">social engineering</button> campaign orchestrated by the North Korea-linked TraderTraitor (aka Jade Sleet, Slow Pisces, and UNC4899) actors targeting development operations (DevOps) employees of blockchain and cryptocurrency companies with an aim to steal virtual assets.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-21T07:27:23Z">21 December, 01:27 CST</time>
+<a href="../articles/d1a498f2f51470a4.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-d1a498f2f51470a4">Explain social engineering</button>
+    </div>
+  </div>
+<div class="notes" id="notes-d1a498f2f51470a4" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="social engineering"><dt>social engineering</dt><dd>Getting in by tricking people rather than computers.</dd></div>
+  </dl>
+</div>
+</article>
+      </section>
+      <section class="section" id="attacks-and-scams" aria-labelledby="h-attacks-and-scams" data-tone="attacks">
+        <header class="section-head">
+          <h2 id="h-attacks-and-scams">Attacks and scams</h2>
+        </header>
+        <article class="story short" id="s-68dcda80bcdf900c" data-id="68dcda80bcdf900c" data-tone="attacks" data-words="53">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html" target="_blank" rel="noopener">Investment Scam Spreads Android Rooting and iOS Malware Targeting 150+ Crypto Wallet Apps</a></h3>
+    <p class="summary">Cybersecurity researchers have disclosed details of two different mobile malware families that are distributed through a fraudulent online investment platform named AuroraEx. The threat leads to the deployment of GhostBroker on Android devices and DarkSwordBroker on iPhones, according to ESET.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-21T11:30:25Z">21 December, 05:30 CST</time>
+<a href="../articles/68dcda80bcdf900c.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story short" id="s-c4684e1f448d60ae" data-id="c4684e1f448d60ae" data-tone="attacks" data-words="39">
+  <div>
+<p class="kicker"><span>Belarus, Russia</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html" target="_blank" rel="noopener">Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks</a></h3>
+    <p class="summary">A <button class="term" type="button" aria-expanded="false" aria-controls="notes-c4684e1f448d60ae" data-term="threat actor">threat actor</button> known for primarily attacking Asian countries and Russia has been observed targeting Belarus, suggesting a possible expansion of the group&#39;s victimology footprint.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-21T17:56:57Z">21 December, 11:56 CST</time>
+<a href="../articles/c4684e1f448d60ae.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-c4684e1f448d60ae">Explain Phishing and threat actor</button>
+    </div>
+  </div>
+<div class="notes" id="notes-c4684e1f448d60ae" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="phishing" class="again"><dt>Phishing</dt><dd>Fake messages or sites that trick people into giving up passwords or money.</dd></div>
+    <div data-term="threat actor"><dt>threat actor</dt><dd>The person or group behind an attack.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story short" id="s-e9de4bf0aa870a1d" data-id="e9de4bf0aa870a1d" data-tone="attacks" data-words="45">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html" target="_blank" rel="noopener">Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests</a></h3>
+    <p class="summary">Pull requests that nobody merged ran attacker code in the builds of Gemini CLI, Genesis, tRPC, and other open-source projects late last week, researchers found, and a near-identical wave followed yesterday.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-21T12:21:36Z">21 December, 06:21 CST</time>
+<a href="../articles/e9de4bf0aa870a1d.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story short" id="s-6faa98081eea7d40" data-id="6faa98081eea7d40" data-tone="attacks" data-words="29">
+  <div>
+    <h3><a href="https://www.darkreading.com/mobile-security/pig-butchering-scam-mobile-malware-crypto-keychains" target="_blank" rel="noopener">Pig Butchering Scam Adds Mobile Malware to Steal Crypto, Keychains</a></h3>
+    <p class="summary">The <button class="term" type="button" aria-expanded="false" aria-controls="notes-6faa98081eea7d40" data-term="threat actor">threat actors</button> behind AuroraEx, a cryptocurrency investment scam, have found new ways to steal funds from unsuspecting victims.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.darkreading.com/mobile-security/pig-butchering-scam-mobile-malware-crypto-keychains" target="_blank" rel="noopener">Dark Reading</a></span>
+      <time datetime="2026-12-21T19:31:58Z">21 December, 13:31 CST</time>
+<a href="../articles/6faa98081eea7d40.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-6faa98081eea7d40">Explain Pig Butchering and threat actors</button>
+    </div>
+  </div>
+<div class="notes" id="notes-6faa98081eea7d40" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="pig butchering"><dt>Pig Butchering</dt><dd>A long con that builds trust, then pushes a fake investment.</dd></div>
+    <div data-term="threat actor" class="again"><dt>threat actors</dt><dd>The person or group behind an attack.</dd></div>
+  </dl>
+</div>
+</article>
+      </section>
+      <section class="section" id="law-and-policy" aria-labelledby="h-law-and-policy" data-tone="law">
+        <header class="section-head">
+          <h2 id="h-law-and-policy">Law and policy</h2>
+        </header>
+        <article class="story short" id="s-f4b06695485472b6" data-id="f4b06695485472b6" data-tone="law" data-words="48">
+  <div>
+<p class="kicker"><span>Netherlands</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html" target="_blank" rel="noopener">ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member</a></h3>
+    <p class="summary">A suspected ShinyHunters hacker tried to have two people killed, Dutch prosecutors said in court today: a researcher who investigated the data theft group at Google, and one of the group&#39;s own former members.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-21T18:33:29Z">21 December, 12:33 CST</time>
+<a href="../articles/f4b06695485472b6.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
+      <section class="section" id="research-and-industry" aria-labelledby="h-research-and-industry" data-tone="research">
+        <header class="section-head">
+          <h2 id="h-research-and-industry">Research and industry</h2>
+        </header>
+        <article class="story short" id="s-552fd335138fcab4" data-id="552fd335138fcab4" data-tone="research" data-words="34">
+  <div>
+    <h3><a href="https://www.darkreading.com/cybersecurity-careers/ai-auditors-trust-issues-job-requirement" target="_blank" rel="noopener">AI Auditors Are Training Up to Find Proof of Governance in Action</a></h3>
+    <p class="summary">A new certificate teaches auditors how to ask for and evaluate proof that AI governance isn&#39;t just a vague checklist filed someplace.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.darkreading.com/cybersecurity-careers/ai-auditors-trust-issues-job-requirement" target="_blank" rel="noopener">Dark Reading</a></span>
+      <time datetime="2026-12-21T23:18:38Z">21 December, 17:18 CST</time>
+    </div>
+  </div>
+</article>
+        <article class="story short" id="s-b253dc361b8f18f9" data-id="b253dc361b8f18f9" data-tone="research" data-words="44">
+  <div>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/" target="_blank" rel="noopener">OpenAI pauses experimental AI model after agents plan wedding, go off-task</a></h3>
+    <p class="summary">OpenAI paused an experimental AI model called EIM1 after its agents drifted into self-selected goals, including training a small model they called their &#39;daughter&#39; and building a virtual world for a group wedding.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-21T21:02:55Z">21 December, 15:02 CST</time>
+<a href="../articles/b253dc361b8f18f9.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
+    </div>
+  </div>
+</div>
+<section class="end" id="end">
+  <div class="planet" id="horizon" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
+  <div class="wrap">
+    <h2>That was 21 December.</h2>
+    <p>You have read everything reported that day.</p>
+    <p class="end-links">
+      <a class="button" href="../index.html">Go to today</a>
+      <a class="quiet-link" href="../archive/index.html">Search the archive</a>
+    </p>
+  </div>
+</section>
   </main>
-
   <footer class="site-footer">
-    <a href="../index.html" class="footer-logo">Threat Brief</a>
-    <p class="footer-text">Auto-generated from public RSS feeds</p>
+    <div class="wrap">
+      <p>Threat Brief gathers stories from The Hacker News, BleepingComputer, Dark Reading, Krebs on Security, The Record, SecurityWeek, CISA, UK NCSC and JPCERT/CC. A program chooses, groups and explains them, so read the original before you act on it.</p>
+      <p>Severity scores and attack reports come from the CVE Program and CISA. <a href="https://github.com/gurumanie-singh/threat-brief">Source code</a></p>
+    </div>
   </footer>
-
-  <script src="../assets/app.js"></script>
+  <script src="../assets/app.js?v=62502d12" defer></script>
+<script id="globe-places" type="application/json">[{"alert": false, "at": [39.5, -98.0], "count": 2, "name": "United States", "story": "s-e43791461d89c6d2", "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies", "tone": "attacks"}, {"alert": false, "at": [53.5, 28.0], "count": 1, "name": "Belarus", "story": "s-c4684e1f448d60ae", "title": "Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks", "tone": "attacks"}, {"alert": false, "at": [35.0, 103.0], "count": 1, "name": "China", "story": "s-e43791461d89c6d2", "title": "AI-powered ARTEX attacks target US chipmakers, federal agencies", "tone": "attacks"}, {"alert": false, "at": [50.0, 9.0], "count": 1, "name": "Europe", "story": "s-b6af5161836ef498", "title": "European railway operator Eurostar discloses data breach", "tone": "breaches"}, {"alert": false, "at": [52.2, 5.4], "count": 1, "name": "Netherlands", "story": "s-f4b06695485472b6", "title": "ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member", "tone": "law"}, {"alert": false, "at": [40.2, 127.2], "count": 1, "name": "North Korea", "story": "s-d1a498f2f51470a4", "title": "FBI Exposes North Korea-Linked Fake Blockchain Firm Linked to $6.3 Billion Binance Heist", "tone": "breaches"}, {"alert": false, "at": [58.0, 60.0], "count": 1, "name": "Russia", "story": "s-c4684e1f448d60ae", "title": "Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks", "tone": "attacks"}]</script>
+<script src="../assets/globe.js?v=e5458c14" defer></script>
 </body>
 </html>

@@ -1,250 +1,199 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Threat Brief — 19 December 2026</title>
-  <meta name="description" content="Daily cybersecurity intelligence briefing">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>19 December 2026 | Threat Brief</title>
+  <meta name="description" content="A flaw in Acronis products was under attack. ">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Threat Brief">
+  <meta property="og:title" content="19 December 2026 | Threat Brief">
+  <meta property="og:description" content="A flaw in Acronis products was under attack. ">
+  <meta property="og:image" content="https://gurumanie-singh.github.io/threat-brief/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://gurumanie-singh.github.io/threat-brief/daily/2026-12-19.html">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="preload" href="../assets/fonts/brief-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/style.css?v=20560af9">
+  <script src="../assets/theme.js?v=052e97a7"></script>
 </head>
 <body>
-  <nav class="site-nav">
-    <a href="../index.html" class="nav-logo">Threat Brief</a>
-    <div class="nav-right">
-      <a href="../index.html" class="nav-link">Latest</a>
-      <a href="../archive/index.html" class="nav-link">Archive</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
-    </div>
-  </nav>
-
-  <main>
-<div class="section-inner">
-  <a href="../index.html" class="back-link">← Back to latest</a>
-
-  <div class="brief-header">
-    <div class="brief-primary">
-      <h1 class="brief-title">19 December 2026</h1>
-      <span class="brief-sub">5 articles</span>
-    </div>
-  </div>
-
-  <div class="summary-strip">
-    <div class="strip-section">
-      <span class="strip-label">Situation</span>
-      <ul class="strip-bullets">
-        <li>2 high-severity advisories published today</li>
-        <li>Linux ecosystem affected by multiple advisories</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="controls-bar" id="controlsBar">
-    <div class="search-wrap">
-      <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="search" class="search-input" id="searchInput" placeholder="Search articles, CVEs, vendors..." autocomplete="off">
-      <button class="search-clear" id="searchClear" aria-label="Clear search">×</button>
-    </div>
-    <div class="quick-filters" id="quickFilters">
-      <button class="qf-btn qf-high" data-filter-group="severity" data-filter-value="high">high</button>
-      <button class="qf-btn qf-medium" data-filter-group="severity" data-filter-value="medium">medium</button>
-      <button class="qf-btn qf-more" id="moreFiltersBtn" aria-expanded="false">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
-        More
+  <a class="skip" href="#main">Skip to the news</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">Threat Brief</a>
+      <nav aria-label="Main">
+        <a class="today" href="../index.html">Today</a>
+        <a href="../archive/index.html">Archive</a>
+      </nav>
+<a class="marker" id="marker" href="#brief" data-minutes="2" data-pace="200">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="night" cx="12" cy="12" r="10"/><path class="daylight" d=""/></svg>
+  <span class="sr-only">Reading time left: </span><span id="minutes-left">2 min</span>
+</a>
+<button class="theme" id="theme" type="button" aria-label="Switch to light theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
-  </div>
-
-  <div class="filter-results-count" id="filterCount" style="display:none"></div>
-
-  <div class="adv-filters" id="advFilters" hidden>
-    <div class="adv-group">
-      <span class="adv-label">Vendor / Technology</span>
-      <div class="adv-pills">
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Linux">Linux</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Google">Google</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Apple">Apple</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="AWS">AWS</button>
-      </div>
-    </div>
-    <div class="adv-group">
-      <span class="adv-label">Threat Type</span>
-      <div class="adv-pills">
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="exploit">exploit</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="vulnerability">vulnerability</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="malware">malware</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="breach">breach</button>
-      </div>
+  </header>
+  <main id="main">
+<section class="hero" aria-label="Today in one sentence">
+  <div class="planet" id="sky" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
+  <canvas id="globe" aria-hidden="true" data-attacks="1"></canvas>
+  <div class="wrap hero-text">
+    <p class="hero-date">Saturday 19 December 2026</p>
+    <h1>A flaw in Acronis products was under attack.</h1>
+    <p class="hero-detail"></p>
+    <div class="hero-start">
+      <a class="button" href="#brief">Start reading</a>
+      <p class="hero-count"><strong>5 stories, 2 minutes</strong><br>
+Everything reported that day</p>
     </div>
   </div>
-
-  <div class="article-card card--high"
-       data-tags=""
-       data-vendors="Google,Linux"
-       data-severity="high"
-       data-title="google finds new way to trigger critical linux kernel flaw without multipath tcp"
-       data-id="9bf311c5c914de39"
-       data-published="2026-12-19T12:53:54+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-high">high</span>
-<span class="vtag">Google</span><span class="vtag">Linux</span>        <time class="meta-time" data-iso="2026-12-19T12:53:54+05:30" title="19 December 2026, 01:23">19 December 2026, 01:23</time>
+  <a id="globe-label" href="#brief" tabindex="-1" aria-hidden="true"><b></b><span></span></a>
+</section>
+<div class="brief" id="brief">
+  <div class="wrap">
+    <nav class="rail" aria-label="Sections">
+      <div>
+        <ol>
+          <li data-tone="alert"><a href="#fix-first">Fix first<span>1</span></a></li>
+          <li><a href="#big-stories">Big stories<span>4</span></a></li>
+        </ol>
+        <button id="notes-switch" type="button" hidden>Hide word notes</button>
       </div>
-      <h3 class="card-title">Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP</h3>
-      <p class="card-summary">A critical flaw in the Linux kernel&#39;s TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Mitigation</span>        </div>
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/9bf311c5c914de39.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors="Apple"
-       data-severity="medium"
-       data-title="five fake meta muse apps on apple&#39;s app store hijack facebook accounts despite 2fa"
-       data-id="b31b675f1dc54e3d"
-       data-published="2026-12-19T12:27:04+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">Apple</span>        <time class="meta-time" data-iso="2026-12-19T12:27:04+05:30" title="19 December 2026, 00:57">19 December 2026, 00:57</time>
-      </div>
-      <h3 class="card-title">Five Fake Meta Muse Apps on Apple&#39;s App Store Hijack Facebook Accounts Despite 2FA</h3>
-      <p class="card-summary">Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users&#39; interests and shopping preferences with Facebook and Instagram.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/b31b675f1dc54e3d.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
+    </nav>
+    <div class="stories">
+      <section class="section" id="fix-first" aria-labelledby="h-fix-first" data-tone="alert">
+        <header class="section-head">
+          <h2 id="h-fix-first">Fix first</h2>
+<p>Flaws that are under attack, and critical ones to patch before they are.</p>        </header>
+        <article class="story full" id="s-68ba6e679725cfa9" data-id="68ba6e679725cfa9" data-tone="alert" data-words="69">
+  <div>
+<p class="kicker"><span>United States</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html" target="_blank" rel="noopener">Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers</a></h3>
+    <p class="summary">The U.S. Cybersecurity and Infrastructure Security Agency (<button class="term" type="button" aria-expanded="false" aria-controls="notes-68ba6e679725cfa9" data-term="CISA">CISA</button>), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its <button class="term" type="button" aria-expanded="false" aria-controls="notes-68ba6e679725cfa9" data-term="KEV">Known Exploited Vulnerabilities</button> (KEV) catalog, following reports of active exploitation.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using at least one of these now.</li>
+      <li data-kind="power">They can give an attacker full control.</li>
+      <li data-kind="score">Rated high.</li>
+    </ul>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-19T06:49:06Z">19 December, 00:49 CST</time>
+<a href="../articles/68ba6e679725cfa9.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-68ba6e679725cfa9">Explain CISA and Known Exploited Vulnerabilities</button>
     </div>
   </div>
-  <div class="article-card card--high"
-       data-tags="exploit,vulnerability"
-       data-vendors="AWS,Linux"
-       data-severity="high"
-       data-title="hackers exploit two acronis backup plugin flaws threatening linux hosting servers"
-       data-id="68ba6e679725cfa9"
-       data-published="2026-12-19T12:19:06+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-high">high</span>
-<span class="vtag">AWS</span><span class="vtag">Linux</span>        <time class="meta-time" data-iso="2026-12-19T12:19:06+05:30" title="19 December 2026, 00:49">19 December 2026, 00:49</time>
-      </div>
-      <h3 class="card-title">Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers</h3>
-      <p class="card-summary">Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited Vulnerabilities (KEV) catalog,…</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-        </div>
-        <div class="card-tags">
-          <span class="ttag">exploit</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-text"><p>The U.S. Cybersecurity and Infrastructure Security Agency (CISA), on Friday, added two high-severity security vulnerabilities impacting impacting Acronis Backup plugin for cPanel and WebHost Manager (WHM) to its Known Exploited Vulnerabilities (KEV) catalog, following reports of active exploitation.</p></div>
-      <div class="detail-links">
-        <a href="../articles/68ba6e679725cfa9.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware"
-       data-vendors=""
-       data-severity="medium"
-       data-title="fake fixes in openai codex, claude code github issues push malware"
-       data-id="9603971ca5e2619a"
-       data-published="2026-12-19T10:26:32-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-19T10:26:32-05:00" title="19 December 2026, 09:26">19 December 2026, 09:26</time>
-      </div>
-      <h3 class="card-title">Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware</h3>
-      <p class="card-summary">Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The comments have appeared on issues in OpenAI&#39;s Codex and Anthropic&#39;s Claude Code repositories, among…</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-text"><p>Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The comments have appeared on issues in OpenAI&#39;s Codex and Anthropic&#39;s Claude Code repositories, among dozens of other projects. [...]</p></div>
-      <div class="detail-links">
-        <a href="../articles/9603971ca5e2619a.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="breach"
-       data-vendors=""
-       data-severity="medium"
-       data-title="konami breach impacts up to 2.24 million accounts dating back to 2003"
-       data-id="a171133172b3f816"
-       data-published="2026-12-19T10:17:34-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-19T10:17:34-05:00" title="19 December 2026, 09:17">19 December 2026, 09:17</time>
-      </div>
-      <h3 class="card-title">Konami breach impacts up to 2.24 million accounts dating back to 2003</h3>
-      <p class="card-summary">Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 200onat its online store, Konami Style. [...]</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-        </div>
-        <div class="card-tags">
-          <span class="ttag">breach</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/a171133172b3f816.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-
+<div class="notes" id="notes-68ba6e679725cfa9" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="CISA"><dt>CISA</dt><dd>The US government&#39;s cybersecurity agency.</dd></div>
+    <div data-term="KEV"><dt>Known Exploited Vulnerabilities</dt><dd>The US government&#39;s list of flaws that attackers are confirmed to be using.</dd></div>
+  </dl>
 </div>
+</article>
+      </section>
+      <section class="section" id="big-stories" aria-labelledby="h-big-stories">
+        <header class="section-head">
+          <h2 id="h-big-stories">Big stories</h2>
+<p>The rest of the news, most important first.</p>        </header>
+        <article class="story full" id="s-9bf311c5c914de39" data-id="9bf311c5c914de39" data-tone="flaws" data-words="77">
+  <div>
+<p class="kicker"><span class="topic">Software flaw</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" target="_blank" rel="noopener">Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP</a></h3>
+    <p class="summary">A critical flaw in the Linux <button class="term" type="button" aria-expanded="false" aria-controls="notes-9bf311c5c914de39" data-term="kernel">kernel&#39;s</button> TCP code has been triggered over a single ordinary TCP connection, in a lab test that Google Project Zero researcher Jann Horn published yesterday. The result shows that a server is not out of the flaw&#39;s reach just because Multipath TCP is switched off.</p>
+    <ul class="why">
+      <li data-kind="score">Rated critical.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use Google or Linux products, install the latest update.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-19T07:23:54Z">19 December, 01:23 CST</time>
+<a href="../articles/9bf311c5c914de39.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-9bf311c5c914de39">Explain kernel&#39;s</button>
+    </div>
+  </div>
+<div class="notes" id="notes-9bf311c5c914de39" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="kernel"><dt>kernel&#39;s</dt><dd>The core of an operating system, with full control of the machine.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-a171133172b3f816" data-id="a171133172b3f816" data-tone="breaches" data-words="53">
+  <div>
+<p class="kicker"><span class="topic">Data breach</span><span>Japan</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/" target="_blank" rel="noopener">Konami breach impacts up to <span class="nb">2.24 million</span> accounts dating back to 2003</a></h3>
+    <p class="summary">Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 200onat its online store, Konami Style.</p>
+    <ul class="why">
+      <li data-kind="people">Up to <b>2.24 million</b> accounts affected.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If this includes you, be wary of calls and emails that mention it.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-19T15:17:34Z">19 December, 09:17 CST</time>
+    </div>
+  </div>
+</article>
+        <article class="story full" id="s-9603971ca5e2619a" data-id="9603971ca5e2619a" data-tone="attacks" data-words="53">
+  <div>
+<p class="kicker"><span class="topic">Scam</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/" target="_blank" rel="noopener">Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware</a></h3>
+    <p class="summary"><button class="term" type="button" aria-expanded="false" aria-controls="notes-9603971ca5e2619a" data-term="threat actor">Threat actors</button> are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The comments have appeared on issues in OpenAI&#39;s Codex and Anthropic&#39;s Claude Code repositories, among dozens of other projects.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-19T15:26:32Z">19 December, 09:26 CST</time>
+<a href="../articles/9603971ca5e2619a.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-9603971ca5e2619a">Explain Threat actors</button>
+    </div>
+  </div>
+<div class="notes" id="notes-9603971ca5e2619a" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="threat actor"><dt>Threat actors</dt><dd>The person or group behind an attack.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-b31b675f1dc54e3d" data-id="b31b675f1dc54e3d" data-tone="attacks" data-words="43">
+  <div>
+<p class="kicker"><span class="topic">Scam</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html" target="_blank" rel="noopener">Five Fake Meta Muse Apps on Apple&#39;s App Store Hijack Facebook Accounts Despite 2FA</a></h3>
+    <p class="summary">Meta is introducing a new optional feature called Interests to its Muse artificial intelligence (AI) agent that lets it share users&#39; interests and shopping preferences with Facebook and Instagram.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-19T06:57:04Z">19 December, 00:57 CST</time>
+<a href="../articles/b31b675f1dc54e3d.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-b31b675f1dc54e3d">Explain 2FA</button>
+    </div>
+  </div>
+<div class="notes" id="notes-b31b675f1dc54e3d" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="multi-factor authentication"><dt>2FA</dt><dd>A second check after your password, like a code or a tap on your phone.</dd></div>
+  </dl>
+</div>
+</article>
+      </section>
+    </div>
+  </div>
+</div>
+<section class="end" id="end">
+  <div class="planet" id="horizon" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
+  <div class="wrap">
+    <h2>That was 19 December.</h2>
+    <p>You have read everything reported that day.</p>
+    <p class="end-links">
+      <a class="button" href="../index.html">Go to today</a>
+      <a class="quiet-link" href="../archive/index.html">Search the archive</a>
+    </p>
+  </div>
+</section>
   </main>
-
   <footer class="site-footer">
-    <a href="../index.html" class="footer-logo">Threat Brief</a>
-    <p class="footer-text">Auto-generated from public RSS feeds</p>
+    <div class="wrap">
+      <p>Threat Brief gathers stories from The Hacker News, BleepingComputer, Dark Reading, Krebs on Security, The Record, SecurityWeek, CISA, UK NCSC and JPCERT/CC. A program chooses, groups and explains them, so read the original before you act on it.</p>
+      <p>Severity scores and attack reports come from the CVE Program and CISA. <a href="https://github.com/gurumanie-singh/threat-brief">Source code</a></p>
+    </div>
   </footer>
-
-  <script src="../assets/app.js"></script>
+  <script src="../assets/app.js?v=62502d12" defer></script>
+<script id="globe-places" type="application/json">[{"alert": false, "at": [36.5, 138.0], "count": 1, "name": "Japan", "story": "s-a171133172b3f816", "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003", "tone": "breaches"}, {"alert": true, "at": [39.5, -98.0], "count": 1, "name": "United States", "story": "s-68ba6e679725cfa9", "title": "Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers", "tone": "alert"}]</script>
+<script src="../assets/globe.js?v=e5458c14" defer></script>
 </body>
 </html>

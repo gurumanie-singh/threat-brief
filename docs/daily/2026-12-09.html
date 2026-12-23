@@ -1,724 +1,288 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Threat Brief — 9 December 2026</title>
-  <meta name="description" content="Daily cybersecurity intelligence briefing">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>9 December 2026 | Threat Brief</title>
+  <meta name="description" content="A flaw in Microsoft products was under attack. ">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Threat Brief">
+  <meta property="og:title" content="9 December 2026 | Threat Brief">
+  <meta property="og:description" content="A flaw in Microsoft products was under attack. ">
+  <meta property="og:image" content="https://gurumanie-singh.github.io/threat-brief/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://gurumanie-singh.github.io/threat-brief/daily/2026-12-09.html">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="preload" href="../assets/fonts/brief-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/style.css?v=20560af9">
+  <script src="../assets/theme.js?v=052e97a7"></script>
 </head>
 <body>
-  <nav class="site-nav">
-    <a href="../index.html" class="nav-logo">Threat Brief</a>
-    <div class="nav-right">
-      <a href="../index.html" class="nav-link">Latest</a>
-      <a href="../archive/index.html" class="nav-link">Archive</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
-    </div>
-  </nav>
-
-  <main>
-<div class="section-inner">
-  <a href="../index.html" class="back-link">← Back to latest</a>
-
-  <div class="brief-header">
-    <div class="brief-primary">
-      <h1 class="brief-title">9 December 2026</h1>
-      <span class="brief-sub">20 articles</span>
-    </div>
-  </div>
-
-  <div class="summary-strip">
-    <div class="strip-section">
-      <span class="strip-label">Situation</span>
-      <ul class="strip-bullets">
-        <li>5 critical-severity issues detected with active exploitation reported</li>
-        <li>Microsoft, AWS ecosystems affected by multiple advisories</li>
-        <li>Several new data breach disclosures reported</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="controls-bar" id="controlsBar">
-    <div class="search-wrap">
-      <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="search" class="search-input" id="searchInput" placeholder="Search articles, CVEs, vendors..." autocomplete="off">
-      <button class="search-clear" id="searchClear" aria-label="Clear search">×</button>
-    </div>
-    <div class="quick-filters" id="quickFilters">
-      <button class="qf-btn qf-critical" data-filter-group="severity" data-filter-value="critical">critical</button>
-      <button class="qf-btn qf-high" data-filter-group="severity" data-filter-value="high">high</button>
-      <button class="qf-btn qf-medium" data-filter-group="severity" data-filter-value="medium">medium</button>
-      <button class="qf-btn qf-more" id="moreFiltersBtn" aria-expanded="false">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
-        More
+  <a class="skip" href="#main">Skip to the news</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="../index.html">Threat Brief</a>
+      <nav aria-label="Main">
+        <a class="today" href="../index.html">Today</a>
+        <a href="../archive/index.html">Archive</a>
+      </nav>
+<a class="marker" id="marker" href="#brief" data-minutes="3" data-pace="200">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="night" cx="12" cy="12" r="10"/><path class="daylight" d=""/></svg>
+  <span class="sr-only">Reading time left: </span><span id="minutes-left">3 min</span>
+</a>
+<button class="theme" id="theme" type="button" aria-label="Switch to light theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </div>
-  </div>
-
-  <div class="filter-results-count" id="filterCount" style="display:none"></div>
-
-  <div class="adv-filters" id="advFilters" hidden>
-    <div class="adv-group">
-      <span class="adv-label">Vendor / Technology</span>
-      <div class="adv-pills">
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Microsoft">Microsoft</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="AWS">AWS</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Linux">Linux</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Google">Google</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Ivanti">Ivanti</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="SAP">SAP</button>
-      </div>
-    </div>
-    <div class="adv-group">
-      <span class="adv-label">Threat Type</span>
-      <div class="adv-pills">
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="malware">malware</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="vulnerability">vulnerability</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="cve">cve</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="exploit">exploit</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="patch">patch</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="breach">breach</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="phishing">phishing</button>
-      </div>
+  </header>
+  <main id="main">
+<section class="hero" aria-label="Today in one sentence">
+  <div class="planet" id="sky" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
+  <canvas id="globe" aria-hidden="true" data-attacks="1"></canvas>
+  <div class="wrap hero-text">
+    <p class="hero-date">Wednesday 9 December 2026</p>
+    <h1>A flaw in Microsoft products was under attack.</h1>
+    <p class="hero-detail"></p>
+    <div class="hero-start">
+      <a class="button" href="#brief">Start reading</a>
+      <p class="hero-count"><strong>11 stories, 3 minutes</strong><br>
+Everything reported that day</p>
     </div>
   </div>
-
-  <div class="article-card card--medium"
-       data-tags="malware"
-       data-vendors=""
-       data-severity="medium"
-       data-title="russia-linked caspian raven hackers target 36 entities in cyber espionage campaign"
-       data-id="044fce15c6214b09"
-       data-published="2026-12-09T22:58:54+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-09T22:58:54+05:30" title="9 December 2026, 11:28">9 December 2026, 11:28</time>
+  <a id="globe-label" href="#brief" tabindex="-1" aria-hidden="true"><b></b><span></span></a>
+</section>
+<div class="brief" id="brief">
+  <div class="wrap">
+    <nav class="rail" aria-label="Sections">
+      <div>
+        <ol>
+          <li data-tone="alert"><a href="#fix-first">Fix first<span>2</span></a></li>
+          <li><a href="#big-stories">Big stories<span>5</span></a></li>
+          <li data-tone="attacks"><a href="#attacks-and-scams">Attacks and scams<span>1</span></a></li>
+          <li data-tone="flaws"><a href="#flaws-and-fixes">Flaws and fixes<span>2</span></a></li>
+          <li data-tone="research"><a href="#research-and-industry">Research and industry<span>1</span></a></li>
+        </ol>
+        <button id="notes-switch" type="button" hidden>Hide word notes</button>
       </div>
-      <h3 class="card-title">Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign</h3>
-      <p class="card-summary">Cybersecurity researchers have disclosed details of a cyber espionage campaign targeting energy, defense, government, and aviation organizations across Central Asia and the Caucasus.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/044fce15c6214b09.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware"
-       data-vendors=""
-       data-severity="medium"
-       data-title="fortra confirms cobalt strike disruption was a cyberattack"
-       data-id="d7e8d1b15ca31a5e"
-       data-published="2026-12-09T21:14:07+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-09T21:14:07+00:00" title="9 December 2026, 15:14">9 December 2026, 15:14</time>
-      </div>
-      <h3 class="card-title">Fortra Confirms Cobalt Strike Disruption Was a Cyberattack</h3>
-      <p class="card-summary">The company said an unspecified incident where it revoked all Cobalt Strike licenses and took its download server offline was a cyberattack with an AI-assisted component.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/d7e8d1b15ca31a5e.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/cyberattacks-data-breaches/fortra-confirms-cobalt-strike-disruption-cyberattack" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
+    </nav>
+    <div class="stories">
+      <section class="section" id="fix-first" aria-labelledby="h-fix-first" data-tone="alert">
+        <header class="section-head">
+          <h2 id="h-fix-first">Fix first</h2>
+<p>Flaws that are under attack, and critical ones to patch before they are.</p>        </header>
+        <article class="story full" id="s-db2ffb9b34855b11" data-id="db2ffb9b34855b11" data-tone="alert" data-words="98">
+  <div>
+    <h3><a href="https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/" target="_blank" rel="noopener">Microsoft Patches 1,300+ Flaws, Warns of Exchange <span class="nb">Zero-Day</span></a></h3>
+    <p class="summary">Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange Server mailboxes.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using at least one of these now, including ransomware gangs.</li>
+      <li data-kind="score">Severity: up to <b>7.5</b> out of 10.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use any of the products named, install the latest update now. US government agencies have until 29 May.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/" target="_blank" rel="noopener">Krebs on Security</a>, <a href="https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html" target="_blank" rel="noopener">The Hacker News</a>, <a href="https://www.darkreading.com/vulnerabilities-threats/microsoft-2026-1300-patch-tuesday-fixes" target="_blank" rel="noopener">Dark Reading</a> and <a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-09T06:22:36Z">9 December, 00:22 CST</time>
+<a href="../articles/db2ffb9b34855b11.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-db2ffb9b34855b11">Explain Zero-Day</button>
     </div>
   </div>
-  <div class="article-card card--high"
-       data-tags="cve"
-       data-vendors="Linux"
-       data-severity="high"
-       data-title="26-year-old glibc flaw could let local attackers escalate privileges on ubuntu and debian"
-       data-id="39d2d521bdb431fb"
-       data-published="2026-12-09T20:24:01+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-high">high</span>
-<span class="vtag">Linux</span>        <time class="meta-time" data-iso="2026-12-09T20:24:01+05:30" title="9 December 2026, 08:54">9 December 2026, 08:54</time>
-      </div>
-      <h3 class="card-title">26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian</h3>
-      <p class="card-summary">A flaw in the GNU C Library (glibc) that has existed since November 2000 could allow a local attacker to gain elevated privileges through setuid programs, the library&#39;s maintainers disclosed yesterday.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Technical</span><span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">cve</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/39d2d521bdb431fb.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware"
-       data-vendors=""
-       data-severity="medium"
-       data-title="new turntag malware alters alarm and safety settings on internet-exposed rockwell plcs"
-       data-id="434174cc04aeb07b"
-       data-published="2026-12-09T19:57:04+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-09T19:57:04+05:30" title="9 December 2026, 08:27">9 December 2026, 08:27</time>
-      </div>
-      <h3 class="card-title">New TURNTAG Malware Alters Alarm and Safety Settings on Internet-Exposed Rockwell PLCs</h3>
-      <p class="card-summary">Cybersecurity researchers have disclosed details of the tenth Industrial Control Systems (ICS)-focused malware that has been used to target internet-exposed Rockwell Automation programmable logic controllers (PLCs) at water, wastewater, oil and gas, and…</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-        </div>
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-text"><p>Cybersecurity researchers have disclosed details of the tenth Industrial Control Systems (ICS)-focused malware that has been used to target internet-exposed Rockwell Automation programmable logic controllers (PLCs) at water, wastewater, oil and gas, and manufacturing sites at scale.</p></div>
-      <div class="detail-links">
-        <a href="../articles/434174cc04aeb07b.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="malware,vulnerability"
-       data-vendors="AWS,Google"
-       data-severity="medium"
-       data-title="researchers chain four gvisor flaws to escape container sandbox and gain host root"
-       data-id="5a449bb60300073b"
-       data-published="2026-12-09T18:10:00+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">AWS</span><span class="vtag">Google</span>        <time class="meta-time" data-iso="2026-12-09T18:10:00+05:30" title="9 December 2026, 06:40">9 December 2026, 06:40</time>
-      </div>
-      <h3 class="card-title">Researchers Chain Four gVisor Flaws to Escape Container Sandbox and Gain Host Root</h3>
-      <p class="card-summary">Four vulnerabilities in gVisor, the open-source sandbox created by Google to run untrusted code, let a malicious container image break out and run code as root on the host machine, researchers at the vulnerability discovery platform Xint said yesterday.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Mitigation</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/5a449bb60300073b.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="breach"
-       data-vendors=""
-       data-severity="medium"
-       data-title="hashicorp confirms terraform cloud breach, suspends services"
-       data-id="42c5c56d1fc4fa12"
-       data-published="2026-12-09T18:05:10-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-09T18:05:10-05:00" title="9 December 2026, 17:05">9 December 2026, 17:05</time>
-      </div>
-      <h3 class="card-title">HashiCorp confirms Terraform cloud breach, suspends services</h3>
-      <p class="card-summary">IBM subsidiary HashiCorp has suspended its HCP Terraform cloud services after discovering that attackers gained unauthorized access to the environment, as the company continues to investigate a security breach disclosed earlier this week. [...]</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">breach</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/42c5c56d1fc4fa12.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="exploit,malware"
-       data-vendors=""
-       data-severity="medium"
-       data-title="the top 5 predictions for ai penetration testing in 2027"
-       data-id="ac4ef9d84d1f6610"
-       data-published="2026-12-09T17:00:00+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-09T17:00:00+05:30" title="9 December 2026, 05:30">9 December 2026, 05:30</time>
-      </div>
-      <h3 class="card-title">The Top 5 Predictions for AI Penetration Testing in 2027</h3>
-      <p class="card-summary">For most of the past decade, enterprises could treat penetration testing as an annual checkpoint because their infrastructure changed slowly enough for a once-a-year snapshot to stay roughly accurate. That is no longer true.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Technical</span><span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">exploit</span>
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/ac4ef9d84d1f6610.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/the-top-5-predictions-for-ai.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors=""
-       data-severity="medium"
-       data-title="&#39;dolos&#39; ai attack hides malicious instructions inside images"
-       data-id="b47f1237ebbe34a2"
-       data-published="2026-12-09T16:58:35+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-09T16:58:35+00:00" title="9 December 2026, 10:58">9 December 2026, 10:58</time>
-      </div>
-      <h3 class="card-title">&#39;Dolos&#39; AI Attack Hides Malicious Instructions Inside Images</h3>
-      <p class="card-summary">The steganographic threat vector represents the next, obfuscated phase of prompt-injection-style attacks that can derail AI agents.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/b47f1237ebbe34a2.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--critical"
-       data-tags="cve,exploit,patch,vulnerability"
-       data-vendors="AWS,Microsoft"
-       data-severity="critical"
-       data-title="critical asp.net nemesiis flaw draws exploitation attempts just hours after disclosure"
-       data-id="496e93c353af71de"
-       data-published="2026-12-09T16:56:24+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-critical">critical</span>
-<span class="vtag">AWS</span><span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-12-09T16:56:24+05:30" title="9 December 2026, 05:26">9 December 2026, 05:26</time>
-      </div>
-      <h3 class="card-title">Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure</h3>
-      <p class="card-summary">A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Technical</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">cve</span>
-          <span class="ttag">exploit</span>
-          <span class="ttag">patch</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <div class="card-related">Also: Dark Reading, Krebs on Security</div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/496e93c353af71de.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--high"
-       data-tags="malware,vulnerability"
-       data-vendors=""
-       data-severity="high"
-       data-title="hackers poison wordpress plugin notification feeds to plant hidden admin accounts"
-       data-id="217baa9f4b1aa0e5"
-       data-published="2026-12-09T16:37:42+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-high">high</span>
-        <time class="meta-time" data-iso="2026-12-09T16:37:42+05:30" title="9 December 2026, 05:07">9 December 2026, 05:07</time>
-      </div>
-      <h3 class="card-title">Hackers Poison WordPress Plugin Notification Feeds to Plant Hidden Admin Accounts</h3>
-      <p class="card-summary">Cybersecurity researchers have disclosed details of a software supply chain attack targeting the ExtendThemes ecosystem by poisoning the notification feeds associated with eight WordPress plugins to run malicious JavaScript and create rogue administrator…</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Technical</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-text"><p>Cybersecurity researchers have disclosed details of a software supply chain attack targeting the ExtendThemes ecosystem by poisoning the notification feeds associated with eight WordPress plugins to run malicious JavaScript and create rogue administrator accounts.</p></div>
-      <div class="detail-links">
-        <a href="../articles/217baa9f4b1aa0e5.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="breach,malware"
-       data-vendors=""
-       data-severity="medium"
-       data-title="bare metal host latitude.sh breach led to customer server hacks"
-       data-id="9275add5c9130318"
-       data-published="2026-12-09T15:57:15-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-09T15:57:15-05:00" title="9 December 2026, 14:57">9 December 2026, 14:57</time>
-      </div>
-      <h3 class="card-title">Bare metal host Latitude.sh breach led to customer server hacks</h3>
-      <p class="card-summary">Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines. [...]</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">breach</span>
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/9275add5c9130318.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--high"
-       data-tags=""
-       data-vendors="Linux"
-       data-severity="high"
-       data-title="linux bug enables sandbox escape in claude cowork"
-       data-id="2dd890b026583bdf"
-       data-published="2026-12-09T15:41:45+00:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-high">high</span>
-<span class="vtag">Linux</span>        <time class="meta-time" data-iso="2026-12-09T15:41:45+00:00" title="9 December 2026, 09:41">9 December 2026, 09:41</time>
-      </div>
-      <h3 class="card-title">Linux Bug Enables Sandbox Escape in Claude Cowork</h3>
-      <p class="card-summary">Your AI agent can be just as useful to an attacker as it is to you, allowing them to quietly run code on your machine while you&#39;re not looking.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">Dark Reading</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/2dd890b026583bdf.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="breach"
-       data-vendors="Microsoft"
-       data-severity="medium"
-       data-title="clickfix attacks install opencode ai agent to steal victim’s data"
-       data-id="bdcef7a1451ea971"
-       data-published="2026-12-09T15:11:08-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-12-09T15:11:08-05:00" title="9 December 2026, 14:11">9 December 2026, 14:11</time>
-      </div>
-      <h3 class="card-title">ClickFix attacks install OpenCode AI agent to steal victim’s data</h3>
-      <p class="card-summary">A ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents through scripts installed on compromised Windows systems. [...]</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">breach</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/bdcef7a1451ea971.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--critical"
-       data-tags="malware,vulnerability"
-       data-vendors="Microsoft"
-       data-severity="critical"
-       data-title="iis2bleed: researchers turn 7.5-rated windows flaw into unauthenticated rce on iis servers"
-       data-id="3216d8924a3b7a55"
-       data-published="2026-12-09T12:34:21+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-critical">critical</span>
-<span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-12-09T12:34:21+05:30" title="9 December 2026, 01:04">9 December 2026, 01:04</time>
-      </div>
-      <h3 class="card-title">IIS2Bleed: Researchers Turn 7.5-Rated Windows Flaw Into Unauthenticated RCE on IIS Servers</h3>
-      <p class="card-summary">A flaw in HTTP.sys, the Windows driver that answers web requests for IIS, can leak a server&#39;s memory to anyone who can reach it over the network.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">malware</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/3216d8924a3b7a55.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--critical"
-       data-tags="cve,patch,vulnerability"
-       data-vendors="Microsoft"
-       data-severity="critical"
-       data-title="microsoft patches critical asp.net flaw (9.8) enabling unauthenticated rce via one http request"
-       data-id="f343bb9dc7de34dc"
-       data-published="2026-12-09T12:12:54+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-critical">critical</span>
-<span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-12-09T12:12:54+05:30" title="9 December 2026, 00:42">9 December 2026, 00:42</time>
-      </div>
-      <h3 class="card-title">Microsoft Patches Critical ASP.NET Flaw (9.8) Enabling Unauthenticated RCE via One HTTP Request</h3>
-      <p class="card-summary">A critical vulnerability in classic ASP.NET, the web framework that runs on the .NET Framework, allows attackers to run code without logging in on unpatched Internet Information Services (IIS) servers that have ASP.NET enabled.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">cve</span>
-          <span class="ttag">patch</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/f343bb9dc7de34dc.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="exploit,patch,vulnerability"
-       data-vendors="AWS,Microsoft"
-       data-severity="medium"
-       data-title="microsoft patches record 1,329 security flaws as hackers actively exploit two of them"
-       data-id="e4b4c1462fd21ce1"
-       data-published="2026-12-09T11:52:36+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">AWS</span><span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-12-09T11:52:36+05:30" title="9 December 2026, 00:22">9 December 2026, 00:22</time>
-      </div>
-      <h3 class="card-title">Microsoft Patches Record 1,329 Security Flaws as Hackers Actively Exploit Two of Them</h3>
-      <p class="card-summary">Microsoft closed out 2026 with fixes for a record 1,329 security flaws in its products, including two vulnerabilities that have been flagged as publicly known at the time of the release.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">exploit</span>
-          <span class="ttag">patch</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/e4b4c1462fd21ce1.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--critical"
-       data-tags="exploit,malware,patch,vulnerability"
-       data-vendors="AWS,Ivanti,SAP"
-       data-severity="critical"
-       data-title="ivanti, sap, and watchguard patch critical flaws, including three cvss 10.0 bugs requiring no login"
-       data-id="c056114dfb433827"
-       data-published="2026-12-09T11:52:09+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-critical">critical</span>
-<span class="vtag">AWS</span><span class="vtag">Ivanti</span>        <time class="meta-time" data-iso="2026-12-09T11:52:09+05:30" title="9 December 2026, 00:22">9 December 2026, 00:22</time>
-      </div>
-      <h3 class="card-title">Ivanti, SAP, and WatchGuard Patch Critical Flaws, Including Three CVSS 10.0 Bugs Requiring No Login</h3>
-      <p class="card-summary">Ivanti, SAP, and WatchGuard released patches yesterday for critical flaws in their enterprise software and firewalls, including three rated a maximum 10.0 on the CVSS scale that need no login to exploit.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-          <span class="ttag">exploit</span>
-          <span class="ttag">malware</span>
-          <span class="ttag">patch</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/c056114dfb433827.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--critical"
-       data-tags="cve,malware,vulnerability"
-       data-vendors="Microsoft"
-       data-severity="critical"
-       data-title="windows iis2bleed flaw lets hackers steal asp.net keys, gain rce"
-       data-id="f3b8faac889e5fb7"
-       data-published="2026-12-09T10:52:58-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-critical">critical</span>
-<span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-12-09T10:52:58-05:00" title="9 December 2026, 09:52">9 December 2026, 09:52</time>
-      </div>
-      <h3 class="card-title">Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE</h3>
-      <p class="card-summary">A new vulnerability dubbed IIS2Bleed (CVE-2026-145705) in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution (RCE) under certain IIS/ASP.NET configurations.…</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Technical</span><span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">cve</span>
-          <span class="ttag">malware</span>
-          <span class="ttag">vulnerability</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-text"><p>A new vulnerability dubbed IIS2Bleed (CVE-2026-145705) in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution (RCE) under certain IIS/ASP.NET configurations. [...]</p></div>
-      <div class="detail-links">
-        <a href="../articles/f3b8faac889e5fb7.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors=""
-       data-severity="medium"
-       data-title="anthropic bans use of claude ai to develop new attacks on widely used cryptography"
-       data-id="4a6822615341909f"
-       data-published="2026-12-09T10:22:38+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-09T10:22:38+05:30" title="8 December 2026, 22:52">8 December 2026, 22:52</time>
-      </div>
-      <h3 class="card-title">Anthropic Bans Use of Claude AI to Develop New Attacks on Widely Used Cryptography</h3>
-      <p class="card-summary">Anthropic on Tuesday announced new safeguards and updated its usage policy to bar its Claude artificial intelligence (AI) models from being used to develop new methods that could be used to break cryptography.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Mitigation</span>        </div>
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/4a6822615341909f.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="phishing"
-       data-vendors=""
-       data-severity="medium"
-       data-title="what social engineering attacks in 2026 taught us about identity security"
-       data-id="d4a223380652769b"
-       data-published="2026-12-09T10:01:11-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-09T10:01:11-05:00" title="9 December 2026, 09:01">9 December 2026, 09:01</time>
-      </div>
-      <h3 class="card-title">What Social Engineering Attacks in 2026 Taught Us About Identity Security</h3>
-      <p class="card-summary">Social engineering attacks in 2026 exposed weaknesses in employee identity verification, from IT support impersonation to fraudulent recruitment. Specops Software examines lessons from these attacks and how organizations can strengthen identity security…</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">phishing</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-text"><p>Social engineering attacks in 2026 exposed weaknesses in employee identity verification, from IT support impersonation to fraudulent recruitment. Specops Software examines lessons from these attacks and how organizations can strengthen identity security across onboarding and account recovery. [...]</p></div>
-      <div class="detail-links">
-        <a href="../articles/d4a223380652769b.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/what-social-engineering-attacks-in-2026-taught-us-about-identity-security/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-
+<div class="notes" id="notes-db2ffb9b34855b11" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="zero-day"><dt>Zero-Day</dt><dd>A flaw attackers can use before its maker has a fix ready.</dd></div>
+  </dl>
 </div>
+</article>
+        <article class="story full" id="s-c056114dfb433827" data-id="c056114dfb433827" data-tone="flaws" data-words="70">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html" target="_blank" rel="noopener">Ivanti, SAP, and WatchGuard Patch Critical Flaws, Including Three CVSS 10.0 Bugs Requiring No Login</a></h3>
+    <p class="summary">Ivanti, SAP, and WatchGuard released patches yesterday for critical flaws in their enterprise software and firewalls, including three rated a maximum 10.0 on the <button class="term" type="button" aria-expanded="false" aria-controls="notes-c056114dfb433827" data-term="CVSS">CVSS</button> scale that need no login to exploit.</p>
+    <ul class="why">
+      <li data-kind="power">An attacker needs no login.</li>
+      <li data-kind="score">Severity: up to <b>10</b> out of 10.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use Ivanti or SAP products, install the latest update.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-09T06:22:09Z">9 December, 00:22 CST</time>
+<a href="../articles/c056114dfb433827.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-c056114dfb433827">Explain CVSS</button>
+    </div>
+  </div>
+<div class="notes" id="notes-c056114dfb433827" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="CVSS"><dt>CVSS</dt><dd>A 0 to 10 score for how serious a flaw is. 9 and above counts as critical.</dd></div>
+  </dl>
+</div>
+</article>
+      </section>
+      <section class="section" id="big-stories" aria-labelledby="h-big-stories">
+        <header class="section-head">
+          <h2 id="h-big-stories">Big stories</h2>
+<p>The rest of the news, most important first.</p>        </header>
+        <article class="story full" id="s-272ae1a0f2212485" data-id="272ae1a0f2212485" data-tone="attacks" data-words="30">
+  <div>
+<p class="kicker"><span class="topic">Attack</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/" target="_blank" rel="noopener">ExtendThemes supply chain attack creates rogue WordPress admins</a></h3>
+    <p class="summary">A <button class="term" type="button" aria-expanded="false" aria-controls="notes-272ae1a0f2212485" data-term="supply chain attack">supply-chain attack</button> poisoned the notification feeds of eight WordPress plugins from ExtendThemes to execute malicious JavaScript and create rogue administrator accounts.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-09T11:07:42Z">9 December, 05:07 CST</time>
+<a href="../articles/272ae1a0f2212485.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-272ae1a0f2212485">Explain supply-chain attack</button>
+    </div>
+  </div>
+<div class="notes" id="notes-272ae1a0f2212485" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="supply chain attack"><dt>supply-chain attack</dt><dd>Breaking into one supplier to reach everyone who uses its software.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-d7e8d1b15ca31a5e" data-id="d7e8d1b15ca31a5e" data-tone="attacks" data-words="34">
+  <div>
+<p class="kicker"><span class="topic">Attack</span></p>
+    <h3><a href="https://www.darkreading.com/cyberattacks-data-breaches/fortra-confirms-cobalt-strike-disruption-cyberattack" target="_blank" rel="noopener">Fortra Confirms Cobalt Strike Disruption Was a Cyberattack</a></h3>
+    <p class="summary">The company said an unspecified incident where it revoked all Cobalt Strike licenses and took its download server offline was a cyberattack, with an AI-assisted component.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.darkreading.com/cyberattacks-data-breaches/fortra-confirms-cobalt-strike-disruption-cyberattack" target="_blank" rel="noopener">Dark Reading</a> and <a href="https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-09T21:14:07Z">9 December, 15:14 CST</time>
+<a href="../articles/d7e8d1b15ca31a5e.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story full" id="s-044fce15c6214b09" data-id="044fce15c6214b09" data-tone="attacks" data-words="39">
+  <div>
+<p class="kicker"><span class="topic">Attack</span><span>Russia</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html" target="_blank" rel="noopener">Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign</a></h3>
+    <p class="summary">Cybersecurity researchers have disclosed details of a cyber espionage campaign targeting energy, defense, government, and aviation organizations across Central Asia and the Caucasus.</p>
+    <ul class="why">
+      <li data-kind="origin">Reported link to Russia.</li>
+    </ul>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-09T17:28:54Z">9 December, 11:28 CST</time>
+<a href="../articles/044fce15c6214b09.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story full" id="s-39d2d521bdb431fb" data-id="39d2d521bdb431fb" data-tone="flaws" data-words="56">
+  <div>
+<p class="kicker"><span class="topic">Software flaw</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html" target="_blank" rel="noopener">26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian</a></h3>
+    <p class="summary">A flaw in the GNU C Library (glibc) that has existed since November 2000 could allow a local attacker to gain elevated privileges through setuid programs, the library&#39;s maintainers disclosed yesterday.</p>
+    <ul class="why">
+      <li data-kind="power">It can give an attacker full control.</li>
+      <li data-kind="score">Severity: <b>7.8</b> out of 10.</li>
+    </ul>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-09T14:54:01Z">9 December, 08:54 CST</time>
+<a href="../articles/39d2d521bdb431fb.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story full" id="s-9275add5c9130318" data-id="9275add5c9130318" data-tone="breaches" data-words="30">
+  <div>
+<p class="kicker"><span class="topic">Data breach</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/" target="_blank" rel="noopener">Bare metal host Latitude.sh breach led to customer server hacks</a></h3>
+    <p class="summary">Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-09T20:57:15Z">9 December, 14:57 CST</time>
+    </div>
+  </div>
+</article>
+      </section>
+      <section class="section" id="attacks-and-scams" aria-labelledby="h-attacks-and-scams" data-tone="attacks">
+        <header class="section-head">
+          <h2 id="h-attacks-and-scams">Attacks and scams</h2>
+        </header>
+        <article class="story short" id="s-b47f1237ebbe34a2" data-id="b47f1237ebbe34a2" data-tone="attacks" data-words="25">
+  <div>
+    <h3><a href="https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images" target="_blank" rel="noopener">&#39;Dolos&#39; AI Attack Hides Malicious Instructions Inside Images</a></h3>
+    <p class="summary">The steganographic threat vector represents the next, obfuscated phase of <button class="term" type="button" aria-expanded="false" aria-controls="notes-b47f1237ebbe34a2" data-term="prompt injection">prompt-injection</button>-style attacks that can derail <button class="term" type="button" aria-expanded="false" aria-controls="notes-b47f1237ebbe34a2" data-term="AI agent">AI agents</button>.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images" target="_blank" rel="noopener">Dark Reading</a></span>
+      <time datetime="2026-12-09T16:58:35Z">9 December, 10:58 CST</time>
+<a href="../articles/b47f1237ebbe34a2.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-b47f1237ebbe34a2">Explain prompt-injection and AI agents</button>
+    </div>
+  </div>
+<div class="notes" id="notes-b47f1237ebbe34a2" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="prompt injection"><dt>prompt-injection</dt><dd>Hiding instructions in text so that an AI tool follows them.</dd></div>
+    <div data-term="AI agent"><dt>AI agents</dt><dd>An AI program that can take actions by itself, such as running commands.</dd></div>
+  </dl>
+</div>
+</article>
+      </section>
+      <section class="section" id="flaws-and-fixes" aria-labelledby="h-flaws-and-fixes" data-tone="flaws">
+        <header class="section-head">
+          <h2 id="h-flaws-and-fixes">Flaws and fixes</h2>
+        </header>
+        <article class="story short" id="s-2dd890b026583bdf" data-id="2dd890b026583bdf" data-tone="flaws" data-words="36">
+  <div>
+    <h3><a href="https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork" target="_blank" rel="noopener">Linux Bug Enables Sandbox Escape in Claude Cowork</a></h3>
+    <p class="summary">Your <button class="term" type="button" aria-expanded="false" aria-controls="notes-2dd890b026583bdf" data-term="AI agent">AI agent</button> can be just as useful to attackers as it is to you, allowing them to quietly run code on your machine while you&#39;re not looking.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork" target="_blank" rel="noopener">Dark Reading</a></span>
+      <time datetime="2026-12-09T15:41:45Z">9 December, 09:41 CST</time>
+<a href="../articles/2dd890b026583bdf.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-2dd890b026583bdf">Explain Sandbox Escape and AI agent</button>
+    </div>
+  </div>
+<div class="notes" id="notes-2dd890b026583bdf" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="sandbox escape"><dt>Sandbox Escape</dt><dd>Breaking out of a sealed-off area to reach the rest of the system.</dd></div>
+    <div data-term="AI agent" class="again"><dt>AI agent</dt><dd>An AI program that can take actions by itself, such as running commands.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story short" id="s-5a449bb60300073b" data-id="5a449bb60300073b" data-tone="flaws" data-words="52">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html" target="_blank" rel="noopener">Researchers Chain Four gVisor Flaws to Escape Container Sandbox and Gain Host Root</a></h3>
+    <p class="summary">Four vulnerabilities in gVisor, the open-source sandbox created by Google to run untrusted code, let a malicious container image break out and run code as root on the host machine, researchers at the vulnerability discovery platform Xint said yesterday.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-09T12:40:00Z">9 December, 06:40 CST</time>
+<a href="../articles/5a449bb60300073b.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
+      <section class="section" id="research-and-industry" aria-labelledby="h-research-and-industry" data-tone="research">
+        <header class="section-head">
+          <h2 id="h-research-and-industry">Research and industry</h2>
+        </header>
+        <article class="story short" id="s-e8d9d9a8bce67233" data-id="e8d9d9a8bce67233" data-tone="research" data-words="34">
+  <div>
+    <h3><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-resolves-sql-server-issues-caused-by-windows-updates/" target="_blank" rel="noopener">Microsoft resolves SQL Server issues caused by Windows updates</a></h3>
+    <p class="summary">Microsoft has fixed a known issue that triggers SQL Server performance and stability problems after installing Windows updates released since the October 2026 Patch Tuesday.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-resolves-sql-server-issues-caused-by-windows-updates/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-09T11:56:28Z">9 December, 05:56 CST</time>
+<a href="../articles/e8d9d9a8bce67233.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
+    </div>
+  </div>
+</div>
+<section class="end" id="end">
+  <div class="planet" id="horizon" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
+  <div class="wrap">
+    <h2>That was 9 December.</h2>
+    <p>You have read everything reported that day.</p>
+    <p class="end-links">
+      <a class="button" href="../index.html">Go to today</a>
+      <a class="quiet-link" href="../archive/index.html">Search the archive</a>
+    </p>
+  </div>
+</section>
   </main>
-
   <footer class="site-footer">
-    <a href="../index.html" class="footer-logo">Threat Brief</a>
-    <p class="footer-text">Auto-generated from public RSS feeds</p>
+    <div class="wrap">
+      <p>Threat Brief gathers stories from The Hacker News, BleepingComputer, Dark Reading, Krebs on Security, The Record, SecurityWeek, CISA, UK NCSC and JPCERT/CC. A program chooses, groups and explains them, so read the original before you act on it.</p>
+      <p>Severity scores and attack reports come from the CVE Program and CISA. <a href="https://github.com/gurumanie-singh/threat-brief">Source code</a></p>
+    </div>
   </footer>
-
-  <script src="../assets/app.js"></script>
+  <script src="../assets/app.js?v=62502d12" defer></script>
+<script id="globe-places" type="application/json">[{"alert": false, "at": [58.0, 60.0], "count": 1, "name": "Russia", "story": "s-044fce15c6214b09", "title": "Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign", "tone": "attacks"}]</script>
+<script src="../assets/globe.js?v=e5458c14" defer></script>
 </body>
 </html>

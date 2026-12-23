@@ -2,7 +2,7 @@
 
 The day's cybersecurity news from around the world, in plain English and under ten minutes.
 
-**Read it: [gurumanie-singh.github.io/threat-brief](https://gurumanie-singh.github.io/threat-brief/)**
+**Read it: [threat-brief.forfriendsake.com](https://threat-brief.forfriendsake.com/)**
 
 Threat Brief collects stories from security news sites and government agencies, groups reports of the same event, puts the most urgent first, and explains the jargon. It runs on GitHub Actions and GitHub Pages, so there is no server and nothing to pay for.
 

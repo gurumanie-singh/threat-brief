@@ -169,9 +169,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   --air: #78a4dc; --core: #fff; --glow: .55; --lit: #e3ebf4; --unlit: #f3f7fb;
   --warm: color-mix(in srgb, #ff8c60 calc(var(--heat, 0) * 100%), #ffd6aa);
 }
-.planet i { position: absolute; }
+/* Every part fills the visible area and no more. A box as wide as the planet would be far larger than the screen. */
+.planet i { position: absolute; inset: 0; }
 /* Two rings of air, brightest at the rim, and kept to the side where the sun is. */
-.planet .air, .planet .glow { --from: calc(var(--r) * .985); inset: 0; }
+.planet .air, .planet .glow { --from: calc(var(--r) * .985); }
 .planet .air {
   --deep: calc(var(--r) * .015 + var(--reach) * .5);
   background: radial-gradient(circle calc(var(--from) + var(--deep)) at var(--x) var(--y), transparent var(--from),
@@ -191,28 +192,22 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   mask: radial-gradient(circle calc(var(--reach) * (.85 + var(--heat, 0) * .45)) at var(--sun-x) var(--sun-y), #000, rgba(0, 0, 0, .42) 45%, transparent);
 }
 /* The body hides the light behind it, except for what spills over the edge. */
-.planet .body, .planet .rim {
-  --pad: 0px;
-  --at-x: calc(var(--sun-x) - var(--x) + var(--r) + var(--pad)); --at-y: calc(var(--sun-y) - var(--y) + var(--r) + var(--pad));
-  left: calc(var(--x) - var(--r) - var(--pad)); top: calc(var(--y) - var(--r) - var(--pad));
-  width: calc((var(--r) + var(--pad)) * 2); height: calc((var(--r) + var(--pad)) * 2); border-radius: 50%;
-}
 .planet .body {
+  clip-path: circle(var(--r) at var(--x) var(--y));
   background:
-    radial-gradient(circle calc(var(--reach) * 1.05) at var(--at-x) var(--at-y),
+    radial-gradient(circle calc(var(--reach) * 1.05) at var(--sun-x) var(--sun-y),
       color-mix(in srgb, var(--warm) calc(34% * var(--glow)), transparent),
       color-mix(in srgb, var(--air) calc(15% * var(--glow)), transparent) 30%, transparent),
-    radial-gradient(circle calc(var(--r) * 1.5) at calc((var(--at-x) + var(--r)) / 2) calc((var(--at-y) + var(--r)) / 2), var(--lit), var(--unlit));
+    radial-gradient(circle calc(var(--r) * 1.5) at calc((var(--sun-x) + var(--x)) / 2) calc((var(--sun-y) + var(--y)) / 2), var(--lit), var(--unlit));
 }
 /* The bright line of the horizon: a hair of light with a softer edge on both sides. */
 .planet .rim {
-  --pad: 3px;
-  background: radial-gradient(circle calc(var(--reach) * 1.75) at var(--at-x) var(--at-y), var(--core),
+  background: radial-gradient(circle calc(var(--reach) * 1.75) at var(--sun-x) var(--sun-y), var(--core),
     color-mix(in srgb, var(--warm) 90%, transparent) 16%, color-mix(in srgb, var(--air) 60%, transparent) 42%, transparent);
-  -webkit-mask: radial-gradient(circle calc(var(--r) + 3px), transparent calc(100% - 6px), rgba(0, 0, 0, .16) calc(100% - 5px),
+  -webkit-mask: radial-gradient(circle calc(var(--r) + 3px) at var(--x) var(--y), transparent calc(100% - 6px), rgba(0, 0, 0, .16) calc(100% - 5px),
     rgba(0, 0, 0, .3) calc(100% - 4.4px), #000 calc(100% - 3.5px), #000 calc(100% - 2.5px),
     rgba(0, 0, 0, .3) calc(100% - 1.6px), rgba(0, 0, 0, .16) calc(100% - 1px), transparent);
-  mask: radial-gradient(circle calc(var(--r) + 3px), transparent calc(100% - 6px), rgba(0, 0, 0, .16) calc(100% - 5px),
+  mask: radial-gradient(circle calc(var(--r) + 3px) at var(--x) var(--y), transparent calc(100% - 6px), rgba(0, 0, 0, .16) calc(100% - 5px),
     rgba(0, 0, 0, .3) calc(100% - 4.4px), #000 calc(100% - 3.5px), #000 calc(100% - 2.5px),
     rgba(0, 0, 0, .3) calc(100% - 1.6px), rgba(0, 0, 0, .16) calc(100% - 1px), transparent);
 }
@@ -222,7 +217,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 #sky.ready, #globe.ready { opacity: 1; }
 .hero::after {
   content: ""; position: absolute; inset: auto 0 0; height: 130px; pointer-events: none;
-  background: linear-gradient(transparent, var(--bg));
+  background: linear-gradient(transparent, var(--bg) 94%);
 }
 .hero-text { position: relative; padding-top: 104px; pointer-events: none; }
 .hero-text > * { pointer-events: auto; }
@@ -507,7 +502,12 @@ select.field { flex: 1 1 0; min-width: 0; max-width: 260px; }
 /* ── Moving between pages, switching themes, moving less ──── */
 
 @view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+/* The new page fades in over the old one, which holds still. That looks the same as the browser's own fade, which
+   makes both see-through and adds them up, for much less drawing. */
+::view-transition-image-pair(root) { isolation: auto; }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: page-in .28s ease both; mix-blend-mode: normal; }
+@keyframes page-in { from { opacity: 0; } }
 .site-header { view-transition-name: header; }
 
 /* The old theme holds still while a circle of the new one grows out of the switch.

@@ -4,9 +4,14 @@
 
 # Where stories come from. Add or remove any RSS or Atom feed.
 #   official: true   government sources; their full text is public, so more of it is kept
+#   links: a.com     the site its stories are on, when that is not the site of the feed itself
+#
+# A story is only accepted when it links to its own publisher. A hacked feed can
+# then not send readers anywhere else.
 feeds:
   - name: The Hacker News
     url: https://feeds.feedburner.com/TheHackersNews
+    links: thehackernews.com
   - name: BleepingComputer
     url: https://www.bleepingcomputer.com/feed/
   - name: Dark Reading

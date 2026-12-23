@@ -13,36 +13,72 @@ on:
         default: false
         type: boolean
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: threat-brief-pipeline
   cancel-in-progress: false
 
 jobs:
-  daily-email:
+  email:
+    name: Send the email if it is due
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read # to check out the code
+    outputs:
+      due: ${{ steps.check.outputs.due }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-          cache: "pip"
-      - run: pip install -r requirements.txt
+      - run: pip install --require-hashes -r requirements.txt
 
-      - name: Send the email if it is due
+      - name: Is it due?
+        id: check
+        env:
+          # Whether the secrets exist, not what they are.
+          EMAIL_READY: ${{ secrets.EMAIL_SENDER != '' && secrets.EMAIL_PASSWORD != '' && secrets.EMAIL_RECEIVER != '' }}
+          FORCE_RUN: ${{ inputs.force_run || 'false' }}
+        run: python -m scripts.run_daily --check
+
+      # Reads the feeds, so it runs before the password is anywhere near.
+      - name: Refresh the stories
+        if: steps.check.outputs.due == 'true'
+        run: python -m scripts.run_hourly
+
+      - name: Send it
+        if: steps.check.outputs.due == 'true'
         env:
           EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
           EMAIL_RECEIVER: ${{ secrets.EMAIL_RECEIVER }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
-          FORCE_RUN: ${{ inputs.force_run || 'false' }}
-        run: python -m scripts.run_daily
+        run: python -m scripts.run_daily --send
 
-      - name: Publish changes
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         # Also after a failed send, so the refreshed site is not lost.
-        if: always()
-        run: bash .github/publish.sh "Daily email"
+        if: ${{ !cancelled() && steps.check.outputs.due == 'true' }}
+        with:
+          name: site
+          path: |
+            data
+            docs
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    name: Publish
+    needs: email
+    if: ${{ !cancelled() && needs.email.outputs.due == 'true' }}
+    permissions:
+      contents: write # commits the new pages, and the date of the email
+    uses: $/.github/workflows/publish.yml
+    with:
+      label: Daily email

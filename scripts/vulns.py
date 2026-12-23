@@ -12,13 +12,15 @@ from __future__ import annotations
 
 import json
 import logging
-import urllib.request
+import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
+from scripts.download import download
 from scripts.severity import level_for_score
+from scripts.textclean import one_line
 
 logger = logging.getLogger(__name__)
 
@@ -28,17 +30,24 @@ KEV_URLS = (
     "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
 )
 CVE_URL = "https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/{year}/{bucket}xxx/{cve}.json"
-USER_AGENT = "threat-brief (+https://github.com/gurumanie-singh/threat-brief)"
+SITES = ("raw.githubusercontent.com", "cisa.gov")
 
 MAX_LOOKUPS_PER_RUN = 80
 RECHECK_AFTER = timedelta(hours=20)
 RECHECK_UNSCORED = timedelta(hours=3)  # scores often appear a few hours after the news
 
 
-def fetch_json(url: str, timeout: int = 20) -> Any:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        return json.loads(response.read().decode("utf-8"))
+def fetch_json(url: str) -> Any:
+    return json.loads(download(url, SITES, seconds=20).decode("utf-8"))
+
+
+def _name(value: Any) -> str:
+    """A vendor or product. Hundreds of organisations write these records, so they are cleaned like any feed."""
+    return one_line(str(value or ""))[:80].strip()
+
+
+def _day(value: Any) -> str:
+    return value if isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) else ""
 
 
 def cve_url(cve: str) -> str:
@@ -76,8 +85,7 @@ def parse_cve_record(record: dict[str, Any]) -> dict[str, Any]:
                 for option in (other.get("content") or {}).get("options", []):
                     exploited = exploited or str(option.get("Exploitation", "")).lower() == "active"
     unknown = {"", "n/a", "unknown", "unspecified"}
-    vendor = str(affected.get("vendor") or "").strip()
-    product = str(affected.get("product") or "").strip()
+    vendor, product = _name(affected.get("vendor")), _name(affected.get("product"))
     return {
         "score": _best_score(record),
         "vendor": "" if vendor.lower() in unknown else vendor,
@@ -90,10 +98,10 @@ def parse_kev(catalog: dict[str, Any]) -> dict[str, dict[str, Any]]:
     entries = {}
     for item in catalog.get("vulnerabilities", []):
         entries[item["cveID"].upper()] = {
-            "vendor": item.get("vendorProject", "").strip(),
-            "product": item.get("product", "").strip(),
-            "added": item.get("dateAdded", ""),
-            "due": item.get("dueDate", ""),
+            "vendor": _name(item.get("vendorProject")),
+            "product": _name(item.get("product")),
+            "added": _day(item.get("dateAdded")),
+            "due": _day(item.get("dueDate")),
             "ransomware": item.get("knownRansomwareCampaignUse", "").lower() == "known",
         }
     return entries

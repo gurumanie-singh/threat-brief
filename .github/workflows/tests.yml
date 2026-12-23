@@ -7,41 +7,60 @@ on:
     paths-ignore: ["data/**", "docs/**"]
   workflow_dispatch: {}
 
-permissions:
-  contents: read
+permissions: {}
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   tests:
+    name: Tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read # to check out the code
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-          cache: "pip"
-      - run: pip install -r requirements.txt pytest==8.3.4
+      - run: pip install --require-hashes -r requirements-dev.txt
       - run: python -m pytest
+      - name: Look for unsafe settings in the workflows
+        run: zizmor --offline .github
 
   # Builds the site from the live feeds without publishing it. The log shows the
   # brief as text, and the whole site can be downloaded from the run's page.
   preview:
+    name: Preview
     runs-on: ubuntu-latest
     timeout-minutes: 15
     if: github.event_name != 'push'
+    permissions:
+      contents: read # to check out the code
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-          cache: "pip"
-      - run: pip install -r requirements.txt
+      - run: pip install --require-hashes -r requirements.txt
       - run: python -m scripts.run_hourly
-      - name: Show the brief as text
-        run: python -m scripts.send_email --preview
-      - name: Show the newest stories of each feed
-        run: python -m scripts.fetch_feeds
-      - uses: actions/upload-artifact@v6
+      - name: Check every page
+        run: python -m scripts.check_site .
+      - name: Show the brief, and the newest stories of each feed
+        # GitHub obeys log lines that start with "::". A headline must not be able to give it orders.
+        run: |
+          token="$(openssl rand -hex 16)"
+          echo "::stop-commands::$token"
+          python -m scripts.send_email --preview
+          python -m scripts.fetch_feeds
+          echo "::$token::"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site-preview
           path: docs

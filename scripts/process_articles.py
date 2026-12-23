@@ -10,14 +10,15 @@ from __future__ import annotations
 import logging
 import re
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta, tzinfo
-from typing import Any
+from typing import Any, Iterable
 
 from scripts import vulns
-from scripts.config import DAYS_DIR, IMPORT_DIR, VULNS_FILE, get_settings, load_feeds_config
+from scripts.config import DAYS_DIR, IMPORT_DIR, VULNS_FILE, all_sites, get_settings, load_feeds_config
 from scripts.enrich import describe, importance
 from scripts.fetch_feeds import fetch_all_feeds
+from scripts.safety import safe_link
 from scripts.textclean import one_line, plain_text
 from scripts.utils import (
     day_files, day_of, get_timezone, now_utc, read_json, to_utc, url_key, utc_string, write_json,
@@ -26,6 +27,7 @@ from scripts.utils import (
 logger = logging.getLogger(__name__)
 
 FIELDS = ("id", "title", "source", "link", "published", "fetched", "text", "cves")
+_ID = re.compile(r"[0-9a-f]{16}")  # It names a file, so nothing else will do.
 
 # Sentences the old version generated itself and mixed into the stored text.
 _GENERATED = re.compile(
@@ -90,24 +92,44 @@ def merge(stored: list[dict[str, Any]], incoming: list[dict[str, Any]]) -> tuple
 def apply_daily_limit(
     by_day: dict[str, list[dict[str, Any]]], limit: int, score: Any
 ) -> dict[str, list[dict[str, Any]]]:
-    """If a day overflows, the least important stories go, never simply the oldest."""
+    """If a day overflows, the least important stories go, never simply the oldest.
+
+    One source gets at most half of a day. A hacked feed that sends hundreds of
+    alarming stories can then not push out everybody else's.
+    """
+    half = max(1, limit // 2)
     for day, records in by_day.items():
-        if len(records) > limit:
-            kept = sorted(records, key=score, reverse=True)[:limit]
-            logger.info("%s: kept the %d most important of %d stories", day, limit, len(records))
+        if len(records) <= half:
+            continue
+        kept: list[dict[str, Any]] = []
+        count: Counter[str] = Counter()
+        for record in sorted(records, key=score, reverse=True):
+            if len(kept) < limit and count[record["source"]] < half:
+                kept.append(record)
+                count[record["source"]] += 1
+        if len(kept) < len(records):
+            logger.warning("%s: kept the %d most important of %d stories", day, len(kept), len(records))
             by_day[day] = sorted(kept, key=lambda r: r["published"], reverse=True)
     return by_day
 
 
-def load_records() -> list[dict[str, Any]]:
-    """Every stored story in today's format, newest first."""
+def load_records(sites: Iterable[str]) -> list[dict[str, Any]]:
+    """Every stored story in today's format, newest first.
+
+    A story stays only while its link leads to a site in feeds.yaml, so a source that
+    is taken out of that file takes its stories along.
+    """
     records = []
     for path in day_files(DAYS_DIR) + sorted(IMPORT_DIR.glob("*.json")):
         for old in read_json(path, []):
             try:
-                records.append(upgrade_record(old))
-            except (KeyError, ValueError) as exc:
-                logger.warning("%s: skipped an unreadable record (%s)", path.name, exc)
+                record = upgrade_record(old)
+                record["link"] = safe_link(record["link"], sites)
+                if not record["link"] or not _ID.fullmatch(record["id"]):
+                    raise ValueError("its link or its id is not allowed")
+                records.append(record)
+            except (KeyError, TypeError, ValueError, AttributeError) as exc:
+                logger.warning("%s: left out a record (%s)", path.name, exc)
     return sorted(records, key=lambda r: r["published"], reverse=True)
 
 
@@ -134,7 +156,7 @@ def process(incoming: list[dict[str, Any]] | None = None, now: datetime | None =
     now = now or now_utc()
     incoming = fetch_all_feeds(config) if incoming is None else incoming
 
-    records, _ = merge(load_records(), [])
+    records, _ = merge(load_records(all_sites(config)), [])
     oldest = utc_string(now - timedelta(days=settings["max_retention_days"]))
     records, new = merge(records, [r for r in incoming if r["published"] >= oldest])
     records = [r for r in records if r["published"] >= oldest]
@@ -145,10 +167,13 @@ def process(incoming: list[dict[str, Any]] | None = None, now: datetime | None =
     vulns.save_cache(VULNS_FILE, facts)
 
     def score(record: dict[str, Any]) -> tuple[float, str]:
-        story = describe(
-            record["title"], record["text"], record["link"], stored_cves=record["cves"],
-            vuln_facts=facts, vendor_keywords=config.get("vendor_keywords"),
-        )
+        try:
+            story = describe(
+                record["title"], record["text"], record["link"], stored_cves=record["cves"],
+                vuln_facts=facts, vendor_keywords=config.get("vendor_keywords"),
+            )
+        except Exception:  # generate_site leaves out the same story, and says so
+            return -100.0, record["published"]
         return importance(story), record["published"]
 
     zone = get_timezone(settings["timezone"])

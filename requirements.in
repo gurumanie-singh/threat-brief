@@ -1,0 +1,12 @@
+# What the update needs. After a change here, run:
+#   pip-compile --generate-hashes --strip-extras requirements.in
+#   pip-compile --generate-hashes --strip-extras requirements-dev.in
+#
+# Only ready-made packages. The other kind runs its own code while it is being installed.
+--only-binary :all:
+
+feedparser
+jinja2
+markupsafe
+pyyaml
+tzdata

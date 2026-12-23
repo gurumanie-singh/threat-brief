@@ -27,9 +27,10 @@ from scripts import vulns
 from scripts.brief import (
     WORDS_PER_MINUTE, Brief, build_brief, count_words, group_coverage, merge_reports, names_in_the_news, place_names, relate,
 )
-from scripts.config import DATA_DIR, DOCS_DIR, ROOT_DIR, TEMPLATES_DIR, VULNS_FILE, get_settings, load_feeds_config
+from scripts.config import DATA_DIR, DOCS_DIR, ROOT_DIR, TEMPLATES_DIR, VULNS_FILE, all_sites, get_settings, load_feeds_config
 from scripts.enrich import describe, glossary, readable_date, term_pattern
 from scripts.process_articles import load_records
+from scripts.safety import POLICY, REPOSITORY
 from scripts.topics import TOPICS
 from scripts.utils import day_of, get_timezone, human_date, now_utc, to_utc, utc_string, write_json
 
@@ -54,7 +55,7 @@ def load_stories(config: dict[str, Any], zone: tzinfo) -> tuple[list[dict[str, A
         "vendor_keywords": config.get("vendor_keywords") or {},
     }
     articles = []
-    for record in load_records():
+    for record in load_records(all_sites(config)):
         try:
             details = describe(record["title"], record["text"], record["link"], stored_cves=record["cves"], **context)
         except Exception as exc:  # one odd story must not take the site down
@@ -171,7 +172,7 @@ def _environment(site: dict[str, Any], zone: tzinfo) -> Environment:
         for name in ("style.css", "theme.js", "app.js", "globe.js")
     }
     env.globals.update(
-        site=site, glossary=glossary(), pace=WORDS_PER_MINUTE,
+        site=site, glossary=glossary(), pace=WORDS_PER_MINUTE, policy=POLICY, repository=REPOSITORY,
         asset=lambda name: f"assets/{name}?v={versions[name]}",
     )
 
@@ -245,7 +246,8 @@ def _write(path: Path, html: str) -> bool:
 def _redirect(target: str, title: str) -> str:
     """For a report that was merged into another story's page."""
     return (
-        f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>{escape(title)}</title>\n'
+        f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">\n'
+        f'<meta http-equiv="Content-Security-Policy" content="{POLICY}"><title>{escape(title)}</title>\n'
         f'<meta http-equiv="refresh" content="0; url={escape(target)}"><link rel="canonical" href="{escape(target)}">\n'
         f'<meta name="robots" content="noindex"></head><body><a href="{escape(target)}">{escape(title)}</a></body></html>\n'
     )
@@ -276,6 +278,18 @@ def _claim_domain(base_url: str, docs: Path) -> None:
         (docs / "CNAME").write_text(host + "\n", encoding="utf-8")
 
 
+def _reporting_address(now: datetime, base_url: str) -> str:
+    """security.txt (RFC 9116): where to report a security problem. It has to carry an end date."""
+    months = now.year * 12 + now.month + 6  # the first of a month, so the file changes once a month and not on every run
+    return (
+        f"Contact: {REPOSITORY}/security/advisories/new\n"
+        f"Expires: {(months - 1) // 12}-{(months - 1) % 12 + 1:02d}-01T00:00:00Z\n"
+        f"Preferred-Languages: en\n"
+        f"Policy: {REPOSITORY}/security/policy\n"
+        + (f"Canonical: {base_url}/.well-known/security.txt\n" if base_url else "")
+    )
+
+
 def _remove_stale(folder: Path, keep: set[str]) -> int:
     stale = [page for page in folder.glob("*.html") if page.name not in keep]
     for page in stale:
@@ -297,6 +311,9 @@ def generate_site(now: datetime | None = None, docs: Path = DOCS_DIR) -> Brief:
     docs.mkdir(parents=True, exist_ok=True)
     _copy_assets(site, docs)
     _claim_domain(site["base_url"], docs)
+    (docs / ".nojekyll").touch()  # GitHub then serves the folder as it is, without running it through Jekyll
+    (docs / ".well-known").mkdir(exist_ok=True)
+    (docs / ".well-known" / "security.txt").write_text(_reporting_address(now, site["base_url"]), encoding="utf-8")
 
     news = [s for s in stories if s["kind"] == "news"]
     today = day_of(now, zone)

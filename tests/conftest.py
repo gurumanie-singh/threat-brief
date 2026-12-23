@@ -16,7 +16,7 @@ def record(title, *, text="", hours_ago=2.0, source="BleepingComputer", link=Non
 
     from scripts.utils import article_id, utc_string
 
-    link = link or "https://example.com/" + "-".join(title.lower().split())[:80]
+    link = link or "https://www.bleepingcomputer.com/news/" + "-".join(title.lower().split())[:80]
     moment = utc_string(NOW - timedelta(hours=hours_ago))
     return {
         "id": article_id(title, link), "title": title, "source": source, "link": link,
@@ -44,5 +44,5 @@ def workspace(tmp_path, monkeypatch):
         raise OSError("no network in tests")
 
     monkeypatch.setattr(vulns, "fetch_json", offline)
-    monkeypatch.setattr(fetch_feeds.feedparser, "parse", offline)
+    monkeypatch.setattr(fetch_feeds, "download", offline)
     return tmp_path

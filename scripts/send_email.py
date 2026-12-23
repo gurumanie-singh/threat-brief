@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import smtplib
+import ssl
 import sys
 from email.message import EmailMessage
 from typing import Any
@@ -83,8 +84,15 @@ def send(message: dict[str, str]) -> None:
     mail["To"] = details["receiver"]
     mail.set_content(message["text"])
     mail.add_alternative(message["html"], subtype="html")
-    with smtplib.SMTP(details["host"], details["port"], timeout=30) as server:
-        server.starttls()
+    # Python checks the mail server's certificate only when it is given a context.
+    # Without one, somebody in between could pose as the server and read the password.
+    trusted = ssl.create_default_context()
+    if details["port"] == 465:  # encrypted from the start
+        server = smtplib.SMTP_SSL(details["host"], details["port"], timeout=30, context=trusted)
+    else:
+        server = smtplib.SMTP(details["host"], details["port"], timeout=30)
+        server.starttls(context=trusted)
+    with server:
         server.login(details["sender"], details["password"])
         server.send_message(mail)
 

@@ -5,11 +5,16 @@ from __future__ import annotations
 import html
 import re
 
+from scripts.safety import visible
+
 _BLOCK_END = re.compile(r"</(?:p|div|li|ul|ol|h[1-6]|tr|table|section|blockquote)>", re.I)
 _CELL_END = re.compile(r"</t[dh]>", re.I)
 _LINE_BREAK = re.compile(r"<br\s*/?>", re.I)
-_DROP = re.compile(r"<(script|style|figure|figcaption|iframe)\b.*?</\1>", re.I | re.S)
-_TAG = re.compile(r"<[^>]+>")
+_DROP = [
+    (re.compile(rf"<{name}\b.*?</{name}>", re.I | re.S), re.compile(f"</{name}>", re.I))
+    for name in ("script", "style", "figure", "figcaption", "iframe")
+]
+_TAG, _TAG_END = re.compile(r"<[^>]+>"), re.compile(">")
 
 # Leftovers that feeds glue onto the end of an excerpt.
 _TAIL = re.compile(
@@ -51,22 +56,34 @@ _LIST_ROW = re.compile(r"^CVE-\d{4}-\d{4,}\b[^.!?]*$")
 _SENTENCE_GAP = re.compile(r"(?<=[.!?])[\"'”’)]*\s+(?=[\"'“‘(]?[A-Z0-9])")
 
 
+def _remove(pattern: re.Pattern[str], end: re.Pattern[str], text: str, instead: str) -> str:
+    """Replace every match, looking no further than the last place where one can end.
+
+    In a text of a million "<" without a ">", each "<" would otherwise be followed to
+    the very end in vain. That takes hours, and would stop the update for good.
+    """
+    last = max((match.end() for match in end.finditer(text)), default=0)
+    return pattern.sub(instead, text[:last]) + text[last:]
+
+
 def plain_text(markup: str) -> str:
     """Strip HTML, keeping paragraph breaks and decoding every entity."""
     if not markup:
         return ""
-    text = _DROP.sub(" ", markup)
+    text = markup
+    for pattern, end in _DROP:
+        text = _remove(pattern, end, text, " ")
     text = _LINE_BREAK.sub("\n", text)
     text = _CELL_END.sub(" \n", text)
     text = _BLOCK_END.sub("\n\n", text)
-    text = _TAG.sub("", text)
+    text = _remove(_TAG, _TAG_END, text, "")
     # Some feeds escape twice ("&amp;amp;"), so decode until it settles.
     for _ in range(3):
         decoded = html.unescape(text)
         if decoded == text:
             break
         text = decoded
-    text = _EMOJI.sub("", text).replace("\u00a0", " ").replace("\u200b", "")
+    text = visible(_EMOJI.sub("", text)).replace("\u00a0", " ")
     lines = [re.sub(r"[ \t\r\f\v]+", " ", line).strip() for line in text.split("\n")]
     text = "\n".join(lines)
     text = re.sub(r"(?<=[\w)”’\"])\s+([,;:!?])", r"\1", text)
@@ -89,7 +106,7 @@ def split_sentences(text: str) -> list[str]:
     start = 0
     for gap in _SENTENCE_GAP.finditer(flat):
         candidate = flat[start:gap.start()].strip()
-        if _ABBREVIATION.search(candidate):
+        if _ABBREVIATION.search(candidate[-24:]):
             continue
         # Keep a closing quote with the sentence it belongs to.
         closing = re.match(r"[\"'”’)]*", flat[gap.start():gap.end()]).group(0)
@@ -107,7 +124,7 @@ def shorten(text: str, limit: int) -> str:
     if len(text) <= limit:
         return text
     kept = ""
-    for sentence in split_sentences(text):
+    for sentence in split_sentences(text[:limit + 1]):  # one character more, so the last sentence does not seem to fit
         joined = f"{kept} {sentence}".strip()
         if len(joined) > limit:
             break

@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
-# Commit data/ and docs/ and push them. Used by both workflows.
+# Put a finished build in place, then commit data/ and docs/ and push them.
 # Fails loudly: a push that does not go through must not look like a success.
+#   publish.sh LABEL FOLDER     the folder holds the new data/ and docs/
 set -euo pipefail
+
+rm -rf data docs
+cp -R "$2/data" "$2/docs" .
 
 git config user.name "github-actions[bot]"
 git config user.email "github-actions[bot]@users.noreply.github.com"

@@ -18,15 +18,6 @@ logger = logging.getLogger(__name__)
 # ── Identity ─────────────────────────────────────────────────────────────
 
 
-def is_safe_url(url: str) -> bool:
-    """Only http(s) links may reach the site, never javascript: or data:."""
-    try:
-        parsed = urlparse(url)
-    except ValueError:
-        return False
-    return parsed.scheme.lower() in {"http", "https"} and bool(parsed.netloc)
-
-
 def url_key(url: str) -> str:
     """The same page always gives the same key: no query, fragment or doubled slashes."""
     parsed = urlparse(url.strip())

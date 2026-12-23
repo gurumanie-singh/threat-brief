@@ -27,7 +27,7 @@
   <div class="brief-header">
     <div class="brief-primary">
       <h1 class="brief-title">22 December 2026</h1>
-      <span class="brief-sub">19 articles</span>
+      <span class="brief-sub">20 articles</span>
     </div>
   </div>
 
@@ -35,8 +35,8 @@
     <div class="strip-section">
       <span class="strip-label">Situation</span>
       <ul class="strip-bullets">
-        <li>1 critical-severity issue detected with active exploitation reported</li>
-        <li>Microsoft, Ivanti ecosystems affected by multiple advisories</li>
+        <li>2 critical-severity issues detected with active exploitation reported</li>
+        <li>Microsoft, Google ecosystems affected by multiple advisories</li>
         <li>Several new data breach disclosures reported</li>
       </ul>
     </div>
@@ -52,7 +52,6 @@
       <button class="qf-btn qf-critical" data-filter-group="severity" data-filter-value="critical">critical</button>
       <button class="qf-btn qf-high" data-filter-group="severity" data-filter-value="high">high</button>
       <button class="qf-btn qf-medium" data-filter-group="severity" data-filter-value="medium">medium</button>
-      <button class="qf-btn qf-low" data-filter-group="severity" data-filter-value="low">low</button>
       <button class="qf-btn qf-more" id="moreFiltersBtn" aria-expanded="false">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
         More
@@ -67,9 +66,9 @@
       <span class="adv-label">Vendor / Technology</span>
       <div class="adv-pills">
         <button class="filter-btn" data-filter-group="vendor" data-filter-value="Microsoft">Microsoft</button>
-        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Ivanti">Ivanti</button>
         <button class="filter-btn" data-filter-group="vendor" data-filter-value="Google">Google</button>
         <button class="filter-btn" data-filter-group="vendor" data-filter-value="Apple">Apple</button>
+        <button class="filter-btn" data-filter-group="vendor" data-filter-value="Ivanti">Ivanti</button>
         <button class="filter-btn" data-filter-group="vendor" data-filter-value="Adobe">Adobe</button>
       </div>
     </div>
@@ -78,9 +77,9 @@
       <div class="adv-pills">
         <button class="filter-btn" data-filter-group="tag" data-filter-value="malware">malware</button>
         <button class="filter-btn" data-filter-group="tag" data-filter-value="vulnerability">vulnerability</button>
+        <button class="filter-btn" data-filter-group="tag" data-filter-value="breach">breach</button>
         <button class="filter-btn" data-filter-group="tag" data-filter-value="exploit">exploit</button>
         <button class="filter-btn" data-filter-group="tag" data-filter-value="patch">patch</button>
-        <button class="filter-btn" data-filter-group="tag" data-filter-value="breach">breach</button>
         <button class="filter-btn" data-filter-group="tag" data-filter-value="zero-day">zero-day</button>
         <button class="filter-btn" data-filter-group="tag" data-filter-value="phishing">phishing</button>
         <button class="filter-btn" data-filter-group="tag" data-filter-value="cve">cve</button>
@@ -150,6 +149,37 @@
       </div>
     </div>
   </div>
+  <div class="article-card card--medium"
+       data-tags="breach"
+       data-vendors=""
+       data-severity="medium"
+       data-title="alleged shinyhunters members, breachforums founders indicted"
+       data-id="7b0d48fea4a1913f"
+       data-published="2026-12-22T22:27:55+00:00"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-medium">medium</span>
+        <time class="meta-time" data-iso="2026-12-22T22:27:55+00:00" title="22 December 2026, 16:27">22 December 2026, 16:27</time>
+      </div>
+      <h3 class="card-title">Alleged ShinyHunters Members, BreachForums Founders Indicted</h3>
+      <p class="card-summary">Two French nationals will face trial for allegedly playing key roles in ShinyHunters&#39; extortion schemes and running the BreachForums cybercrime marketplace.</p>
+      <div class="card-bottom">
+        <div class="card-hints">
+        </div>
+        <div class="card-tags">
+          <span class="ttag">breach</span>
+        </div>
+      </div>
+      <span class="card-source">Dark Reading</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/7b0d48fea4a1913f.html" class="detail-read">Read full analysis →</a>
+        <a href="https://www.darkreading.com/cyberattacks-data-breaches/alleged-shinyhunters-hackers-breachforums-founders-indicted" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
   <div class="article-card card--high"
        data-tags="vulnerability"
        data-vendors=""
@@ -176,6 +206,66 @@
       <div class="detail-links">
         <a href="../articles/65d0600e3b6242fd.html" class="detail-read">Read full analysis →</a>
         <a href="https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="article-card card--critical"
+       data-tags="vulnerability"
+       data-vendors="Google"
+       data-severity="critical"
+       data-title="zero-click rce chain opens devices to takeover via google messages"
+       data-id="4daaf9142090b2b1"
+       data-published="2026-12-22T19:22:06+00:00"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-critical">critical</span>
+<span class="vtag">Google</span>        <time class="meta-time" data-iso="2026-12-22T19:22:06+00:00" title="22 December 2026, 13:22">22 December 2026, 13:22</time>
+      </div>
+      <h3 class="card-title">Zero-Click RCE Chain Opens Devices to Takeover via Google Messages</h3>
+      <p class="card-summary">A researcher chained a path traversal flaw with a number of issues in Google Messages to achieve remote code execution without any user interaction.</p>
+      <div class="card-bottom">
+        <div class="card-tags">
+          <span class="ttag">vulnerability</span>
+        </div>
+      </div>
+      <span class="card-source">Dark Reading</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/4daaf9142090b2b1.html" class="detail-read">Read full analysis →</a>
+        <a href="https://www.darkreading.com/mobile-security/zero-click-rce-chain-devices-takeover-google-messages" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="article-card card--medium"
+       data-tags="breach"
+       data-vendors=""
+       data-severity="medium"
+       data-title="insurance giant sompo warns of breach exposing 27.6 million records"
+       data-id="02b7b51af5687888"
+       data-published="2026-12-22T17:32:06-05:00"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-medium">medium</span>
+        <time class="meta-time" data-iso="2026-12-22T17:32:06-05:00" title="22 December 2026, 16:32">22 December 2026, 16:32</time>
+      </div>
+      <h3 class="card-title">Insurance giant Sompo warns of breach exposing 27.6 million records</h3>
+      <p class="card-summary">Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to 27.57 million customer data records. [...]</p>
+      <div class="card-bottom">
+        <div class="card-hints">
+<span class="sec-hint">Impact</span>        </div>
+        <div class="card-tags">
+          <span class="ttag">breach</span>
+        </div>
+      </div>
+      <span class="card-source">BleepingComputer</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/02b7b51af5687888.html" class="detail-read">Read full analysis →</a>
+        <a href="https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
       </div>
     </div>
   </div>
@@ -238,6 +328,37 @@
       <div class="detail-links">
         <a href="../articles/1ae9f1d214604256.html" class="detail-read">Read full analysis →</a>
         <a href="https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
+      </div>
+    </div>
+  </div>
+  <div class="article-card card--medium"
+       data-tags="breach"
+       data-vendors="Microsoft"
+       data-severity="medium"
+       data-title="hackers breach microsoft cloud partner environments at dicker data"
+       data-id="c71012c7ef3830b4"
+       data-published="2026-12-22T16:25:12-05:00"
+       data-action="">
+    <div class="card-body">
+      <div class="card-meta">
+        <span class="sev-badge sev-medium">medium</span>
+<span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-12-22T16:25:12-05:00" title="22 December 2026, 15:25">22 December 2026, 15:25</time>
+      </div>
+      <h3 class="card-title">Hackers breach Microsoft Cloud Partner environments at Dicker Data</h3>
+      <p class="card-summary">Dicker Data, one of the largest technology distributors in Australia, confirmed that hackers breached its Microsoft Cloud Solution Provider (CSP) management environments and accessed several tenancies. [...]</p>
+      <div class="card-bottom">
+        <div class="card-hints">
+<span class="sec-hint">Impact</span>        </div>
+        <div class="card-tags">
+          <span class="ttag">breach</span>
+        </div>
+      </div>
+      <span class="card-source">BleepingComputer</span>
+    </div>
+    <div class="card-detail" aria-hidden="true">
+      <div class="detail-links">
+        <a href="../articles/c71012c7ef3830b4.html" class="detail-read">Read full analysis →</a>
+        <a href="https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
       </div>
     </div>
   </div>
@@ -417,6 +538,7 @@
           <span class="ttag">vulnerability</span>
         </div>
       </div>
+      <div class="card-related">Also: CISA Alerts</div>
       <span class="card-source">The Hacker News</span>
     </div>
     <div class="card-detail" aria-hidden="true">
@@ -574,96 +696,6 @@
       <div class="detail-links">
         <a href="../articles/e9b1a8be6d8bcdad.html" class="detail-read">Read full analysis →</a>
         <a href="https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags="breach,malware"
-       data-vendors=""
-       data-severity="medium"
-       data-title="us charges shinyhunters members with operating breachforums hacker forum"
-       data-id="47fe1dcdb6751618"
-       data-published="2026-12-22T04:01:11-05:00"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-        <time class="meta-time" data-iso="2026-12-22T04:01:11-05:00" title="22 December 2026, 03:01">22 December 2026, 03:01</time>
-      </div>
-      <h3 class="card-title">US charges ShinyHunters members with operating BreachForums hacker forum</h3>
-      <p class="card-summary">The US Department of Justice announced charges against two French nationals for their involvement in the ShinyHunters extortion group and for operating the BreachForums cybercrime forum. [...]</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-          <span class="ttag">breach</span>
-          <span class="ttag">malware</span>
-        </div>
-      </div>
-      <span class="card-source">BleepingComputer</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/47fe1dcdb6751618.html" class="detail-read">Read full analysis →</a>
-        <a href="https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--low"
-       data-tags=""
-       data-vendors="Ivanti,Microsoft"
-       data-severity="low"
-       data-title="ivanti takes cloud itsm offline after attackers use stolen credentials to access microsoft 365"
-       data-id="73d276c38b8abf0b"
-       data-published="2026-12-22T00:23:31+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-low">low</span>
-<span class="vtag">Ivanti</span><span class="vtag">Microsoft</span>        <time class="meta-time" data-iso="2026-12-22T00:23:31+05:30" title="21 December 2026, 12:53">21 December 2026, 12:53</time>
-      </div>
-      <h3 class="card-title">Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365</h3>
-      <p class="card-summary">Ivanti has suspended its cloud-hosted IT Service Management (ITSM) service after attackers accessed a database of credentials that customers shared with the platform, the company said in a customer advisory.</p>
-      <div class="card-bottom">
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/73d276c38b8abf0b.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
-      </div>
-    </div>
-  </div>
-  <div class="article-card card--medium"
-       data-tags=""
-       data-vendors="Google"
-       data-severity="medium"
-       data-title="shinyhunters suspect accused of plotting to kill former google researcher and ex-group member"
-       data-id="f4b06695485472b6"
-       data-published="2026-12-22T00:03:29+05:30"
-       data-action="">
-    <div class="card-body">
-      <div class="card-meta">
-        <span class="sev-badge sev-medium">medium</span>
-<span class="vtag">Google</span>        <time class="meta-time" data-iso="2026-12-22T00:03:29+05:30" title="21 December 2026, 12:33">21 December 2026, 12:33</time>
-      </div>
-      <h3 class="card-title">ShinyHunters Suspect Accused of Plotting to Kill Former Google Researcher and Ex-Group Member</h3>
-      <p class="card-summary">A suspected ShinyHunters hacker tried to have two people killed, Dutch prosecutors said in court today: a researcher who investigated the data theft group at Google, and one of the group&#39;s own former members.</p>
-      <div class="card-bottom">
-        <div class="card-hints">
-<span class="sec-hint">Impact</span>        </div>
-        <div class="card-tags">
-        </div>
-      </div>
-      <span class="card-source">The Hacker News</span>
-    </div>
-    <div class="card-detail" aria-hidden="true">
-      <div class="detail-links">
-        <a href="../articles/f4b06695485472b6.html" class="detail-read">Read full analysis →</a>
-        <a href="https://thehackernews.com/2026/12/shinyhunters-suspect-accused-of.html" class="detail-source" target="_blank" rel="noopener">Original source ↗</a>
       </div>
     </div>
   </div>

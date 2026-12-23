@@ -22,13 +22,17 @@ POLICY = "; ".join((
 
 _HOST = re.compile(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+")
 
-# Characters nobody can see: control codes, and marks that reverse or hide text.
-# "\u202Egpj.exe" reads as "exe.jpg", which is how a headline could be made to lie.
-_INVISIBLE = re.compile(
-    "[\u0000-\u0008\u000e-\u001f\u007f-\u009f\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180b-\u180f"
-    "\u200b-\u200f\u202a-\u202e\u2060-\u206f\u3164\ud800-\udfff\ufe00-\ufe0f\ufeff\uffa0\ufff0-\ufffb"
-    "\U000e0000-\U000e0fff]"
+# Characters nobody can see, from first to last. "\u202Egpj.exe" reads as "exe.jpg",
+# which is how a headline could be made to lie.
+_INVISIBLE = (
+    (0x00, 0x08), (0x0E, 0x1F), (0x7F, 0x9F),  # control codes, but not tabs and line ends
+    (0x202A, 0x202E), (0x2060, 0x206F), (0x200B, 0x200F), (0x061C, 0x061C),  # reversed, joined and zero-width text
+    (0x00AD, 0x00AD), (0x034F, 0x034F), (0x180B, 0x180F), (0xFE00, 0xFE0F), (0xFEFF, 0xFEFF), (0xFFF0, 0xFFFB),  # marks without a shape
+    (0x115F, 0x1160), (0x17B4, 0x17B5), (0x3164, 0x3164), (0xFFA0, 0xFFA0),  # letters that are blank
+    (0xD800, 0xDFFF),  # halves of characters, which cannot be saved
+    (0xE0000, 0xE0FFF),  # tags, a hidden alphabet
 )
+_REMOVE = dict.fromkeys(code for first, last in _INVISIBLE for code in range(first, last + 1))
 
 
 def on_site(url: str, sites: Iterable[str]) -> bool:
@@ -51,4 +55,4 @@ def safe_link(url: str, sites: Iterable[str]) -> str:
 
 def visible(text: str) -> str:
     """The text without characters that readers cannot see."""
-    return _INVISIBLE.sub("", text)
+    return text.translate(_REMOVE)

@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>26 November 2026 | Threat Brief</title>
   <meta name="description" content="A flaw in Mitel products was under attack. ">
   <meta name="theme-color" content="#000000">
@@ -74,13 +75,14 @@ Everything reported that day</p>
         <header class="section-head">
           <h2 id="h-fix-first">Fix first</h2>
 <p>Flaws that are under attack, and critical ones to patch before they are.</p>        </header>
-        <article class="story full" id="s-3ae8f746163d3173" data-id="3ae8f746163d3173" data-tone="alert" data-words="71">
+        <article class="story full" id="s-3ae8f746163d3173" data-id="3ae8f746163d3173" data-tone="alert" data-words="78">
   <div>
 <p class="kicker"><span>United States</span></p>
     <h3><a href="https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html" target="_blank" rel="noopener">Hackers Exploit 10 Vulnerabilities Across Mitel, Juniper, Vates, and Danfoss Products</a></h3>
     <p class="summary">The U.S. Cybersecurity and Infrastructure Security Agency (<button class="term" type="button" aria-expanded="false" aria-controls="notes-3ae8f746163d3173" data-term="CISA">CISA</button>) on Wednesday added 10 security flaws to its <button class="term" type="button" aria-expanded="false" aria-controls="notes-3ae8f746163d3173" data-term="KEV">Known Exploited Vulnerabilities</button> (KEV) catalog, including five vulnerabilities impacting Mitel MiCollab that were disclosed last week.</p>
     <ul class="why">
       <li data-kind="attack">Attackers are using at least one of these now.</li>
+      <li data-kind="score">Severity: up to <b>5.3</b> out of 10.</li>
     </ul>
     <p class="todo"><strong>What to do</strong>If you use Mitel MiCollab, install the latest update now. US government agencies have until 28 November.</p>
     <div class="meta">

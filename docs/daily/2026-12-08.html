@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>8 December 2026 | Threat Brief</title>
   <meta name="description" content="A flaw in Microsoft products was under attack. ">
   <meta name="theme-color" content="#000000">
@@ -50,7 +51,7 @@
     <p class="hero-detail"></p>
     <div class="hero-start">
       <a class="button" href="#brief">Start reading</a>
-      <p class="hero-count"><strong>17 stories, 4 minutes</strong><br>
+      <p class="hero-count"><strong>18 stories, 4 minutes</strong><br>
 Everything reported that day</p>
     </div>
   </div>
@@ -64,7 +65,7 @@ Everything reported that day</p>
           <li data-tone="alert"><a href="#fix-first">Fix first<span>1</span></a></li>
           <li><a href="#big-stories">Big stories<span>5</span></a></li>
           <li data-tone="breaches"><a href="#breaches">Breaches<span>4</span></a></li>
-          <li data-tone="attacks"><a href="#attacks-and-scams">Attacks and scams<span>2</span></a></li>
+          <li data-tone="attacks"><a href="#attacks-and-scams">Attacks and scams<span>3</span></a></li>
           <li data-tone="flaws"><a href="#flaws-and-fixes">Flaws and fixes<span>5</span></a></li>
           <li data-tone="law"><a href="#law-and-policy">Law and policy<span>1</span></a></li>
         </ol>
@@ -152,6 +153,28 @@ Everything reported that day</p>
   </dl>
 </div>
 </article>
+        <article class="story full" id="s-b69ff39c7d63c8b8" data-id="b69ff39c7d63c8b8" data-tone="flaws" data-words="84">
+  <div>
+<p class="kicker"><span class="topic">Software flaw</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html" target="_blank" rel="noopener">Linux Issues 2,300+ CVE Notices in 2 Weeks, Including 9-Year-Old TCP Port Hijacking Flaw</a></h3>
+    <p class="summary">A nine-year-old flaw in the Linux <button class="term" type="button" aria-expanded="false" aria-controls="notes-b69ff39c7d63c8b8" data-term="kernel">kernel</button> allows an unprivileged local user to take over a TCP port that another user&#39;s service is listening on, so new connections intended for that service reach the attacker instead. The bug, tracked as <button class="term" type="button" aria-expanded="false" aria-controls="notes-b69ff39c7d63c8b8" data-term="CVE"><span class="nb">CVE-2026-143532</span></button>, was announced on the kernel&#39;s CVE list at the close of a two-week stretch, November 24</p>
+    <ul class="why">
+      <li data-kind="score">Severity: <b>7.8</b> out of 10.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use Linux, install the latest update.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-08T11:20:18Z">8 December, 05:20 CST</time>
+<a href="../articles/b69ff39c7d63c8b8.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-b69ff39c7d63c8b8">Explain CVE and kernel</button>
+    </div>
+  </div>
+<div class="notes" id="notes-b69ff39c7d63c8b8" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="CVE"><dt>CVE</dt><dd>A public ID number for one specific flaw, so everyone can refer to the same thing.</dd></div>
+    <div data-term="kernel"><dt>kernel</dt><dd>The core of an operating system, with full control of the machine.</dd></div>
+  </dl>
+</div>
+</article>
         <article class="story full" id="s-b8b7836f17a006bc" data-id="b8b7836f17a006bc" data-tone="attacks" data-words="32">
   <div>
 <p class="kicker"><span class="topic">Attack</span></p>
@@ -168,17 +191,6 @@ Everything reported that day</p>
     <div data-term="infostealer"><dt>Infostealer</dt><dd>Malware that copies saved passwords, login cookies and crypto wallets.</dd></div>
   </dl>
 </div>
-</article>
-        <article class="story full" id="s-ced4fa2b9474edc0" data-id="ced4fa2b9474edc0" data-tone="attacks" data-words="40">
-  <div>
-<p class="kicker"><span class="topic">Attack</span></p>
-    <h3><a href="https://thehackernews.com/2026/12/google-releases-android-18-beta-1-with.html" target="_blank" rel="noopener">Google Releases Android 18 Beta 1 With NFC Relay Attack Protections and Rust PNG Codec</a></h3>
-    <p class="summary">Google has previewed the next major iteration of Android, outlining changes for contactless payments and a Rust-based PNG codec in its Skia 2D graphics library.</p>
-    <div class="meta">
-      <span class="sources"><a href="https://thehackernews.com/2026/12/google-releases-android-18-beta-1-with.html" target="_blank" rel="noopener">The Hacker News</a></span>
-      <time datetime="2026-12-08T10:49:13Z">8 December, 04:49 CST</time>
-<a href="../articles/ced4fa2b9474edc0.html">Details</a>    </div>
-  </div>
 </article>
       </section>
       <section class="section" id="breaches" aria-labelledby="h-breaches" data-tone="breaches">
@@ -244,6 +256,16 @@ Everything reported that day</p>
         <header class="section-head">
           <h2 id="h-attacks-and-scams">Attacks and scams</h2>
         </header>
+        <article class="story short" id="s-ced4fa2b9474edc0" data-id="ced4fa2b9474edc0" data-tone="attacks" data-words="40">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/google-releases-android-18-beta-1-with.html" target="_blank" rel="noopener">Google Releases Android 18 Beta 1 With NFC Relay Attack Protections and Rust PNG Codec</a></h3>
+    <p class="summary">Google has previewed the next major iteration of Android, outlining changes for contactless payments and a Rust-based PNG codec in its Skia 2D graphics library.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/google-releases-android-18-beta-1-with.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-08T10:49:13Z">8 December, 04:49 CST</time>
+<a href="../articles/ced4fa2b9474edc0.html">Details</a>    </div>
+  </div>
+</article>
         <article class="story short" id="s-7a81b292ea3785f1" data-id="7a81b292ea3785f1" data-tone="attacks" data-words="32">
   <div>
     <h3><a href="https://www.bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display/" target="_blank" rel="noopener">New macOS malware hides remote access behind virtual display</a></h3>

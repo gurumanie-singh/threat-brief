@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Hackers exploit new Acronis Backup vulnerability in the wild | Threat Brief</title>
   <meta name="description" content="Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension.">
   <meta name="theme-color" content="#000000">
@@ -45,7 +46,7 @@
     <div class="meta"><span class="sources"><a href="https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html" target="_blank" rel="noopener">The Hacker News</a></span> <time datetime="2026-12-04T07:37:14Z">4 December, 01:37 CST</time></div>
 <p class="lead">Acronis has released hotfixes for an actively exploited vulnerability in its cPanel, WebHost Manager (WHM), and Plesk backup extension.</p>    <ul class="why">
 <li data-kind="attack">Attackers are using this now.</li>
-<li data-kind="score">Rated high.</li>
+<li data-kind="score">Severity: <b>7.5</b> out of 10.</li>
     </ul>
 <p class="todo"><strong>What to do</strong>If you use Acronis Backup, install the latest update now. US government agencies have until 17 December.</p>    <p class="source-links">
       <a class="button" href="https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/" target="_blank" rel="noopener">Read it at BleepingComputer</a>
@@ -58,7 +59,7 @@
           <tbody>
             <tr>
               <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-87887" target="_blank" rel="noopener">CVE-2026-87887</a></td>
-              <td>Not scored</td>
+              <td>7.5</td>
               <td>Acronis Backup</td>
               <td><span class="hot">Yes</span>, US deadline 17 December</td>
             </tr>

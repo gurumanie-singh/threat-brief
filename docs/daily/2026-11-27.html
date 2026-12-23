@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>27 November 2026 | Threat Brief</title>
   <meta name="description" content="Two software flaws were under attack. ">
   <meta name="theme-color" content="#000000">
@@ -91,13 +92,14 @@ Everything reported that day</p>
 <a href="../articles/a1209dda13eb00b1.html">Details</a>    </div>
   </div>
 </article>
-        <article class="story full" id="s-e84b0b7f9828c0b3" data-id="e84b0b7f9828c0b3" data-tone="alert" data-words="62">
+        <article class="story full" id="s-e84b0b7f9828c0b3" data-id="e84b0b7f9828c0b3" data-tone="alert" data-words="69">
   <div>
 <p class="kicker"><span>United States</span></p>
     <h3><a href="https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA confirms attackers are using flaws in Drupal Core and OSGeo GeoServer</a></h3>
     <p class="summary"><button class="term" type="button" aria-expanded="false" aria-controls="notes-e84b0b7f9828c0b3" data-term="CISA">CISA</button> has added three new vulnerabilities to its <button class="term" type="button" aria-expanded="false" aria-controls="notes-e84b0b7f9828c0b3" data-term="KEV">Known Exploited Vulnerabilities</button> (KEV) Catalog, based on evidence of active exploitation.</p>
     <ul class="why">
       <li data-kind="attack">Attackers are using at least one of these now.</li>
+      <li data-kind="score">Severity: up to <b>9.8</b> out of 10.</li>
     </ul>
     <p class="todo"><strong>What to do</strong>If you use Drupal Core or OSGeo GeoServer, install the latest update now. US government agencies have until 30 November.</p>
     <div class="meta">
@@ -118,15 +120,16 @@ Everything reported that day</p>
         <header class="section-head">
           <h2 id="h-big-stories">Big stories</h2>
 <p>The rest of the news, most important first.</p>        </header>
-        <article class="story full" id="s-63edadda513b7589" data-id="63edadda513b7589" data-tone="flaws" data-words="42">
+        <article class="story full" id="s-63edadda513b7589" data-id="63edadda513b7589" data-tone="flaws" data-words="53">
   <div>
 <p class="kicker"><span class="topic">Software flaw</span></p>
     <h3><a href="https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/" target="_blank" rel="noopener">New NFS2ROOT Linux flaw can let attackers gain root privileges</a></h3>
     <p class="summary">A 12-year-old critical vulnerability in the Linux <button class="term" type="button" aria-expanded="false" aria-controls="notes-63edadda513b7589" data-term="kernel">kernel&#39;s</button> Network File System (NFS) server, tracked as <button class="term" type="button" aria-expanded="false" aria-controls="notes-63edadda513b7589" data-term="CVE"><span class="nb">CVE-2026-99362</span></button>, allows remote attackers to <button class="term" type="button" aria-expanded="false" aria-controls="notes-63edadda513b7589" data-term="privilege escalation">gain root</button> privileges.</p>
     <ul class="why">
       <li data-kind="power">It can give an attacker full control.</li>
-      <li data-kind="score">Rated critical.</li>
+      <li data-kind="score">Severity: <b>9.8</b> out of 10.</li>
     </ul>
+    <p class="todo"><strong>What to do</strong>If you use Linux, install the latest update.</p>
     <div class="meta">
       <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/" target="_blank" rel="noopener">BleepingComputer</a></span>
       <time datetime="2026-11-27T08:06:58Z">27 November, 02:06 CST</time>

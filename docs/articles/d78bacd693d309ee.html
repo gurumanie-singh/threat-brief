@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>WAGO OS Linux: security advisory for industrial equipment | Threat Brief</title>
   <meta name="description" content="A flaw in WAGO OS Linux could let an attacker inject shell commands into routing parameters or to modify root-owned PROFIBUS parameters, including device addressing and SSA settings.">
   <meta name="theme-color" content="#000000">
@@ -47,14 +48,30 @@
 <li data-kind="power">It lets an attacker run their own code.</li>
 <li data-kind="score">Severity: <b>8.8</b> out of 10.</li>
     </ul>
-    <p class="source-links">
+<p class="todo"><strong>What to do</strong>If you use WAGO OS Linux, install the latest update.</p>    <p class="source-links">
       <a class="button" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01" target="_blank" rel="noopener">Read it at CISA</a>
     </p>
     <section class="block">
-      <h2>Related stories</h2>
-      <ul class="rows">
-        <li><a href="../articles/4e21247899bd5ba9.html"><b>AI pentest tool used to breach ISP’s Linux servers, steal customer data</b><span>BleepingComputer, 2 December</span></a></li>
-      </ul>
+      <h2>The flaws</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Flaws in this story">
+        <table>
+          <thead><tr><th scope="col">ID</th><th scope="col">Score</th><th scope="col">Affects</th><th scope="col">Attacks confirmed by CISA</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-88850" target="_blank" rel="noopener">CVE-2026-88850</a></td>
+              <td>8.1</td>
+              <td>WAGO 0751-9x01</td>
+              <td>Not yet</td>
+            </tr>
+            <tr>
+              <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-80466" target="_blank" rel="noopener">CVE-2026-80466</a></td>
+              <td>8.8</td>
+              <td>WAGO 0751-9x01</td>
+              <td>Not yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
   </div>
 </article>

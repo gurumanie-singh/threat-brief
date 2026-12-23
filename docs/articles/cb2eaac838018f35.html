@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>JPCERT/CC Warns of an OS Command Injection Vulnerability in Movable Type | Threat Brief</title>
-  <meta name="description" content="Japan’s national response team published this alert.">
+  <meta name="description" content="Japan’s national response team published this alert. The flaw scores 9.8 out of 10.">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Threat Brief">
   <meta property="og:title" content="JPCERT/CC Warns of an OS Command Injection Vulnerability in Movable Type | Threat Brief">
-  <meta property="og:description" content="Japan’s national response team published this alert.">
+  <meta property="og:description" content="Japan’s national response team published this alert. The flaw scores 9.8 out of 10.">
   <meta property="og:image" content="https://threat-brief.forfriendsake.com/assets/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://threat-brief.forfriendsake.com/articles/cb2eaac838018f35.html">
@@ -43,12 +44,29 @@
     <p class="kicker"><span class="topic">Software flaw</span><span>Japan</span></p>
     <h1>JPCERT/CC Warns of an OS Command Injection Vulnerability in Movable Type</h1>
     <div class="meta"><span class="sources"><a href="https://www.jpcert.or.jp/english/at/2026/at260036.html" target="_blank" rel="noopener">JPCERT/CC</a></span> <time datetime="2026-12-01T04:20:00Z">30 November, 22:20 CST</time></div>
-<p class="lead">Japan’s national response team published this alert.</p>    <ul class="why">
+<p class="lead">Japan’s national response team published this alert. The flaw scores 9.8 out of 10.</p>    <ul class="why">
 <li data-kind="power">It lets an attacker run their own code.</li>
+<li data-kind="score">Severity: <b>9.8</b> out of 10.</li>
     </ul>
-    <p class="source-links">
+<p class="todo"><strong>What to do</strong>If you use Movable Type, install the latest update.</p>    <p class="source-links">
       <a class="button" href="https://www.jpcert.or.jp/english/at/2026/at260036.html" target="_blank" rel="noopener">Read it at JPCERT/CC</a>
     </p>
+    <section class="block">
+      <h2>The flaw</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Flaws in this story">
+        <table>
+          <thead><tr><th scope="col">ID</th><th scope="col">Score</th><th scope="col">Affects</th><th scope="col">Attacks confirmed by CISA</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-125615" target="_blank" rel="noopener">CVE-2026-125615</a></td>
+              <td>9.8</td>
+              <td>Six Apart Ltd. Movable Type</td>
+              <td>Not yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
     <section class="block">
       <h2>Words explained</h2>
       <dl class="words">

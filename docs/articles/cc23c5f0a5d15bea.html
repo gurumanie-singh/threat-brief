@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation | Threat Brief</title>
   <meta name="description" content="The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution.">
   <meta name="theme-color" content="#000000">
@@ -45,11 +46,27 @@
     <div class="meta"><span class="sources"><a href="https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html" target="_blank" rel="noopener">The Hacker News</a></span> <time datetime="2026-12-02T13:30:23Z">2 December, 07:30 CST</time></div>
 <p class="lead">The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable remote code execution.</p>    <ul class="why">
 <li data-kind="power">It lets an attacker run their own code.</li>
-<li data-kind="score">Rated critical.</li>
+<li data-kind="score">Severity: <b>8.8</b> out of 10.</li>
     </ul>
-    <p class="source-links">
+<p class="todo"><strong>What to do</strong>If you use Django, install the latest update.</p>    <p class="source-links">
       <a class="button" href="https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html" target="_blank" rel="noopener">Read it at The Hacker News</a>
     </p>
+    <section class="block">
+      <h2>The flaw</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Flaws in this story">
+        <table>
+          <thead><tr><th scope="col">ID</th><th scope="col">Score</th><th scope="col">Affects</th><th scope="col">Attacks confirmed by CISA</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-124827" target="_blank" rel="noopener">CVE-2026-124827</a></td>
+              <td>8.8</td>
+              <td>djangoproject Django</td>
+              <td>Not yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
     <section class="block">
       <h2>Words explained</h2>
       <dl class="words">

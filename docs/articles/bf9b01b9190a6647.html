@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Two New Linux TCP/IP Bugs Give a Low-Privilege Account Root Without a User Namespace | Threat Brief</title>
   <meta name="description" content="Two flaws in the Linux kernel&#39;s TCP/IP code can let an ordinary local user gain root on an unpatched machine, security researcher Hyunwoo Kim reported yesterday.">
   <meta name="theme-color" content="#000000">
@@ -45,27 +46,10 @@
     <div class="meta"><span class="sources"><a href="https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html" target="_blank" rel="noopener">The Hacker News</a></span> <time datetime="2026-12-10T16:23:21Z">10 December, 10:23 CST</time></div>
 <p class="lead">Two flaws in the Linux kernel&#39;s TCP/IP code can let an ordinary local user gain root on an unpatched machine, security researcher Hyunwoo Kim reported yesterday.</p>    <ul class="why">
 <li data-kind="power">They can give an attacker full control.</li>
-<li data-kind="score">Severity: up to <b>7.8</b> out of 10.</li>
     </ul>
-<p class="todo"><strong>What to do</strong>If you use Linux, install the latest update.</p>    <p class="source-links">
+    <p class="source-links">
       <a class="button" href="https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html" target="_blank" rel="noopener">Read it at The Hacker News</a>
     </p>
-    <section class="block">
-      <h2>The flaw</h2>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Flaws in this story">
-        <table>
-          <thead><tr><th scope="col">ID</th><th scope="col">Score</th><th scope="col">Affects</th><th scope="col">Attacks confirmed by CISA</th></tr></thead>
-          <tbody>
-            <tr>
-              <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-143532" target="_blank" rel="noopener">CVE-2026-143532</a></td>
-              <td>7.8</td>
-              <td>Linux</td>
-              <td>Not yet</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
     <section class="block">
       <h2>Words explained</h2>
       <dl class="words">

@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>N-able Discloses Critical Mail Assure Vulnerability Found During Breach Investigation | Threat Brief</title>
   <meta name="description" content="N-able yesterday disclosed a critical flaw it found while investigating the breach of its Mail Assure and SpamExperts Hosted Cloud, an email filtering service it runs for managed service providers.">
   <meta name="theme-color" content="#000000">
@@ -58,7 +59,7 @@
           <tbody>
             <tr>
               <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-134624" target="_blank" rel="noopener">CVE-2026-134624</a></td>
-              <td>Not scored</td>
+              <td>9.3</td>
               <td>N-able MailAssure</td>
               <td><span class="hot">Yes</span>, US deadline 26 November</td>
             </tr>

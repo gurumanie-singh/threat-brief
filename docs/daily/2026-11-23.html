@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>23 November 2026 | Threat Brief</title>
   <meta name="description" content="Four software flaws were under attack. They included Cisco, Idunno and ConnectWise.">
   <meta name="theme-color" content="#000000">
@@ -30,9 +31,9 @@
         <a class="today" href="../index.html">Today</a>
         <a href="../archive/index.html">Archive</a>
       </nav>
-<a class="marker" id="marker" href="#brief" data-minutes="4" data-pace="200">
+<a class="marker" id="marker" href="#brief" data-minutes="5" data-pace="200">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="night" cx="12" cy="12" r="10"/><path class="daylight" d=""/></svg>
-  <span class="sr-only">Reading time left: </span><span id="minutes-left">4 min</span>
+  <span class="sr-only">Reading time left: </span><span id="minutes-left">5 min</span>
 </a>
 <button class="theme" id="theme" type="button" aria-label="Switch to light theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -50,7 +51,7 @@
     <p class="hero-detail">They included Cisco, Idunno and ConnectWise.</p>
     <div class="hero-start">
       <a class="button" href="#brief">Start reading</a>
-      <p class="hero-count"><strong>18 stories, 4 minutes</strong><br>
+      <p class="hero-count"><strong>18 stories, 5 minutes</strong><br>
 Everything reported that day</p>
     </div>
   </div>
@@ -100,14 +101,14 @@ Everything reported that day</p>
   </dl>
 </div>
 </article>
-        <article class="story full" id="s-1c1ab78b48459119" data-id="1c1ab78b48459119" data-tone="alert" data-words="76">
+        <article class="story full" id="s-1c1ab78b48459119" data-id="1c1ab78b48459119" data-tone="alert" data-words="79">
   <div>
     <h3><a href="https://thehackernews.com/2026/11/hackers-exploit-critical-aspnet-anti.html" target="_blank" rel="noopener">Hackers Exploit Critical ASP.NET Anti-CSRF Library Flaw Allowing Unauthenticated RCE</a></h3>
     <p class="summary">Cybersecurity researchers have urged users to discontinue using a legacy ASP.NET anti-<button class="term" type="button" aria-expanded="false" aria-controls="notes-1c1ab78b48459119" data-term="cross-site request forgery">CSRF</button> library named Idunno.AntiCsrf (&#34;Idunno.AntiCsrf.dll&#34;) following the discovery of a critical vulnerability that has been exploited in the wild.</p>
     <ul class="why">
       <li data-kind="attack">Attackers are using this now.</li>
       <li data-kind="power">It lets an attacker run their own code, with no login needed.</li>
-      <li data-kind="score">Rated critical.</li>
+      <li data-kind="score">Severity: <b>9.3</b> out of 10.</li>
     </ul>
     <p class="todo"><strong>What to do</strong>If you use Idunno AntiCsrf, install the latest update now. US government agencies have until 27 November.</p>
     <div class="meta">
@@ -165,7 +166,7 @@ Everything reported that day</p>
         <header class="section-head">
           <h2 id="h-big-stories">Big stories</h2>
 <p>The rest of the news, most important first.</p>        </header>
-        <article class="story full" id="s-2f00760457acb36c" data-id="2f00760457acb36c" data-tone="flaws" data-words="70">
+        <article class="story full" id="s-2f00760457acb36c" data-id="2f00760457acb36c" data-tone="flaws" data-words="78">
   <div>
 <p class="kicker"><span class="topic">Software flaw</span></p>
     <h3><a href="https://thehackernews.com/2026/11/critical-binary-parser-flaw-enables.html" target="_blank" rel="noopener">Critical binary-parser Flaw Enables JavaScript Injection via Malicious Parser Definitions</a></h3>
@@ -174,6 +175,7 @@ Everything reported that day</p>
       <li data-kind="power">It lets an attacker run their own code.</li>
       <li data-kind="score">Severity: <b>9.2</b> out of 10.</li>
     </ul>
+    <p class="todo"><strong>What to do</strong>If you use binary-parser, install the latest update.</p>
     <div class="meta">
       <span class="sources"><a href="https://thehackernews.com/2026/11/critical-binary-parser-flaw-enables.html" target="_blank" rel="noopener">The Hacker News</a></span>
       <time datetime="2026-11-23T13:22:20Z">23 November, 07:22 CST</time>

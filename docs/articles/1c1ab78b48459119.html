@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Hackers Exploit Critical ASP.NET Anti-CSRF Library Flaw Allowing Unauthenticated RCE | Threat Brief</title>
   <meta name="description" content="Cybersecurity researchers have urged users to discontinue using a legacy ASP.NET anti-CSRF library named Idunno.AntiCsrf (&#34;Idunno.AntiCsrf.dll&#34;) following the discovery of a critical vulnerability that has been exploited in the wild.">
   <meta name="theme-color" content="#000000">
@@ -46,7 +47,7 @@
 <p class="lead">Cybersecurity researchers have urged users to discontinue using a legacy ASP.NET anti-CSRF library named Idunno.AntiCsrf (&#34;Idunno.AntiCsrf.dll&#34;) following the discovery of a critical vulnerability that has been exploited in the wild.</p>    <ul class="why">
 <li data-kind="attack">Attackers are using this now.</li>
 <li data-kind="power">It lets an attacker run their own code, with no login needed.</li>
-<li data-kind="score">Rated critical.</li>
+<li data-kind="score">Severity: <b>9.3</b> out of 10.</li>
     </ul>
 <p class="todo"><strong>What to do</strong>If you use Idunno AntiCsrf, install the latest update now. US government agencies have until 27 November.</p>    <p class="source-links">
       <a class="button" href="https://thehackernews.com/2026/11/hackers-exploit-critical-aspnet-anti.html" target="_blank" rel="noopener">Read it at The Hacker News</a>
@@ -59,7 +60,7 @@
           <tbody>
             <tr>
               <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-131914" target="_blank" rel="noopener">CVE-2026-131914</a></td>
-              <td>Not scored</td>
+              <td>9.3</td>
               <td>Idunno AntiCsrf</td>
               <td><span class="hot">Yes</span>, US deadline 27 November</td>
             </tr>

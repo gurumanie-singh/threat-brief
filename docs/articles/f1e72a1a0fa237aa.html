@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>USB2Shell Linux Kernel Flaw Lets Malicious USB Devices Gain Root Access Without Login | Threat Brief</title>
   <meta name="description" content="A crafted USB device can make an unpatched Linux machine run an attacker&#39;s command as root, without anyone logging in, mounting a drive, or clicking anything, researchers at Drivesec showed yesterday. The flaw, dubbed &#34;USB2Shell,&#34; is in the Linux kernel, which scans a USB storage device the moment it is plugged in, before anyone signs in.">
   <meta name="theme-color" content="#000000">

@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>1 December 2026 | Threat Brief</title>
   <meta name="description" content="A flaw in WordPress was under attack. ">
   <meta name="theme-color" content="#000000">
@@ -30,9 +31,9 @@
         <a class="today" href="../index.html">Today</a>
         <a href="../archive/index.html">Archive</a>
       </nav>
-<a class="marker" id="marker" href="#brief" data-minutes="3" data-pace="200">
+<a class="marker" id="marker" href="#brief" data-minutes="4" data-pace="200">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="night" cx="12" cy="12" r="10"/><path class="daylight" d=""/></svg>
-  <span class="sr-only">Reading time left: </span><span id="minutes-left">3 min</span>
+  <span class="sr-only">Reading time left: </span><span id="minutes-left">4 min</span>
 </a>
 <button class="theme" id="theme" type="button" aria-label="Switch to light theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -50,7 +51,7 @@
     <p class="hero-detail"></p>
     <div class="hero-start">
       <a class="button" href="#brief">Start reading</a>
-      <p class="hero-count"><strong>14 stories, 3 minutes</strong><br>
+      <p class="hero-count"><strong>14 stories, 4 minutes</strong><br>
 Everything reported that day</p>
     </div>
   </div>
@@ -75,16 +76,16 @@ Everything reported that day</p>
         <header class="section-head">
           <h2 id="h-fix-first">Fix first</h2>
 <p>Flaws that are under attack, and critical ones to patch before they are.</p>        </header>
-        <article class="story full" id="s-10abbd2ff30914ca" data-id="10abbd2ff30914ca" data-tone="alert" data-words="62">
+        <article class="story full" id="s-10abbd2ff30914ca" data-id="10abbd2ff30914ca" data-tone="alert" data-words="66">
   <div>
     <h3><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/" target="_blank" rel="noopener">Hackers exploit critical WordPress WP Rocket flaw to breach sites</a></h3>
     <p class="summary">Hackers are actively exploiting a critical flaw, tracked as <button class="term" type="button" aria-expanded="false" aria-controls="notes-10abbd2ff30914ca" data-term="CVE"><span class="nb">CVE-2026-125812</span></button>, in the WP Rocket caching plugin that allows executing arbitrary PHP code on WordPress sites.</p>
     <ul class="why">
       <li data-kind="attack">Attackers are using this now.</li>
       <li data-kind="power">It lets an attacker run their own code, with no login needed.</li>
-      <li data-kind="score">Rated critical.</li>
+      <li data-kind="score">Severity: <b>9.8</b> out of 10.</li>
     </ul>
-    <p class="todo"><strong>What to do</strong>If you use WordPress, install the latest update.</p>
+    <p class="todo"><strong>What to do</strong>If you use WP Rocket, install the latest update.</p>
     <div class="meta">
       <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html" target="_blank" rel="noopener">The Hacker News</a></span>
       <time datetime="2026-12-01T06:20:22Z">1 December, 00:20 CST</time>
@@ -113,14 +114,15 @@ Everything reported that day</p>
 <a href="../articles/40624d8c14491cfb.html">Details</a>    </div>
   </div>
 </article>
-        <article class="story full" id="s-fada10d8a1073454" data-id="fada10d8a1073454" data-tone="flaws" data-words="49">
+        <article class="story full" id="s-fada10d8a1073454" data-id="fada10d8a1073454" data-tone="flaws" data-words="61">
   <div>
 <p class="kicker"><span class="topic">Software flaw</span></p>
     <h3><a href="https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html" target="_blank" rel="noopener">Google and Anthropic AI Found an 18-Year-Old UEFI Flaw That Can Bypass Secure Boot</a></h3>
     <p class="summary">AI models at Google and Anthropic independently found a critical flaw in EDK II&#39;s network-boot code months before its October disclosure, the two companies said in accounts published last week and on Monday.</p>
     <ul class="why">
-      <li data-kind="score">Rated critical.</li>
+      <li data-kind="score">Severity: <b>9.5</b> out of 10.</li>
     </ul>
+    <p class="todo"><strong>What to do</strong>If you use Google products, install the latest update.</p>
     <div class="meta">
       <span class="sources"><a href="https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html" target="_blank" rel="noopener">The Hacker News</a></span>
       <time datetime="2026-12-01T16:31:45Z">1 December, 10:31 CST</time>

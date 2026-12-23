@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>2 December 2026 | Threat Brief</title>
   <meta name="description" content="One serious flaw needed a patch. ">
   <meta name="theme-color" content="#000000">
@@ -64,8 +65,8 @@ Everything reported that day</p>
           <li data-tone="alert"><a href="#fix-first">Fix first<span>1</span></a></li>
           <li><a href="#big-stories">Big stories<span>5</span></a></li>
           <li data-tone="breaches"><a href="#breaches">Breaches<span>1</span></a></li>
-          <li data-tone="attacks"><a href="#attacks-and-scams">Attacks and scams<span>8</span></a></li>
-          <li data-tone="flaws"><a href="#flaws-and-fixes">Flaws and fixes<span>2</span></a></li>
+          <li data-tone="attacks"><a href="#attacks-and-scams">Attacks and scams<span>7</span></a></li>
+          <li data-tone="flaws"><a href="#flaws-and-fixes">Flaws and fixes<span>3</span></a></li>
           <li data-tone="research"><a href="#research-and-industry">Research and industry<span>2</span></a></li>
         </ol>
         <button id="notes-switch" type="button" hidden>Hide word notes</button>
@@ -134,28 +135,6 @@ Everything reported that day</p>
 <a href="../articles/55eab7daf0f903a2.html">Details</a>    </div>
   </div>
 </article>
-        <article class="story full" id="s-cc23c5f0a5d15bea" data-id="cc23c5f0a5d15bea" data-tone="flaws" data-words="48">
-  <div>
-<p class="kicker"><span class="topic">Software flaw</span></p>
-    <h3><a href="https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html" target="_blank" rel="noopener">New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation</a></h3>
-    <p class="summary">The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable <button class="term" type="button" aria-expanded="false" aria-controls="notes-cc23c5f0a5d15bea" data-term="remote code execution">remote code execution</button>.</p>
-    <ul class="why">
-      <li data-kind="power">It lets an attacker run their own code.</li>
-      <li data-kind="score">Rated critical.</li>
-    </ul>
-    <div class="meta">
-      <span class="sources"><a href="https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html" target="_blank" rel="noopener">The Hacker News</a></span>
-      <time datetime="2026-12-02T13:30:23Z">2 December, 07:30 CST</time>
-<a href="../articles/cc23c5f0a5d15bea.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-cc23c5f0a5d15bea">Explain remote code execution and code execution</button>
-    </div>
-  </div>
-<div class="notes" id="notes-cc23c5f0a5d15bea" role="note" aria-label="Words explained">
-  <dl>
-    <div data-term="remote code execution"><dt>remote code execution</dt><dd>An attacker can run their own programs on someone else&#39;s machine from a distance.</dd></div>
-    <div data-term="code execution"><dt>code execution</dt><dd>An attacker can make the machine run programs of their choosing.</dd></div>
-  </dl>
-</div>
-</article>
         <article class="story full" id="s-b44ab03d785bffc9" data-id="b44ab03d785bffc9" data-tone="breaches" data-words="47">
   <div>
 <p class="kicker"><span class="topic">Data breach</span></p>
@@ -168,6 +147,17 @@ Everything reported that day</p>
       <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/" target="_blank" rel="noopener">BleepingComputer</a></span>
       <time datetime="2026-12-02T22:32:39Z">2 December, 16:32 CST</time>
 <a href="../articles/b44ab03d785bffc9.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story full" id="s-fec21cbdb78c6c64" data-id="fec21cbdb78c6c64" data-tone="attacks" data-words="28">
+  <div>
+<p class="kicker"><span class="topic">Scam</span></p>
+    <h3><a href="https://www.darkreading.com/cyber-risk/hugging-face-kills-3500-pages-fake-game-cheats" target="_blank" rel="noopener">Hugging Face Kills 3,500 Pages Pushing Fake Game Cheats</a></h3>
+    <p class="summary">Gamers who took the bait were directed to download information-stealing malware disguised as cheats and tools for popular games.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.darkreading.com/cyber-risk/hugging-face-kills-3500-pages-fake-game-cheats" target="_blank" rel="noopener">Dark Reading</a> and <a href="https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-02T21:57:23Z">2 December, 15:57 CST</time>
+<a href="../articles/fec21cbdb78c6c64.html">Details</a>    </div>
   </div>
 </article>
       </section>
@@ -196,16 +186,6 @@ Everything reported that day</p>
         <header class="section-head">
           <h2 id="h-attacks-and-scams">Attacks and scams</h2>
         </header>
-        <article class="story short" id="s-fec21cbdb78c6c64" data-id="fec21cbdb78c6c64" data-tone="attacks" data-words="28">
-  <div>
-    <h3><a href="https://www.darkreading.com/cyber-risk/hugging-face-kills-3500-pages-fake-game-cheats" target="_blank" rel="noopener">Hugging Face Kills 3,500 Pages Pushing Fake Game Cheats</a></h3>
-    <p class="summary">Gamers who took the bait were directed to download information-stealing malware disguised as cheats and tools for popular games.</p>
-    <div class="meta">
-      <span class="sources"><a href="https://www.darkreading.com/cyber-risk/hugging-face-kills-3500-pages-fake-game-cheats" target="_blank" rel="noopener">Dark Reading</a> and <a href="https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html" target="_blank" rel="noopener">The Hacker News</a></span>
-      <time datetime="2026-12-02T21:57:23Z">2 December, 15:57 CST</time>
-<a href="../articles/fec21cbdb78c6c64.html">Details</a>    </div>
-  </div>
-</article>
         <article class="story short" id="s-f6b0a21c8b361991" data-id="f6b0a21c8b361991" data-tone="attacks" data-words="41">
   <div>
     <h3><a href="https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html" target="_blank" rel="noopener">New TZRat Android Malware Silently Hijacks Phones and Streams Victims&#39; Screens</a></h3>
@@ -302,6 +282,23 @@ Everything reported that day</p>
         <header class="section-head">
           <h2 id="h-flaws-and-fixes">Flaws and fixes</h2>
         </header>
+        <article class="story short" id="s-cc23c5f0a5d15bea" data-id="cc23c5f0a5d15bea" data-tone="flaws" data-words="38">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html" target="_blank" rel="noopener">New Django4Shell Vulnerability Enables Django RCE via GeoDjango Form Validation</a></h3>
+    <p class="summary">The maintainers of Django have released versions 6.1.4, 6.0.11, and 5.2.20 to address seven security vulnerabilities, including a critical security flaw that could potentially enable <button class="term" type="button" aria-expanded="false" aria-controls="notes-cc23c5f0a5d15bea" data-term="remote code execution">remote code execution</button>.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-02T13:30:23Z">2 December, 07:30 CST</time>
+<a href="../articles/cc23c5f0a5d15bea.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-cc23c5f0a5d15bea">Explain remote code execution and code execution</button>
+    </div>
+  </div>
+<div class="notes" id="notes-cc23c5f0a5d15bea" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="remote code execution"><dt>remote code execution</dt><dd>An attacker can run their own programs on someone else&#39;s machine from a distance.</dd></div>
+    <div data-term="code execution"><dt>code execution</dt><dd>An attacker can make the machine run programs of their choosing.</dd></div>
+  </dl>
+</div>
+</article>
         <article class="story short" id="s-bc04afa63035250b" data-id="bc04afa63035250b" data-tone="flaws" data-words="47">
   <div>
     <h3><a href="https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html" target="_blank" rel="noopener">Google Fixes Android Video Decoder and IMS Flaws That Could Allow RCE Without User Interaction</a></h3>

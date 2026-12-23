@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Hackers Exploit Two GeoServer Flaws as Researchers Warn of Unauthenticated RCE Chains | Threat Brief</title>
   <meta name="description" content="Threat actors are actively exploiting two newly patched security flaws in GeoServer, according to watchTowr.">
   <meta name="theme-color" content="#000000">
@@ -46,6 +47,7 @@
 <p class="lead">Threat actors are actively exploiting two newly patched security flaws in GeoServer, according to watchTowr.</p>    <ul class="why">
 <li data-kind="attack">Attackers are using at least one of these now.</li>
 <li data-kind="power">They can let an attacker run their own code, with no login needed.</li>
+<li data-kind="score">Severity: up to <b>8.8</b> out of 10.</li>
     </ul>
 <p class="todo"><strong>What to do</strong>If you use OSGeo GeoServer, install the latest update now. US government agencies have until 30 November.</p>    <p class="source-links">
       <a class="button" href="https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html" target="_blank" rel="noopener">Read it at The Hacker News</a>
@@ -58,13 +60,13 @@
           <tbody>
             <tr>
               <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-129243" target="_blank" rel="noopener">CVE-2026-129243</a></td>
-              <td>Not scored</td>
+              <td>8.8</td>
               <td>OSGeo GeoServer</td>
               <td><span class="hot">Yes</span>, US deadline 30 November</td>
             </tr>
             <tr>
               <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-120705" target="_blank" rel="noopener">CVE-2026-120705</a></td>
-              <td>Not scored</td>
+              <td>8.6</td>
               <td>OSGeo GeoServer</td>
               <td><span class="hot">Yes</span>, US deadline 30 November</td>
             </tr>

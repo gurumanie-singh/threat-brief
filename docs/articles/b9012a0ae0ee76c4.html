@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Hackers Exploit Critical ScreenConnect Flaw to Hijack MSP Technician PCs Without Warning | Threat Brief</title>
   <meta name="description" content="Threat actors are exploiting a now-patched security flaw in ConnectWise ScreenConnect to target managed service provider (MSP) servers. The activity revolves around CVE-2026-84869 (CVSS score: 9.9), a critical ScreenConnect client flaw that allows a guest to transfer and execute a malicious payload on a connecting technician&#39;s host.">
   <meta name="theme-color" content="#000000">
@@ -62,7 +63,7 @@
           <tbody>
             <tr>
               <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-84869" target="_blank" rel="noopener">CVE-2026-84869</a></td>
-              <td>Not scored</td>
+              <td>9.9</td>
               <td>ConnectWise ScreenConnect</td>
               <td><span class="hot">Yes</span>, US deadline 14 September</td>
             </tr>

@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Critical binary-parser Flaw Enables JavaScript Injection via Malicious Parser Definitions | Threat Brief</title>
-  <meta name="description" content="A critical security flaw has been disclosed in the popular binary-parser library that could allow an attacker who controls parser definitions to execute arbitrary code. The vulnerability, tracked as CVE-2026-134814 (CVSS score: 9.2 / 8.1), is a case of code injection impacting binary-parser versions prior to 2.3.1.">
+  <title>Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code | Threat Brief</title>
+  <meta name="description" content="Grafana Labs has patched a critical vulnerability in Grafana, its monitoring and dashboard software, that could crash a server and &#34;could be used to execute arbitrary code as the Grafana process,&#34; the company said in an advisory yesterday.">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Threat Brief">
-  <meta property="og:title" content="Critical binary-parser Flaw Enables JavaScript Injection via Malicious Parser Definitions | Threat Brief">
-  <meta property="og:description" content="A critical security flaw has been disclosed in the popular binary-parser library that could allow an attacker who controls parser definitions to execute arbitrary code. The vulnerability, tracked as CVE-2026-134814 (CVSS score: 9.2 / 8.1), is a case of code injection impacting binary-parser versions prior to 2.3.1.">
+  <meta property="og:title" content="Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code | Threat Brief">
+  <meta property="og:description" content="Grafana Labs has patched a critical vulnerability in Grafana, its monitoring and dashboard software, that could crash a server and &#34;could be used to execute arbitrary code as the Grafana process,&#34; the company said in an advisory yesterday.">
   <meta property="og:image" content="https://threat-brief.forfriendsake.com/assets/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://threat-brief.forfriendsake.com/articles/2f00760457acb36c.html">
+  <link rel="canonical" href="https://threat-brief.forfriendsake.com/articles/c1f1c9d10eac201f.html">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/icon-180.png">
   <link rel="manifest" href="../manifest.webmanifest">
@@ -40,44 +40,32 @@
   <main id="main">
 <article class="page wrap" data-tone="flaws">
   <div class="column">
-    <a class="back" href="../daily/2026-11-23.html">Everything from 23 November</a>
+    <a class="back" href="../daily/2026-12-23.html">Everything from 23 December</a>
     <p class="kicker"><span class="topic">Software flaw</span></p>
-    <h1>Critical binary-parser Flaw Enables JavaScript Injection via Malicious Parser Definitions</h1>
-    <div class="meta"><span class="sources"><a href="https://thehackernews.com/2026/11/critical-binary-parser-flaw-enables.html" target="_blank" rel="noopener">The Hacker News</a></span> <time datetime="2026-11-23T13:22:20Z">23 November, 07:22 CST</time></div>
-<p class="lead">A critical security flaw has been disclosed in the popular binary-parser library that could allow an attacker who controls parser definitions to execute arbitrary code. The vulnerability, tracked as CVE-2026-134814 (CVSS score: 9.2 / 8.1), is a case of code injection impacting binary-parser versions prior to 2.3.1.</p>    <ul class="why">
+    <h1>Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code</h1>
+    <div class="meta"><span class="sources"><a href="https://thehackernews.com/2026/12/grafana-patches-critical-sql.html" target="_blank" rel="noopener">The Hacker News</a></span> <time datetime="2026-12-23T15:43:25Z">23 December, 09:43 CST</time></div>
+<p class="lead">Grafana Labs has patched a critical vulnerability in Grafana, its monitoring and dashboard software, that could crash a server and &#34;could be used to execute arbitrary code as the Grafana process,&#34; the company said in an advisory yesterday.</p>    <ul class="why">
 <li data-kind="power">It lets an attacker run their own code.</li>
-<li data-kind="score">Severity: <b>9.2</b> out of 10.</li>
+<li data-kind="score">Rated critical.</li>
     </ul>
-<p class="todo"><strong>What to do</strong>If you use binary-parser, install the latest update.</p>    <p class="source-links">
-      <a class="button" href="https://thehackernews.com/2026/11/critical-binary-parser-flaw-enables.html" target="_blank" rel="noopener">Read it at The Hacker News</a>
+<p class="todo"><strong>What to do</strong>If you use Grafana, install the latest update.</p>    <p class="source-links">
+      <a class="button" href="https://thehackernews.com/2026/12/grafana-patches-critical-sql.html" target="_blank" rel="noopener">Read it at The Hacker News</a>
     </p>
     <section class="block">
       <h2>More from The Hacker News</h2>
-<p>&#34;Binary-parser before 2.3.1 contains a code injection vulnerability that allows A critical security flaw has been disclosed in the popular binary-parser library that could allow an attacker who controls parser definitions to execute arbitrary code.</p>
-    </section>
-    <section class="block">
-      <h2>The flaw</h2>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Flaws in this story">
-        <table>
-          <thead><tr><th scope="col">ID</th><th scope="col">Score</th><th scope="col">Affects</th><th scope="col">Attacks confirmed by CISA</th></tr></thead>
-          <tbody>
-            <tr>
-              <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-134814" target="_blank" rel="noopener">CVE-2026-134814</a></td>
-              <td>8.1</td>
-              <td>keichi binary-parser</td>
-              <td>Not yet</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+<p>The flaw is reachable by any user with the Viewer role, which lets someone view dashboards but not edit them, and by visitors without accounts on…</p>
     </section>
     <section class="block">
       <h2>Words explained</h2>
       <dl class="words">
 <dt>arbitrary code</dt><dd>An attacker can make the machine run programs of their choosing.</dd>
-<dt>CVE</dt><dd>A public ID number for one specific flaw, so everyone can refer to the same thing.</dd>
-<dt>CVSS</dt><dd>A 0 to 10 score for how serious a flaw is. 9 and above counts as critical.</dd>
       </dl>
+    </section>
+    <section class="block">
+      <h2>Related stories</h2>
+      <ul class="rows">
+        <li><a href="../articles/2b3128d8ca0b9c13.html"><b>Oxford Instruments Imaris Viewer: security advisory for medical equipment</b><span>CISA, 17 December</span></a></li>
+      </ul>
     </section>
   </div>
 </article>

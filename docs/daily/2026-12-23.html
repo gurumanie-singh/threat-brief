@@ -6,12 +6,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>23 December 2026 | Threat Brief</title>
-  <meta name="description" content="One software flaw was under attack. ">
+  <meta name="description" content="Three software flaws were under attack. They included ServiceNow and Cisco.">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Threat Brief">
   <meta property="og:title" content="23 December 2026 | Threat Brief">
-  <meta property="og:description" content="One software flaw was under attack. ">
+  <meta property="og:description" content="Three software flaws were under attack. They included ServiceNow and Cisco.">
   <meta property="og:image" content="https://threat-brief.forfriendsake.com/assets/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://threat-brief.forfriendsake.com/daily/2026-12-23.html">
@@ -31,9 +31,9 @@
         <a class="today" href="../index.html">Today</a>
         <a href="../archive/index.html">Archive</a>
       </nav>
-<a class="marker" id="marker" href="#brief" data-minutes="2" data-pace="200">
+<a class="marker" id="marker" href="#brief" data-minutes="5" data-pace="200">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="night" cx="12" cy="12" r="10"/><path class="daylight" d=""/></svg>
-  <span class="sr-only">Reading time left: </span><span id="minutes-left">2 min</span>
+  <span class="sr-only">Reading time left: </span><span id="minutes-left">5 min</span>
 </a>
 <button class="theme" id="theme" type="button" aria-label="Switch to light theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -44,14 +44,14 @@
   <main id="main">
 <section class="hero" aria-label="Today in one sentence">
   <div class="planet" id="sky" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
-  <canvas id="globe" aria-hidden="true" data-attacks="1"></canvas>
+  <canvas id="globe" aria-hidden="true" data-attacks="3"></canvas>
   <div class="wrap hero-text">
     <p class="hero-date">Wednesday 23 December 2026</p>
-    <h1>One software flaw was under attack.</h1>
-    <p class="hero-detail"></p>
+    <h1>Three software flaws were under attack.</h1>
+    <p class="hero-detail">They included ServiceNow and Cisco.</p>
     <div class="hero-start">
       <a class="button" href="#brief">Start reading</a>
-      <p class="hero-count"><strong>4 stories, 2 minutes</strong><br>
+      <p class="hero-count"><strong>19 stories, 5 minutes</strong><br>
 Everything reported that day</p>
     </div>
   </div>
@@ -62,9 +62,13 @@ Everything reported that day</p>
     <nav class="rail" aria-label="Sections">
       <div>
         <ol>
-          <li data-tone="alert"><a href="#fix-first">Fix first<span>1</span></a></li>
-          <li><a href="#big-stories">Big stories<span>2</span></a></li>
-          <li data-tone="research"><a href="#research-and-industry">Research and industry<span>1</span></a></li>
+          <li data-tone="alert"><a href="#fix-first">Fix first<span>3</span></a></li>
+          <li><a href="#big-stories">Big stories<span>5</span></a></li>
+          <li data-tone="breaches"><a href="#breaches">Breaches<span>2</span></a></li>
+          <li data-tone="attacks"><a href="#attacks-and-scams">Attacks and scams<span>3</span></a></li>
+          <li data-tone="flaws"><a href="#flaws-and-fixes">Flaws and fixes<span>2</span></a></li>
+          <li data-tone="law"><a href="#law-and-policy">Law and policy<span>2</span></a></li>
+          <li data-tone="research"><a href="#research-and-industry">Research and industry<span>2</span></a></li>
         </ol>
         <button id="notes-switch" type="button" hidden>Hide word notes</button>
       </div>
@@ -74,6 +78,30 @@ Everything reported that day</p>
         <header class="section-head">
           <h2 id="h-fix-first">Fix first</h2>
 <p>Flaws that are under attack, and critical ones to patch before they are.</p>        </header>
+        <article class="story full" id="s-8675ab30b62393dd" data-id="8675ab30b62393dd" data-tone="alert" data-words="61">
+  <div>
+<p class="kicker"><span>United States</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">ServiceNow warns of AI Platform <span class="nb">zero-day</span> exploited in attacks</a></h3>
+    <p class="summary">ServiceNow warned customers to patch a critical-severity <button class="term" type="button" aria-expanded="false" aria-controls="notes-8675ab30b62393dd" data-term="zero-day"><span class="nb">zero-day</span></button> vulnerability in its AI Platform that <button class="term" type="button" aria-expanded="false" aria-controls="notes-8675ab30b62393dd" data-term="threat actor">threat actors</button> have been exploiting in the wild.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using this now.</li>
+      <li data-kind="power">It lets an attacker run their own code, with no login needed.</li>
+      <li data-kind="score">Rated critical.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use ServiceNow products, install the latest update.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/" target="_blank" rel="noopener">SecurityWeek</a></span>
+      <time datetime="2026-12-23T09:34:17Z">23 December, 03:34 CST</time>
+<a href="../articles/8675ab30b62393dd.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-8675ab30b62393dd">Explain zero-day and threat actors</button>
+    </div>
+  </div>
+<div class="notes" id="notes-8675ab30b62393dd" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="zero-day"><dt>zero-day</dt><dd>A flaw attackers can use before its maker has a fix ready.</dd></div>
+    <div data-term="threat actor"><dt>threat actors</dt><dd>The person or group behind an attack.</dd></div>
+  </dl>
+</div>
+</article>
         <article class="story full" id="s-aa4c49813cf00838" data-id="aa4c49813cf00838" data-tone="alert" data-words="49">
   <div>
     <h3><a href="https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/" target="_blank" rel="noopener">Critical Trellix Vulnerabilities Linked to <span class="nb">Zero-Day</span> Attacks</a></h3>
@@ -91,7 +119,27 @@ Everything reported that day</p>
   </div>
 <div class="notes" id="notes-aa4c49813cf00838" role="note" aria-label="Words explained">
   <dl>
-    <div data-term="zero-day"><dt>Zero-Day</dt><dd>A flaw attackers can use before its maker has a fix ready.</dd></div>
+    <div data-term="zero-day" class="again"><dt>Zero-Day</dt><dd>A flaw attackers can use before its maker has a fix ready.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-cfafc629cdc6267c" data-id="cfafc629cdc6267c" data-tone="alert" data-words="46">
+  <div>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/" target="_blank" rel="noopener">InfraTrust warns of exploited network device flaws, AI-powered attacks</a></h3>
+    <p class="summary">Eclypsium&#39;s December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as <button class="term" type="button" aria-expanded="false" aria-controls="notes-cfafc629cdc6267c" data-term="threat actor">threat actors</button> increasingly use <button class="term" type="button" aria-expanded="false" aria-controls="notes-cfafc629cdc6267c" data-term="AI agent">AI agents</button> to exploit vulnerabilities.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using at least one of these now.</li>
+    </ul>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-23T15:00:10Z">23 December, 09:00 CST</time>
+<a href="../articles/cfafc629cdc6267c.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-cfafc629cdc6267c">Explain threat actors and AI agents</button>
+    </div>
+  </div>
+<div class="notes" id="notes-cfafc629cdc6267c" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="threat actor" class="again"><dt>threat actors</dt><dd>The person or group behind an attack.</dd></div>
+    <div data-term="AI agent"><dt>AI agents</dt><dd>An AI program that can take actions by itself, such as running commands.</dd></div>
   </dl>
 </div>
 </article>
@@ -100,9 +148,89 @@ Everything reported that day</p>
         <header class="section-head">
           <h2 id="h-big-stories">Big stories</h2>
 <p>The rest of the news, most important first.</p>        </header>
-        <article class="story full" id="s-5c68c6411a8cc632" data-id="5c68c6411a8cc632" data-tone="breaches" data-words="60">
+        <article class="story full" id="s-02b7b51af5687888" data-id="02b7b51af5687888" data-tone="breaches" data-words="49">
+  <div>
+<p class="kicker"><span class="topic">Data breach</span><span>Japan</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/" target="_blank" rel="noopener">Insurance giant Sompo warns of breach exposing <span class="nb">27.6 million</span> records</a></h3>
+    <p class="summary">Sompo Japan Insurance said a cybersecurity incident disclosed earlier this month may have exposed up to <span class="nb">27.57 million</span> customer data records.</p>
+    <ul class="why">
+      <li data-kind="people"><b>27.6 million</b> records affected.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If this includes you, be wary of calls and emails that mention it.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/" target="_blank" rel="noopener">SecurityWeek</a></span>
+      <time datetime="2026-12-23T11:49:58Z">23 December, 05:49 CST</time>
+<a href="../articles/02b7b51af5687888.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story full" id="s-f5746052c72ef42f" data-id="f5746052c72ef42f" data-tone="attacks" data-words="45">
+  <div>
+<p class="kicker"><span class="topic">Attack</span><span>France</span></p>
+    <h3><a href="https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm" target="_blank" rel="noopener">Hackers test bank accounts after cyberattack on French accounting software firm</a></h3>
+    <p class="summary">Cegid, a Lyon-based maker of accounting and payroll software that says it has 750,000 customers in 130 countries, said it was “investigating a security problem&#34; affecting two of its services.</p>
+    <ul class="why">
+      <li data-kind="people"><b>750,000</b> customers affected.</li>
+    </ul>
+    <div class="meta">
+      <span class="sources"><a href="https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm" target="_blank" rel="noopener">The Record</a></span>
+      <time datetime="2026-12-23T14:33:00Z">23 December, 08:33 CST</time>
+<a href="../articles/f5746052c72ef42f.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story full" id="s-c1f1c9d10eac201f" data-id="c1f1c9d10eac201f" data-tone="flaws" data-words="69">
+  <div>
+<p class="kicker"><span class="topic">Software flaw</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/grafana-patches-critical-sql.html" target="_blank" rel="noopener">Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code</a></h3>
+    <p class="summary">Grafana Labs has patched a critical vulnerability in Grafana, its monitoring and dashboard software, that could crash a server and &#34;could be used to execute <button class="term" type="button" aria-expanded="false" aria-controls="notes-c1f1c9d10eac201f" data-term="code execution">arbitrary code</button> as the Grafana process,&#34; the company said in an advisory yesterday.</p>
+    <ul class="why">
+      <li data-kind="power">It lets an attacker run their own code.</li>
+      <li data-kind="score">Rated critical.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use Grafana, install the latest update.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/grafana-patches-critical-sql.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-23T15:43:25Z">23 December, 09:43 CST</time>
+<a href="../articles/c1f1c9d10eac201f.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-c1f1c9d10eac201f">Explain arbitrary code</button>
+    </div>
+  </div>
+<div class="notes" id="notes-c1f1c9d10eac201f" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="code execution"><dt>arbitrary code</dt><dd>An attacker can make the machine run programs of their choosing.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-d0fb0e540b687861" data-id="d0fb0e540b687861" data-tone="breaches" data-words="54">
+  <div>
+<p class="kicker"><span class="topic">Data breach</span><span>United States</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/" target="_blank" rel="noopener">Financial services giant Voya discloses data breach affecting advisors</a></h3>
+    <p class="summary">American financial services company Voya Financial disclosed a data breach after attackers breached its online portals and stole the personal information of thousands of financial advisors.</p>
+    <ul class="why">
+      <li data-kind="data">Exposed: Social Security numbers.</li>
+    </ul>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://www.securityweek.com/voya-financial-discloses-data-breach-impacting-thousands/" target="_blank" rel="noopener">SecurityWeek</a></span>
+      <time datetime="2026-12-23T10:40:05Z">23 December, 04:40 CST</time>
+<a href="../articles/d0fb0e540b687861.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story full" id="s-e562c56b39d54435" data-id="e562c56b39d54435" data-tone="breaches" data-words="56">
   <div>
 <p class="kicker"><span class="topic">Data breach</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html" target="_blank" rel="noopener">Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach</a></h3>
+    <p class="summary">Credentials exposed in last week&#39;s breach of Redis&#39;s development systems have been used to gain unauthorized access, the company said yesterday. It has restricted the access it found, is still seeing attempts to use the exposed credentials, and has identified no additional affected customers.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-23T12:09:21Z">23 December, 06:09 CST</time>
+<a href="../articles/e562c56b39d54435.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
+      <section class="section" id="breaches" aria-labelledby="h-breaches" data-tone="breaches">
+        <header class="section-head">
+          <h2 id="h-breaches">Breaches</h2>
+        </header>
+        <article class="story short" id="s-5c68c6411a8cc632" data-id="5c68c6411a8cc632" data-tone="breaches" data-words="60">
+  <div>
     <h3><a href="https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html" target="_blank" rel="noopener">Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created</a></h3>
     <p class="summary">Attackers who gained access to customers&#39; Microsoft environments using credentials stolen from Ivanti&#39;s cloud service desk created their own secrets for other applications there and signed in with them, Microsoft said. That means replacing the stolen credentials alone can leave the attackers a way back in.</p>
     <div class="meta">
@@ -118,9 +246,105 @@ Everything reported that day</p>
   </dl>
 </div>
 </article>
-        <article class="story full" id="s-ca47468d3ebc2443" data-id="ca47468d3ebc2443" data-tone="law" data-words="46">
+        <article class="story short" id="s-13d8e67c1d6fd85c" data-id="13d8e67c1d6fd85c" data-tone="breaches" data-words="35">
   <div>
-<p class="kicker"><span class="topic">Law</span><span>Israel, Russia</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/" target="_blank" rel="noopener">Game marketplace itch.io discloses data breach affecting early users</a></h3>
+    <p class="summary">Indie game marketplace itch.io disclosed a data breach after hackers stole information on accounts registered before April 2015 and website source code from an older server.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-23T13:54:39Z">23 December, 07:54 CST</time>
+    </div>
+  </div>
+</article>
+      </section>
+      <section class="section" id="attacks-and-scams" aria-labelledby="h-attacks-and-scams" data-tone="attacks">
+        <header class="section-head">
+          <h2 id="h-attacks-and-scams">Attacks and scams</h2>
+        </header>
+        <article class="story short" id="s-aac5e28c2a0f4afa" data-id="aac5e28c2a0f4afa" data-tone="attacks" data-words="62">
+  <div>
+<p class="kicker"><span>United Arab Emirates, Turkey</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html" target="_blank" rel="noopener">Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets</a></h3>
+    <p class="summary">A cluster of nine news sites in the U.A.E., Turkey, Argentina, Venezuela, Nigeria, and Georgia has been observed serving the Coruna and DarkSword exploit chains. This includes the website of Khaleej Times (&#34;khaleejtimes[.]com&#34;), one of the Gulf&#39;s largest English-language newspapers and digital news outlets.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-23T11:41:17Z">23 December, 05:41 CST</time>
+<a href="../articles/aac5e28c2a0f4afa.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story short" id="s-b09a4671af987903" data-id="b09a4671af987903" data-tone="attacks" data-words="60">
+  <div>
+<p class="kicker"><span>Russia</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html" target="_blank" rel="noopener">Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware</a></h3>
+    <p class="summary">Cybersecurity researchers have disclosed details of a campaign in which a Russian-language operator used an artificial intelligence (AI)-powered penetration testing tool to compromise five gaming and software download websites and replace legitimate downloads with malware that grants the attacker remote access to infected computers.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-23T15:29:06Z">23 December, 09:29 CST</time>
+<a href="../articles/b09a4671af987903.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story short" id="s-f657538ed20ac93c" data-id="f657538ed20ac93c" data-tone="attacks" data-words="27">
+  <div>
+<p class="kicker"><span>United States</span></p>
+    <h3><a href="https://www.securityweek.com/ai-assisted-campaign-targets-aerospace-and-defense-firms-in-us-europe/" target="_blank" rel="noopener">AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe</a></h3>
+    <p class="summary">The attackers targeted more than 130 organizations, including component suppliers, weapons manufacturers, and policy institutions.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.securityweek.com/ai-assisted-campaign-targets-aerospace-and-defense-firms-in-us-europe/" target="_blank" rel="noopener">SecurityWeek</a></span>
+      <time datetime="2026-12-23T13:49:52Z">23 December, 07:49 CST</time>
+    </div>
+  </div>
+</article>
+      </section>
+      <section class="section" id="flaws-and-fixes" aria-labelledby="h-flaws-and-fixes" data-tone="flaws">
+        <header class="section-head">
+          <h2 id="h-flaws-and-fixes">Flaws and fixes</h2>
+        </header>
+        <article class="story short" id="s-aeb54caab5dbee83" data-id="aeb54caab5dbee83" data-tone="flaws" data-words="74">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html" target="_blank" rel="noopener">548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability</a></h3>
+    <p class="summary">The Linux <button class="term" type="button" aria-expanded="false" aria-controls="notes-aeb54caab5dbee83" data-term="kernel">kernel</button> project announced 548 <button class="term" type="button" aria-expanded="false" aria-controls="notes-aeb54caab5dbee83" data-term="CVE">CVEs</button> in a single day yesterday, 71% more than in the previous two weeks combined. Among them is a 14-year-old flaw in the TUN network driver that allows an unprivileged local user to read kernel memory on systems that allow that user to create the namespaces and virtual network devices the attack…</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-23T12:16:48Z">23 December, 06:16 CST</time>
+<a href="../articles/aeb54caab5dbee83.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-aeb54caab5dbee83">Explain kernel and CVEs</button>
+    </div>
+  </div>
+<div class="notes" id="notes-aeb54caab5dbee83" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="kernel"><dt>kernel</dt><dd>The core of an operating system, with full control of the machine.</dd></div>
+    <div data-term="CVE"><dt>CVEs</dt><dd>A public ID number for one specific flaw, so everyone can refer to the same thing.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story short" id="s-3f2f91ff3485ae14" data-id="3f2f91ff3485ae14" data-tone="flaws" data-words="42">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html" target="_blank" rel="noopener">DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers</a></h3>
+    <p class="summary">A flaw in DNSSEC validation allowed three widely used DNS resolvers, BIND, Knot Resolver, and PowerDNS Recursor, to return forged addresses for nonexistent names and mark the answers as authenticated.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-23T12:56:04Z">23 December, 06:56 CST</time>
+<a href="../articles/3f2f91ff3485ae14.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
+      <section class="section" id="law-and-policy" aria-labelledby="h-law-and-policy" data-tone="law">
+        <header class="section-head">
+          <h2 id="h-law-and-policy">Law and policy</h2>
+        </header>
+        <article class="story short" id="s-fc0ae14e31dfc41b" data-id="fc0ae14e31dfc41b" data-tone="law" data-words="47">
+  <div>
+<p class="kicker"><span>United States, Japan</span></p>
+    <h3><a href="https://therecord.media/alleged-scam-compound-boss-su-yuanmiao-extradited-to-us" target="_blank" rel="noopener">Suspected scam compound boss extradited to US from Japan</a></h3>
+    <p class="summary">Chinese national Su Yuanmiao appeared in a U.S. federal court on Tuesday — the first time a suspected leader of the scamming industry in Southeast Asia has been brought to the U.S. to face charges.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://therecord.media/alleged-scam-compound-boss-su-yuanmiao-extradited-to-us" target="_blank" rel="noopener">The Record</a></span>
+      <time datetime="2026-12-23T15:20:00Z">23 December, 09:20 CST</time>
+    </div>
+  </div>
+</article>
+        <article class="story short" id="s-ca47468d3ebc2443" data-id="ca47468d3ebc2443" data-tone="law" data-words="46">
+  <div>
+<p class="kicker"><span>Israel, Russia</span></p>
     <h3><a href="https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/" target="_blank" rel="noopener">Man pleads guilty to laundering crypto stolen in $<span class="nb">190 million</span> heist</a></h3>
     <p class="summary">A dual Israeli-Russian citizen has pleaded guilty to laundering nearly $<span class="nb">3 million</span> he stole in August 2022 in the Nomad Bridge cryptocurrency heist, one of the largest hacks in DeFi (decentralized finance) history.</p>
     <div class="meta">
@@ -134,6 +358,16 @@ Everything reported that day</p>
         <header class="section-head">
           <h2 id="h-research-and-industry">Research and industry</h2>
         </header>
+        <article class="story short" id="s-cea1c07d5ba210dc" data-id="cea1c07d5ba210dc" data-tone="research" data-words="64">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html" target="_blank" rel="noopener">Scylla Attacker Got Back In Using Stolen Credentials ScyllaDB Had Already Deleted From Jenkins</a></h3>
+    <p class="summary">The attacker who broke into Scylla Cloud last week got back in on Saturday, using stolen credentials that ScyllaDB had already deleted from its Jenkins build server, according to NebuSec, the incident response firm the database company hired to investigate. The services that had issued those credentials still accepted them.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-23T10:00:46Z">23 December, 04:00 CST</time>
+<a href="../articles/cea1c07d5ba210dc.html">Details</a>    </div>
+  </div>
+</article>
         <article class="story short" id="s-674990aa41943106" data-id="674990aa41943106" data-tone="research" data-words="51">
   <div>
     <h3><a href="https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html" target="_blank" rel="noopener">WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats</a></h3>
@@ -173,7 +407,7 @@ Everything reported that day</p>
     </div>
   </footer>
   <script src="../assets/app.js?v=c6dc9859" defer></script>
-<script id="globe-places" type="application/json">[{"alert": false, "at": [31.4, 35.0], "count": 1, "name": "Israel", "story": "s-ca47468d3ebc2443", "title": "Man pleads guilty to laundering crypto stolen in $190 million heist", "tone": "law"}, {"alert": false, "at": [58.0, 60.0], "count": 1, "name": "Russia", "story": "s-ca47468d3ebc2443", "title": "Man pleads guilty to laundering crypto stolen in $190 million heist", "tone": "law"}]</script>
+<script id="globe-places" type="application/json">[{"alert": true, "at": [39.5, -98.0], "count": 4, "name": "United States", "story": "s-8675ab30b62393dd", "title": "ServiceNow warns of AI Platform zero-day exploited in attacks", "tone": "alert"}, {"alert": false, "at": [36.5, 138.0], "count": 2, "name": "Japan", "story": "s-02b7b51af5687888", "title": "Insurance giant Sompo warns of breach exposing 27.6 million records", "tone": "breaches"}, {"alert": false, "at": [58.0, 60.0], "count": 2, "name": "Russia", "story": "s-b09a4671af987903", "title": "Attacker Uses AI to Hijack Five Gaming and Software Download Sites to Spread Windows Malware", "tone": "attacks"}, {"alert": false, "at": [-35.0, -65.0], "count": 1, "name": "Argentina", "story": "s-aac5e28c2a0f4afa", "title": "Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets", "tone": "attacks"}, {"alert": false, "at": [35.0, 103.0], "count": 1, "name": "China", "story": "s-fc0ae14e31dfc41b", "title": "Suspected scam compound boss extradited to US from Japan", "tone": "law"}, {"alert": false, "at": [46.6, 2.4], "count": 1, "name": "France", "story": "s-f5746052c72ef42f", "title": "Hackers test bank accounts after cyberattack on French accounting software firm", "tone": "attacks"}, {"alert": false, "at": [31.4, 35.0], "count": 1, "name": "Israel", "story": "s-ca47468d3ebc2443", "title": "Man pleads guilty to laundering crypto stolen in $190 million heist", "tone": "law"}, {"alert": false, "at": [39.0, 35.2], "count": 1, "name": "Turkey", "story": "s-aac5e28c2a0f4afa", "title": "Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets", "tone": "attacks"}, {"alert": false, "at": [24.0, 54.0], "count": 1, "name": "United Arab Emirates", "story": "s-aac5e28c2a0f4afa", "title": "Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets", "tone": "attacks"}, {"alert": false, "at": [7.0, -66.0], "count": 1, "name": "Venezuela", "story": "s-aac5e28c2a0f4afa", "title": "Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets", "tone": "attacks"}]</script>
 <script src="../assets/globe.js?v=305430d6" defer></script>
 </body>
 </html>

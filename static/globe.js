@@ -221,7 +221,7 @@
       if (chosen) {
         label.querySelector("b").textContent = chosen.name;
         label.querySelector("span").textContent = chosen.title;
-        label.href = "#" + chosen.story;
+        label.hash = chosen.story;
         label.dataset.tone = chosen.tone;
         labelWidth = label.offsetWidth; labelHeight = label.offsetHeight;
       }

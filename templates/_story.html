@@ -9,6 +9,13 @@
 <time datetime="{{ story.when|iso }}">{{ story.when|date_time }}</time>
 {%- endmacro %}
 
+{# What kind of news it is, and where it happened. The kind is only named in mixed lists. -#}
+{% macro kicker(story, named) -%}
+{% if named or story.places %}
+<p class="kicker">{% if named %}<span class="topic">{{ story|kind }}</span>{% endif %}{% if story.places %}<span>{{ story|where }}</span>{% endif %}</p>
+{% endif %}
+{%- endmacro %}
+
 {% macro notes(story, explained) -%}
 {% if story.terms %}
 <div class="notes" id="notes-{{ story.id }}" role="note" aria-label="Words explained">
@@ -22,9 +29,10 @@
 {% endif %}
 {%- endmacro %}
 
-{% macro story_block(story, style, root, explained) -%}
-<article class="story {{ style }}" id="s-{{ story.id }}" data-id="{{ story.id }}" data-words="{{ story|word_count(style) }}">
+{% macro story_block(story, style, root, explained, advised, named=False) -%}
+<article class="story {{ style }}" id="s-{{ story.id }}" data-id="{{ story.id }}" data-tone="{{ story|tone }}" data-words="{{ story|word_count(style) }}">
   <div>
+    {% if style != "line" %}{{ kicker(story, named) }}{% endif %}
     <h3><a href="{{ story.link }}" target="_blank" rel="noopener">{{ story.title|headline }}</a></h3>
     {% if style != "line" and story.summary %}
     <p class="summary">{{ story.summary|explain(story.terms[:3], story.id) }}</p>
@@ -32,12 +40,13 @@
     {% if style == "full" and story.why %}
     <ul class="why">
       {% for fact in story.why %}
-      <li data-kind="{{ fact.kind }}">{{ fact.text }}</li>
+      <li data-kind="{{ fact.kind }}">{{ fact.text|figures }}</li>
       {% endfor %}
     </ul>
     {% endif %}
-    {% if style == "full" and story.todo %}
+    {% if style == "full" and story.todo and story.todo not in advised %}{# the same advice is given once #}
     <p class="todo"><strong>What to do</strong>{{ story.todo }}</p>
+    {% set _ = advised.append(story.todo) %}
     {% endif %}
     <div class="meta">
       {{ sources(story) }}

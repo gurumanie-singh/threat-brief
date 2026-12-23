@@ -14,19 +14,50 @@
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* private window */ }
   }
 
-  /* ── Header and theme ─────────────────────────── */
+  /* ── Dark and light ───────────────────────────────
+     Works like the switch on gurumanie-singh.github.io: the new theme fills the page
+     as a circle growing out of the button. Browsers without view transitions, and
+     readers who prefer less motion, get a plain change. */
 
-  var header = byId("site-header");
+  var themeButton = byId("theme");
   var themeColor = document.querySelector('meta[name="theme-color"]');
-  function paintTheme() { themeColor.content = root.dataset.theme === "day" ? "#f2f5f9" : "#000000"; }
-  paintTheme();
-  byId("theme").addEventListener("click", function () {
-    var next = root.dataset.theme === "day" ? "night" : "day";
-    root.dataset.theme = next;
-    try { localStorage.setItem("tb-theme", next); } catch (e) { /* private window */ }
-    paintTheme();
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var deviceIsLight = window.matchMedia("(prefers-color-scheme: light)");
+
+  function showTheme() {
+    var light = root.dataset.theme === "light";
+    themeColor.content = light ? "#f2f5f9" : "#000000";
+    themeButton.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+  }
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+    showTheme();
     window.dispatchEvent(new Event("themechange"));
+  }
+  function flip() {
+    var next = root.dataset.theme === "light" ? "dark" : "light";
+    setTheme(next);
+    try { localStorage.setItem("theme", next); } catch (e) { /* private window */ }
+  }
+  var reveal = null;
+  themeButton.addEventListener("click", function () {
+    if (!document.startViewTransition || calm.matches) { flip(); return; }
+    var box = themeButton.getBoundingClientRect();
+    var x = box.left + box.width / 2, y = box.top + box.height / 2;
+    root.style.setProperty("--reveal-x", x + "px");
+    root.style.setProperty("--reveal-y", y + "px");
+    root.style.setProperty("--reveal-r", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + "px");
+    root.classList.add("theme-reveal");
+    var mine = reveal = document.startViewTransition(flip);
+    mine.ready.catch(function () { /* skipped by a second tap or a hidden tab */ });
+    mine.finished.finally(function () { if (reveal === mine) root.classList.remove("theme-reveal"); });
   });
+  // Until the reader chooses, follow the device.
+  deviceIsLight.addEventListener("change", function () {
+    try { if (localStorage.getItem("theme")) return; } catch (e) { /* storage is blocked */ }
+    setTheme(deviceIsLight.matches ? "light" : "dark");
+  });
+  showTheme();
 
   /* ── Times, in the reader's own zone ──────────── */
 
@@ -111,6 +142,7 @@
 
   /* ── Scroll: header, progress and sections ────── */
 
+  var header = byId("site-header");
   var stories = all(".story[data-words]");
   var marker = byId("marker");
   var rail = all(".rail a").map(function (link) {
@@ -146,17 +178,29 @@
       "A" + bulge.toFixed(2) + " " + r + " 0 0 " + (part < 0.5 ? 0 : 1) + " " + c + " " + (c - r) + "Z";
   }
 
+  // Where everything is on the page. Scrolling only compares numbers, so it never waits for layout.
+  var spots = [];
+  function measure() {
+    var offset = window.scrollY;
+    function spot(el) { var box = el.getBoundingClientRect(); return { top: box.top + offset, bottom: box.bottom + offset }; }
+    spots = stories.map(function (story) {
+      var at = spot(story);
+      at.id = story.dataset.id; at.words = Number(story.dataset.words);
+      return at;
+    });
+    rail.forEach(function (item) { if (item.section) item.at = spot(item.section); });
+  }
+
   function onScroll() {
     header.classList.toggle("solid", window.scrollY > 24);
     if (!marker) return;
-    var line = window.innerHeight * 0.55, read = 0, changed = false;
-    stories.forEach(function (story) {
-      var box = story.getBoundingClientRect(), words = Number(story.dataset.words);
-      if (box.bottom <= line) {
-        read += words;
-        if (!seen[story.dataset.id]) { seen[story.dataset.id] = Date.now(); changed = true; }
-      } else if (box.top < line) {
-        read += words * ((line - box.top) / box.height);
+    var line = window.scrollY + window.innerHeight * 0.55, read = 0, changed = false;
+    spots.forEach(function (at) {
+      if (at.bottom <= line) {
+        read += at.words;
+        if (!seen[at.id]) { seen[at.id] = Date.now(); changed = true; }
+      } else if (at.top < line) {
+        read += at.words * ((line - at.top) / (at.bottom - at.top));
       }
     });
     var part = total ? read / total : 0, step = Math.round(part * 100);
@@ -168,11 +212,11 @@
       marker.classList.toggle("done", left === 0);
     }
     rail.forEach(function (item, index) {
-      if (!item.section) return;
-      var box = item.section.getBoundingClientRect(), next = rail[index + 1];
-      var here = box.top < line && (!next || !next.section || next.section.getBoundingClientRect().top >= line);
-      item.link.classList.toggle("here", here && box.bottom > 100);
-      item.link.classList.toggle("past", !here && box.bottom <= line);
+      if (!item.at) return;
+      var next = rail[index + 1];
+      var here = item.at.top < line && (!next || !next.at || next.at.top >= line);
+      item.link.classList.toggle("here", here && item.at.bottom > window.scrollY + 100);
+      item.link.classList.toggle("past", !here && item.at.bottom <= line);
     });
     if (changed) {
       clearTimeout(saveTimer);
@@ -191,8 +235,14 @@
     requestAnimationFrame(function () { waiting = false; onScroll(); });
   }
   window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule);
+  measure();
   onScroll();
+  // Anything that moves the stories (a new width, a font arriving, a definition opening) is measured again.
+  var brief = byId("brief");
+  if (brief && window.ResizeObserver) {
+    new ResizeObserver(function () { measure(); schedule(); }).observe(brief);
+  }
+  window.addEventListener("resize", function () { measure(); schedule(); });
 
   var end = byId("end");
   if (end && window.IntersectionObserver) {
@@ -206,13 +256,18 @@
   var query = byId("q");
   if (query) {
     var topic = byId("topic"), attacked = byId("attacked"), result = byId("result"), nothing = byId("nothing");
-    var days = all(".day").map(function (day) {
-      return { el: day, entries: all(".entry", day).map(function (entry) {
-        return { el: entry, topic: entry.dataset.topic, attacked: "attacked" in entry.dataset,
-          text: (entry.textContent + " " + entry.dataset.find).toLowerCase() };
-      }) };
-    });
+    // Read from the page the first time somebody searches, not while the page is still arriving.
+    var days = null;
+    var readDays = function () {
+      return all(".day").map(function (day) {
+        return { el: day, entries: all(".entry", day).map(function (entry) {
+          return { el: entry, topic: entry.dataset.topic, attacked: "attacked" in entry.dataset,
+            text: (entry.textContent + " " + entry.dataset.find).toLowerCase() };
+        }) };
+      });
+    };
     var filter = function () {
+      days = days || readDays();
       var words = query.value.toLowerCase().split(/\s+/).filter(Boolean), count = 0;
       var hot = attacked.getAttribute("aria-pressed") === "true";
       days.forEach(function (day) {
@@ -245,6 +300,6 @@
       filter();
     });
     byId("tools").addEventListener("submit", function (event) { event.preventDefault(); query.blur(); });
-    filter();
+    if (location.search) filter();
   }
 })();

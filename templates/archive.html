@@ -31,7 +31,7 @@
         {% for story in day.stories %}
         <li class="entry" data-topic="{{ story.topic }}"{% if story.attacked == "yes" %} data-attacked{% endif %} data-find="{{ story|search_text }}">
           <a href="{{ root + 'articles/' + story.id + '.html' if story.has_page else story.link }}"{% if not story.has_page %} target="_blank" rel="noopener"{% endif %}>{{ story.title|headline }}</a>
-          <p>{% if story.attacked == "yes" %}<span class="hot">Under attack</span> {% endif %}{% if story.cvss %}<span>Severity {{ "%g"|format(story.cvss) }}</span> {% elif story.severity == "critical" %}<span>Rated critical</span> {% endif %}<span>{{ story.sources|map(attribute="name")|list|sentence }}</span></p>
+          <p><span class="topic" data-tone="{{ tones[story.topic] }}">{{ story|kind }}</span> {% if story.attacked == "yes" %}<span class="hot">Under attack</span> {% endif %}{% if story.cvss %}<span>Severity {{ "%g"|format(story.cvss) }}</span> {% elif story.severity == "critical" %}<span>Rated critical</span> {% endif %}<span>{{ story.sources|map(attribute="name")|list|sentence }}</span></p>
         </li>
         {% endfor %}
       </ul>

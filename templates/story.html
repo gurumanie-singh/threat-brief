@@ -1,18 +1,19 @@
 {% extends "base.html" %}
-{% from "_story.html" import sources, when %}
+{% from "_story.html" import kicker, sources, when %}
 {% block title %}{{ story.title }} | {{ site.title }}{% endblock %}
 {% block description %}{{ story.summary or story.title }}{% endblock %}
 
 {% block content %}
-<article class="page wrap"{% if story.attacked == "yes" %} data-attacked{% endif %}>
+<article class="page wrap" data-tone="{{ story|tone }}">
   <div class="column">
     <a class="back" href="{{ root }}daily/{{ story.day }}.html">Everything from {{ story.day|human_date(year=False) }}</a>
+    {{ kicker(story, True) }}
     <h1>{{ story.title|headline }}</h1>
     <div class="meta">{{ sources(story) }} {{ when(story) }}</div>
     {% if story.summary %}<p class="lead">{{ story.summary }}</p>{% endif %}
     {% if story.why %}
     <ul class="why">
-      {% for fact in story.why %}<li data-kind="{{ fact.kind }}">{{ fact.text }}</li>
+      {% for fact in story.why %}<li data-kind="{{ fact.kind }}">{{ fact.text|figures }}</li>
       {% endfor %}
     </ul>
     {% endif %}

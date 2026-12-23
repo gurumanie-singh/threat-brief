@@ -385,11 +385,17 @@ class Brief:
         ]
 
 
+def place_names(story: dict[str, Any]) -> list[str]:
+    """Where it happened: the two places that matter most to the story."""
+    return [places()[code]["name"] for code in story["places"][:2]]
+
+
 def count_words(story: dict[str, Any], style: str) -> int:
     """Words a reader sees for a story in the given style."""
     text = [story["title"]]
     if style != "line":
         text.append(story["summary"])
+        text.extend(place_names(story))
     if style == "full":
         text.extend(fact["text"] for fact in story["why"])
         text.append(story["todo"])
@@ -534,7 +540,7 @@ def build_brief(
     for title, topics in GROUPS:
         members = [s for s in kept if s["topic"] in topics]
         if members or (title == "Flaws and fixes" and brief.equipment):
-            brief.groups.append({"title": title, "stories": members})
+            brief.groups.append({"title": title, "topics": topics, "stories": members})
 
     brief.section_minutes = {name: max(1, round(words / WORDS_PER_MINUTE)) for name, words in spent.items() if words}
     brief.minutes = max(1, math.ceil(sum(spent.values()) / WORDS_PER_MINUTE))

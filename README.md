@@ -10,6 +10,7 @@ Threat Brief collects stories from security news sites and government agencies, 
 
 - **One sentence for the day**, then the stories in order of urgency.
 - **Fix first**: flaws that attackers are using, with what to do about each one.
+- **One colour for each kind of news**, on its section, its label and its light on the globe. Red is kept for flaws under attack. A label always says the same thing in words.
 - **Plain facts under each story**, such as "Attackers are using this now" or "26.5 million users affected".
 - **Definitions beside the words they explain**, from [`reference/glossary.yaml`](reference/glossary.yaml).
 - **A clear end.** The brief is built to fit in ten minutes, and it tells you when you are caught up.
@@ -96,7 +97,7 @@ python -m pytest                         # run the tests
 ## Set up your own copy
 
 1. Fork the repository.
-2. In `feeds.yaml`, set `timezone` and `site_base_url`.
+2. In `feeds.yaml`, set `timezone` and `site_base_url`. An address of your own, such as `https://news.example.com`, also tells GitHub Pages to use it. Then add a `CNAME` record for `news` that points to `<your-username>.github.io` where you manage the domain.
 3. Under **Settings > Pages**, deploy from the `main` branch and the `/docs` folder.
 4. Under **Actions**, enable workflows, then run **Update site** once.
 

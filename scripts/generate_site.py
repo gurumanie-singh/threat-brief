@@ -18,13 +18,14 @@ import sys
 from datetime import datetime, timedelta, tzinfo
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 from jinja2 import Environment, FileSystemLoader
 from markupsafe import Markup, escape
 
 from scripts import vulns
 from scripts.brief import (
-    WORDS_PER_MINUTE, Brief, build_brief, count_words, group_coverage, merge_reports, names_in_the_news, relate,
+    WORDS_PER_MINUTE, Brief, build_brief, count_words, group_coverage, merge_reports, names_in_the_news, place_names, relate,
 )
 from scripts.config import DATA_DIR, DOCS_DIR, ROOT_DIR, TEMPLATES_DIR, VULNS_FILE, get_settings, load_feeds_config
 from scripts.enrich import describe, glossary, readable_date, term_pattern
@@ -112,6 +113,28 @@ def headline(text: str) -> Markup:
     return Markup("").join(pieces + [escape(text[position:])])
 
 
+_FIGURE = re.compile(r"(?<!out of )(?<![\w.-])\d[\d,]*(?:\.\d+)?(?: (?:million|billion))?(?![\w-])")
+
+
+def figures(text: str) -> Markup:
+    """Escape a fact and lift out its key number: "26.5 million users affected"."""
+    pieces, position = [], 0
+    for match in _FIGURE.finditer(text):
+        pieces += [escape(text[position:match.start()]), Markup("<b>{}</b>").format(match.group(0))]
+        position = match.end()
+    return Markup("").join(pieces + [escape(text[position:])])
+
+
+# Every kind of news has one colour, named here and defined in style.css.
+TONES = {"flaws": "flaws", "breaches": "breaches", "attacks": "attacks", "scams": "attacks", "law": "law", "research": "research"}
+KINDS = {"flaws": "Software flaw", "breaches": "Data breach", "attacks": "Attack", "scams": "Scam", "law": "Law", "research": "Research"}
+
+
+def tone_of(story: dict[str, Any]) -> str:
+    """The colour of a story. Red is kept for flaws that attackers use, or may be using."""
+    return "alert" if story["topic"] == "flaws" and story["attacked"] else TONES[story["topic"]]
+
+
 def as_used(term: str, story: dict[str, Any]) -> str:
     """The term as this story writes it, so a note matches the words it explains."""
     match = term_pattern(term).search(story["summary"]) or term_pattern(term).search(story["title"])
@@ -159,7 +182,8 @@ def _environment(site: dict[str, Any], zone: tzinfo) -> Environment:
     env.filters.update(
         explain=explain, headline=headline, as_used=as_used, sentence=sentence_list, human_date=human_date, date_time=date_time,
         iso=utc_string, readable=readable_date, word_count=count_words, affected=_affected,
-        search_text=_search_text, weekday_name=lambda day: f"{datetime.strptime(day, '%Y-%m-%d'):%A}",
+        figures=figures, tone=tone_of, kind=lambda story: KINDS[story["topic"]],
+        where=lambda story: ", ".join(place_names(story)), search_text=_search_text, weekday_name=lambda day: f"{datetime.strptime(day, '%Y-%m-%d'):%A}",
     )
     return env
 
@@ -175,11 +199,14 @@ def _sections(brief: Brief) -> list[dict[str, Any]]:
     sections = []
     if brief.urgent:
         stories = [dict(s, style="full") for s in brief.urgent] + brief.urgent_more
-        sections.append({"title": "Fix first", "stories": stories})
+        sections.append({"title": "Fix first", "tone": "alert", "stories": stories})
     if brief.main:
         sections.append({"title": "Big stories", "stories": [dict(s, style="full") for s in brief.main]})
     for group in brief.groups:
-        sections.append(dict(group, equipment=brief.equipment if group["title"] == "Flaws and fixes" else None))
+        sections.append(dict(
+            group, tone=TONES[group["topics"][0]],
+            equipment=brief.equipment if group["title"] == "Flaws and fixes" else None,
+        ))
     for section in sections:
         section["key"] = _key(section["title"])
         section["note"] = SECTION_NOTES.get(section["key"], "")
@@ -193,10 +220,10 @@ def _globe_places(brief: Brief) -> list[dict[str, Any]]:
     lights = []
     for place in brief.places:
         stories = [by_id[story_id] for story_id in place["stories"]]
-        lead = max(stories, key=lambda s: s["points"])
+        lead = max(stories, key=lambda s: (s["attacked"] == "yes", s["points"]))
         lights.append({
             "name": place["name"], "at": place["at"], "count": len(stories), "title": lead["title"],
-            "story": f"s-{lead['id']}", "alert": any(s["attacked"] == "yes" for s in stories),
+            "story": f"s-{lead['id']}", "tone": tone_of(lead), "alert": lead["attacked"] == "yes",
         })
     return lights
 
@@ -239,6 +266,16 @@ def _copy_assets(site: dict[str, Any], docs: Path) -> None:
     (docs / "manifest.webmanifest").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
 
 
+def _claim_domain(base_url: str, docs: Path) -> None:
+    """GitHub Pages serves the site at its own domain when docs/CNAME names it.
+
+    A file that is already there stays, because GitHub writes one when the domain is set by hand.
+    """
+    host = urlsplit(base_url).hostname or ""
+    if host and not host.endswith(".github.io"):
+        (docs / "CNAME").write_text(host + "\n", encoding="utf-8")
+
+
 def _remove_stale(folder: Path, keep: set[str]) -> int:
     stale = [page for page in folder.glob("*.html") if page.name not in keep]
     for page in stale:
@@ -259,6 +296,7 @@ def generate_site(now: datetime | None = None, docs: Path = DOCS_DIR) -> Brief:
     stories, groups = load_stories(config, zone)
     docs.mkdir(parents=True, exist_ok=True)
     _copy_assets(site, docs)
+    _claim_domain(site["base_url"], docs)
 
     news = [s for s in stories if s["kind"] == "news"]
     today = day_of(now, zone)
@@ -307,7 +345,7 @@ def generate_site(now: datetime | None = None, docs: Path = DOCS_DIR) -> Brief:
         (s for s in news if s["day"] == day), key=lambda s: (-s["points"], -s["when"].timestamp())
     )} for day in days]
     changed += _write(docs / "archive" / "index.html", env.get_template("archive.html").render(
-        root="../", path="archive/index.html", here="archive", days=listing, topics=list(TOPICS.items()),
+        root="../", path="archive/index.html", here="archive", days=listing, topics=list(TOPICS.items()), tones=TONES,
         total=sum(len(d["stories"]) for d in listing), retention=settings["max_retention_days"],
     ))
     # GitHub serves 404.html at any depth, so its links must be absolute.

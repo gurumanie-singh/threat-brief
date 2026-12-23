@@ -102,15 +102,6 @@ _NO_FIX = re.compile(
     re.I,
 )
 _FIX = re.compile(
-    r"\bunpatched\b(?! (?:systems?|servers?|devices?|instances?|installations?|machines?|versions?))|"
-    r"\bno (?:official |security |available )*(?:patch|fix|update)(?:es)?\b(?! (?:tuesday|management))|"
-    r"(?:without|lacks?|awaiting|ahead of) (?:a |an |any )?(?:official )?(?:patch(?:es)?|fix(?:es)?)\b|"
-    r"(?:remains?|still|is|are) unpatched|"
-    r"(?:has|have) (?:not|yet to) (?:been )?(?:patch|fix|release|issue)\w*|"
-    r"(?:won't|will not) (?:be )?(?:patch|fix)\w*",
-    re.I,
-)
-_FIX = re.compile(
     r"\b(?:patch(?:es|ed)?|fix(?:es|ed)?|updates?)\b(?=[^.]{0,80}\b(?:flaws?|bugs?|vulnerabilit|zero[- ]day|issues?|releas|availab))|"
     r"\b(?:releas|issu|ship|push|roll)\w+[^.]{0,60}\b(?:patch(?:es)?|fix(?:es)?|security updates?|updates?|hotfix(?:es)?)\b|"
     r"\b(?:newly|recently|now|since)[- ]patched\b|"
@@ -177,7 +168,7 @@ _PEOPLE = (
 )
 _SCALE = re.compile(
     r"(?P<hedge>up to|more than|over|at least|nearly|about|around|roughly|almost|some|an estimated)?\s*"
-    r"(?P<number>\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(?P<plus>\+)?\s*(?P<unit>million|billion|thousand|[MBK]\b)?(?P<plus2>\+)?\s+"
+    r"(?<!\d)(?P<number>\d{1,3}(?:,\d{3}){1,4}|\d{1,12}(?:\.\d{1,3})?)\s*(?P<plus>\+)?\s*(?P<unit>million|billion|thousand|[MBK]\b)?(?P<plus2>\+)?\s+"
     rf"(?:(?!(?:of|and|or|to|by)\b)[\w\-’']+\s+){{0,2}}?(?P<who>{_PEOPLE})\b",
     re.I,
 )

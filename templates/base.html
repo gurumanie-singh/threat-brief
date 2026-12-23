@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {# The news comes from other people's feeds. Text is escaped, and this makes sure
      that nothing inside it could run or load even if a mistake let it through. -#}
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="{{ policy|safe }}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>{% block title %}{{ site.title }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
   <meta name="theme-color" content="#000000">
@@ -50,7 +51,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <p>{{ site.title }} gathers stories from {{ site.sources|sentence }}. A program chooses, groups and explains them, so read the original before you act on it.</p>
-      <p>Severity scores and attack reports come from the CVE Program and CISA. <a href="https://github.com/gurumanie-singh/threat-brief">Source code</a></p>
+      <p>Severity scores and attack reports come from the CVE Program and CISA. <a href="{{ repository }}">Source code</a></p>
     </div>
   </footer>
   <script src="{{ root }}{{ asset('app.js') }}" defer></script>

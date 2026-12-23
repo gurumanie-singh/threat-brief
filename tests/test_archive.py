@@ -47,9 +47,10 @@ def test_a_full_day_drops_the_least_important_story_not_the_oldest():
         record("Who knew DNA could secure data storage", hours_ago=1),
         record("A funding round", hours_ago=2),
         record("F5 warns of an actively exploited BIG-IP flaw", hours_ago=10),
+        record("Two flaws in a printer", hours_ago=3, source="CISA"),
     ]}
     kept = apply_daily_limit(day, 2, lambda r: "exploited" in r["title"])["2026-12-22"]
-    assert any("F5" in r["title"] for r in kept)
+    assert len(kept) == 2 and any("F5" in r["title"] for r in kept)
 
 
 def test_the_same_page_is_stored_once_and_keeps_its_address():
@@ -74,7 +75,7 @@ def test_import_folder_is_merged_once_and_expired_stories_go(workspace):
         record("Restored story", hours_ago=48), record("Ancient story", hours_ago=24 * 45),
     ])
     process(incoming=[record("Fresh story")], now=NOW)
-    titles = {r["title"] for r in process_articles.load_records()}
+    titles = {r["title"] for r in process_articles.load_records(["bleepingcomputer.com"])}
     assert titles == {"Restored story", "Fresh story"}
     assert not list(process_articles.IMPORT_DIR.glob("*.json"))
     before = {f: f.stat().st_mtime_ns for f in process_articles.DAYS_DIR.glob("*.json")}

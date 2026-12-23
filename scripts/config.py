@@ -5,8 +5,11 @@ from __future__ import annotations
 import os
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import yaml
+
+from scripts.safety import on_site
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 FEEDS_FILE = ROOT_DIR / "feeds.yaml"
@@ -41,7 +44,22 @@ def load_feeds_config() -> dict[str, Any]:
     for feed in feeds:
         if not feed.get("url") or not feed.get("name"):
             raise ValueError(f"Each feed needs a 'name' and a 'url': {feed}")
+        if not on_site(feed["url"], [host_of(feed)]):
+            raise ValueError(f"The address of {feed['name']} must start with https://")
     return config
+
+
+def host_of(feed: dict[str, Any]) -> str:
+    return urlsplit(feed["url"]).hostname or ""
+
+
+def sites_of(feed: dict[str, Any]) -> tuple[str, ...]:
+    """The sites its stories may link to: the feed's own, or the ones feeds.yaml lists under "links"."""
+    return tuple(str(feed.get("links") or host_of(feed).removeprefix("www.")).split())
+
+
+def all_sites(config: dict[str, Any]) -> tuple[str, ...]:
+    return tuple(site for feed in config["feeds"] for site in sites_of(feed))
 
 
 def get_settings(config: dict[str, Any] | None = None) -> dict[str, Any]:

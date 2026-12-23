@@ -3,23 +3,33 @@
 from __future__ import annotations
 
 import calendar
+import io
+import json
 import logging
-import socket
+import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
 import feedparser
 
-from scripts.config import load_feeds_config
+from scripts.config import ROOT_DIR, host_of, load_feeds_config, sites_of
+from scripts.download import download
+from scripts.safety import safe_link
 from scripts.severity import extract_cves
 from scripts.textclean import one_line, plain_text, shorten
-from scripts.utils import article_id, is_safe_url, now_utc, url_key, utc_string
+from scripts.utils import article_id, now_utc, to_utc, url_key, utc_string
 
 logger = logging.getLogger(__name__)
 
-USER_AGENT = "threat-brief/2.0 (+https://github.com/gurumanie-singh/threat-brief)"
-TIMEOUT_SECONDS = 30
+# Far more than any feed sends. Without a limit, one could bury all the others.
+MAX_ENTRIES = 150
+TITLE_CHARACTERS = 240
+
+# What reading one feed may take. It normally needs a second and 60 MB.
+READ_SECONDS = 30
+READ_MEMORY = 1_500_000_000
+READER = [sys.executable, "-m", "scripts.fetch_feeds", "--read"]
 
 # How much of a feed's own text to keep. News feeds get an excerpt; government
 # advisories are public documents and hold the details in the body.
@@ -45,11 +55,10 @@ def _published(entry: Any, fetched: datetime) -> datetime:
 
 
 def parse_entry(entry: Any, feed: dict[str, Any], fetched: datetime) -> dict[str, Any] | None:
-    title = one_line(entry.get("title") or "")
-    link = (entry.get("link") or "").strip()
-    if not title or not is_safe_url(link):
-        if title:
-            logger.warning("Skipped %r: unsafe or missing link", title[:60])
+    title = shorten(one_line(entry.get("title") or ""), TITLE_CHARACTERS)
+    link = safe_link(entry.get("link") or "", sites_of(feed))
+    if not title or not link:
+        logger.warning("%s: skipped %r, which links to %r", feed["name"], title[:60], (entry.get("link") or "")[:80])
         return None
     full_text = _body(entry)
     official = bool(feed.get("official"))
@@ -70,19 +79,12 @@ def parse_entry(entry: Any, feed: dict[str, Any], fetched: datetime) -> dict[str
     }
 
 
-def fetch_feed(feed: dict[str, Any], fetched: datetime) -> list[dict[str, Any]]:
-    previous = socket.getdefaulttimeout()
-    try:
-        socket.setdefaulttimeout(TIMEOUT_SECONDS)
-        parsed = feedparser.parse(feed["url"], agent=USER_AGENT)
-    except Exception as exc:
-        logger.error("%s: could not be fetched (%s)", feed["name"], exc)
-        return []
-    finally:
-        socket.setdefaulttimeout(previous)
-
+def read_feed(body: bytes, feed: dict[str, Any], fetched: datetime) -> list[dict[str, Any]]:
+    """Every entry of a downloaded feed that can be used."""
+    # As a stream: given plain bytes, feedparser would first try them as the name of a local file.
+    parsed = feedparser.parse(io.BytesIO(body), response_headers={"content-location": feed["url"]})
     records = []
-    for entry in parsed.entries:
+    for entry in parsed.entries[:MAX_ENTRIES]:
         try:
             record = parse_entry(entry, feed, fetched)
         except Exception as exc:
@@ -91,13 +93,49 @@ def fetch_feed(feed: dict[str, Any], fetched: datetime) -> list[dict[str, Any]]:
         if record:
             records.append(record)
 
+    if not records:
+        logger.warning("%s: no entries (%s)", feed["name"], parsed.get("bozo_exception") or "the feed is empty")
+    return records
+
+
+def fetch_feed(feed: dict[str, Any], fetched: datetime) -> list[dict[str, Any]]:
+    """Download one feed, and read it in a process of its own.
+
+    A file can be made to keep its reader busy for hours, or to fill the memory. It
+    then only stops itself: that process is ended, and all other feeds still arrive.
+    """
+    try:
+        body = download(feed["url"], (host_of(feed), *sites_of(feed)))
+        reader = subprocess.run(
+            [*READER, json.dumps([feed, utc_string(fetched)])],
+            input=body, stdout=subprocess.PIPE, timeout=READ_SECONDS, check=True, cwd=ROOT_DIR,
+        )
+        records = json.loads(reader.stdout)
+    except subprocess.TimeoutExpired:
+        logger.error("%s: left out, because reading it took longer than %d seconds", feed["name"], READ_SECONDS)
+        return []
+    except subprocess.CalledProcessError:
+        logger.error("%s: left out, because reading it failed", feed["name"])
+        return []
+    except Exception as exc:
+        logger.error("%s: could not be fetched (%s)", feed["name"], exc)
+        return []
     if records:
         newest = max(r["published"] for r in records)
-        logger.info("%s: %d entries, newest %s", feed["name"], len(records), newest[:16].replace("T", " "))
-    else:
-        reason = getattr(parsed, "bozo_exception", "") or f"HTTP {parsed.get('status', '?')}"
-        logger.warning("%s: no entries (%s)", feed["name"], reason)
+        logger.info("%s: %d entries in %d KB, newest %s", feed["name"], len(records), len(body) // 1024, newest[:16].replace("T", " "))
     return records
+
+
+def _read_apart(question: str) -> None:
+    """The process that fetch_feed starts: the feed comes in, its records go out."""
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    try:
+        import resource
+        resource.setrlimit(resource.RLIMIT_AS, (READ_MEMORY, READ_MEMORY))
+    except (ImportError, ValueError, OSError):
+        pass  # not every system can limit memory; the time limit still holds
+    feed, fetched = json.loads(question)
+    json.dump(read_feed(sys.stdin.buffer.read(), feed, to_utc(fetched)), sys.stdout)
 
 
 def fetch_all_feeds(config: dict[str, Any] | None = None) -> list[dict[str, Any]]:
@@ -134,4 +172,7 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:2] == ["--read"]:
+        _read_apart(sys.argv[2])
+    else:
+        main()

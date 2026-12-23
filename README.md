@@ -30,11 +30,15 @@ feeds.yaml ─> fetch_feeds ─> process_articles ─> data/days/*.json      sto
                                  brief ────────> grouped, ranked and fitted to ten minutes
                                    │
                     generate_site ─┴─ send_email
-                    docs/ (website)   daily email
+                          │           daily email
+                      check_site
+                          │
+                    docs/ (website)
 ```
 
 | File in `scripts/` | What it does |
 |---|---|
+| `download.py`, `safety.py` | The limits on what may come in: which sites, how much, which links |
 | `fetch_feeds.py` | Reads each feed and turns every entry into one record |
 | `process_articles.py` | Merges new stories into the archive and removes expired ones |
 | `vulns.py` | Looks up CVE scores and CISA's list of flaws under attack |
@@ -44,13 +48,14 @@ feeds.yaml ─> fetch_feeds ─> process_articles ─> data/days/*.json      sto
 | `enrich.py` | Combines all of that into the sentences readers see |
 | `brief.py` | Groups, ranks and fits the stories to the reading time |
 | `generate_site.py` | Writes the website |
+| `check_site.py` | Checks every finished page, and stops the update if anything is off |
 | `send_email.py`, `scheduler.py` | Build the email and decide when it is due |
 
 Because meaning is worked out at build time, improving a rule corrects the whole archive on the next run.
 
 ## Change what it covers
 
-Everything is in [`feeds.yaml`](feeds.yaml): the feeds, the tags and vendors, the time zone and the reading time. A pushed change rebuilds the site within a few minutes.
+Everything is in [`feeds.yaml`](feeds.yaml): the feeds, the tags and vendors, the time zone and the reading time. A pushed change rebuilds the site within a few minutes. Taking out a feed also takes out its stories.
 
 Keywords match whole words:
 
@@ -84,9 +89,10 @@ If you need exact timing, have an outside scheduler call GitHub's ["create a wor
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt pytest
+pip install -r requirements-dev.txt
 
 python -m scripts.run_hourly             # fetch stories and build the site
+python -m scripts.check_site             # the check that runs before publishing
 python -m http.server -d docs 8000       # open http://localhost:8000
 python -m scripts.fetch_feeds            # show what each feed sends, after adding one
 python -m scripts.send_email --preview   # print today's email
@@ -99,7 +105,12 @@ python -m pytest                         # run the tests
 1. Fork the repository.
 2. In `feeds.yaml`, set `timezone` and `site_base_url`. An address of your own, such as `https://news.example.com`, also tells GitHub Pages to use it. Then add a `CNAME` record for `news` that points to `<your-username>.github.io` where you manage the domain.
 3. Under **Settings > Pages**, deploy from the `main` branch and the `/docs` folder.
-4. Under **Actions**, enable workflows, then run **Update site** once.
+4. In `scripts/safety.py`, set `REPOSITORY` to your fork.
+5. Under **Actions**, enable workflows, then run **Update site** once.
+
+## Security
+
+Feeds are other people's text, so nothing in them is trusted. [SECURITY.md](SECURITY.md) explains the layers in between, and how to report a problem.
 
 ## Credits
 

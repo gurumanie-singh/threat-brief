@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "_story.html" import kicker, sources, when %}
+{% block title %}{{ story.title }} | {{ site.title }}{% endblock %}
+{% block description %}{{ story.summary or story.title }}{% endblock %}
+
+{% block content %}
+<article class="page wrap" data-tone="{{ story|tone }}">
+  <div class="column">
+    <a class="back" href="{{ root }}daily/{{ story.day }}.html">Everything from {{ story.day|human_date(year=False) }}</a>
+    {{ kicker(story, True) }}
+    <h1>{{ story.title|headline }}</h1>
+    <div class="meta">{{ sources(story) }} {{ when(story) }}</div>
+    {% if story.summary %}<p class="lead">{{ story.summary }}</p>{% endif %}
+    {% if story.why %}
+    <ul class="why">
+      {% for fact in story.why %}<li data-kind="{{ fact.kind }}">{{ fact.text|figures }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if story.todo %}<p class="todo"><strong>What to do</strong>{{ story.todo }}</p>{% endif %}
+    <p class="source-links">
+      <a class="button" href="{{ story.link }}" target="_blank" rel="noopener">Read it at {{ story.source }}</a>
+      {% for source in story.sources[1:] %}<a class="quiet-link" href="{{ source.link }}" target="_blank" rel="noopener">{{ source.name }}</a>{% endfor %}
+    </p>
+
+    {% if story.more %}
+    <section class="block">
+      <h2>More from {{ story.source }}</h2>
+      {% for paragraph in story.more %}<p>{{ paragraph }}</p>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if story.cve_facts %}
+    <section class="block">
+      <h2>{{ "The flaw" if story.cve_facts|length == 1 else "The flaws" }}</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Flaws in this story">
+        <table>
+          <thead><tr><th scope="col">ID</th><th scope="col">Score</th><th scope="col">Affects</th><th scope="col">Attacks confirmed by CISA</th></tr></thead>
+          <tbody>
+            {% for fact in story.cve_facts[:20] %}
+            <tr>
+              <td><a href="https://www.cve.org/CVERecord?id={{ fact.id }}" target="_blank" rel="noopener">{{ fact.id }}</a></td>
+              <td>{{ "%g"|format(fact.score) if fact.score is number else "Not scored" }}</td>
+              <td>{{ fact|affected }}</td>
+              <td>{% if fact.exploited %}<span class="hot">Yes</span>{% if fact.kev and fact.kev.due %}, US deadline {{ fact.kev.due|readable }}{% endif %}{% else %}Not yet{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if story.cve_facts|length > 20 %}<p>And {{ story.cve_facts|length - 20 }} more.</p>{% endif %}
+    </section>
+    {% endif %}
+
+    {% if story.terms %}
+    <section class="block">
+      <h2>Words explained</h2>
+      <dl class="words">
+        {% for term in story.terms %}<dt>{{ term|as_used(story) }}</dt><dd>{{ glossary[term].means }}</dd>
+        {% endfor %}
+      </dl>
+    </section>
+    {% endif %}
+
+    {% if story.related %}
+    <section class="block">
+      <h2>Related stories</h2>
+      <ul class="rows">
+        {% for other in story.related %}
+        <li><a href="{{ root + 'articles/' + other.id + '.html' if other.has_page else other.link }}"><b>{{ other.title }}</b><span>{{ other.source }}, {{ other.day|human_date(year=False) }}</span></a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Archive | {{ site.title }}{% endblock %}
+{% block description %}Every story from the last {{ retention }} days, searchable by name, place, product or CVE.{% endblock %}
+
+{% block content %}
+<div class="page wrap">
+  <h1>Archive</h1>
+  <p class="archive-intro">{{ total }} stories from the last {{ retention }} days. Older ones are removed. Open a day to read its brief.</p>
+
+  <form class="tools" id="tools" role="search">
+    <div class="row">
+      <input class="field" id="q" name="q" type="search" placeholder="Try Cisco, Poland or CVE-2026" aria-label="Search the archive" autocomplete="off">
+      <select class="field" id="topic" aria-label="Topic">
+        <option value="">All topics</option>
+        {% for key, title in topics %}<option value="{{ key }}">{{ title }}</option>
+        {% endfor %}
+      </select>
+      <button class="toggle" id="attacked" type="button" aria-pressed="false">Under attack</button>
+    </div>
+    <output id="result" aria-live="polite"></output>
+  </form>
+
+  <div id="days">
+    {% for day in days %}
+    <section class="day">
+      <header class="day-head">
+        <h2>{{ day.date|human_date(weekday=True, year=False) }}</h2>
+        <a href="{{ root }}daily/{{ day.date }}.html">Read this day’s brief</a>
+      </header>
+      <ul>
+        {% for story in day.stories %}
+        <li class="entry" data-topic="{{ story.topic }}"{% if story.attacked == "yes" %} data-attacked{% endif %} data-find="{{ story|search_text }}">
+          <a href="{{ root + 'articles/' + story.id + '.html' if story.has_page else story.link }}"{% if not story.has_page %} target="_blank" rel="noopener"{% endif %}>{{ story.title|headline }}</a>
+          <p><span class="topic" data-tone="{{ tones[story.topic] }}">{{ story|kind }}</span> {% if story.attacked == "yes" %}<span class="hot">Under attack</span> {% endif %}{% if story.cvss %}<span>Severity {{ "%g"|format(story.cvss) }}</span> {% elif story.severity == "critical" %}<span>Rated critical</span> {% endif %}<span>{{ story.sources|map(attribute="name")|list|sentence }}</span></p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+  <p class="nothing" id="nothing" hidden>No stories match. Try a shorter word or another topic.</p>
+</div>
+{% endblock %}

@@ -1,34 +1,59 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}{{ site_title }}{% endblock %}</title>
-  <meta name="description" content="{{ site_description }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ prefix }}assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {# The news comes from other people's feeds. Text is escaped, and this makes sure
+     that nothing inside it could run or load even if a mistake let it through. -#}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>{% block title %}{{ site.title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
+  {% if site.base_url %}
+  <meta property="og:image" content="{{ site.base_url }}/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{ site.base_url }}/{{ path }}">
+  {% endif %}
+  <link rel="icon" href="{{ root }}assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ root }}assets/icon-180.png">
+  <link rel="manifest" href="{{ root }}manifest.webmanifest">
+  <link rel="preload" href="{{ root }}assets/fonts/brief-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ root }}{{ asset('style.css') }}">
+  <script src="{{ root }}{{ asset('theme.js') }}"></script>
 </head>
 <body>
-  <nav class="site-nav">
-    <a href="{{ prefix }}index.html" class="nav-logo">{{ site_title }}</a>
-    <div class="nav-right">
-      <a href="{{ prefix }}index.html" class="nav-link">Latest</a>
-      <a href="{{ prefix }}archive/index.html" class="nav-link">Archive</a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"></button>
+  <a class="skip" href="#main">Skip to the news</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="{{ root }}index.html">{{ site.title }}</a>
+      <nav aria-label="Main">
+        <a class="today" href="{{ root }}index.html"{% if here == "today" %} aria-current="page"{% endif %}>Today</a>
+        <a href="{{ root }}archive/index.html"{% if here == "archive" %} aria-current="page"{% endif %}>Archive</a>
+      </nav>
+      {% block marker %}{% endblock %}
+      {# The same switch as on gurumanie-singh.github.io: sun, moon, size and motion. -#}
+      <button class="theme" id="theme" type="button" aria-label="Switch to light theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
     </div>
-  </nav>
+  </header>
 
-  <main>
-    {% block content %}{% endblock %}
+  <main id="main">
+{% block content %}{% endblock %}
   </main>
 
   <footer class="site-footer">
-    <a href="{{ prefix }}index.html" class="footer-logo">{{ site_title }}</a>
-    <p class="footer-text">Auto-generated from public RSS feeds</p>
+    <div class="wrap">
+      <p>{{ site.title }} gathers stories from {{ site.sources|sentence }}. A program chooses, groups and explains them, so read the original before you act on it.</p>
+      <p>Severity scores and attack reports come from the CVE Program and CISA. <a href="https://github.com/gurumanie-singh/threat-brief">Source code</a></p>
+    </div>
   </footer>
-
-  <script src="{{ prefix }}assets/app.js"></script>
+  <script src="{{ root }}{{ asset('app.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
 </body>
 </html>

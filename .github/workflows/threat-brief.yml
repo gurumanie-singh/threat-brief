@@ -1,17 +1,16 @@
-name: Threat Brief Daily Email
+name: Daily email
 
 on:
   schedule:
-    # Run every 30 minutes. The Python scheduler decides whether to
-    # actually send the email based on the user's configured timezone
-    # and the 07:00 local-time execution window.
-    - cron: "*/30 * * * *"
+    # The script sends one email a day, on the first run after 07:00 in the
+    # time zone set in feeds.yaml. Until the email secrets exist it does nothing.
+    - cron: "43 * * * *"
   workflow_dispatch:
     inputs:
       force_run:
-        description: "Force email send (bypass time-window check)"
+        description: "Send now, even if today's email already went out"
         required: false
-        default: "false"
+        default: false
         type: boolean
 
 permissions:
@@ -24,21 +23,16 @@ concurrency:
 jobs:
   daily-email:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 15
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: "pip"
+      - run: pip install -r requirements.txt
 
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Run daily email pipeline
+      - name: Send the email if it is due
         env:
           EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
@@ -48,15 +42,7 @@ jobs:
           FORCE_RUN: ${{ inputs.force_run || 'false' }}
         run: python -m scripts.run_daily
 
-      - name: Commit state changes
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/state.json 2>/dev/null || true
-          if git diff --cached --quiet; then
-            echo "No state changes to commit"
-          else
-            git commit -m "chore: daily email state — $(date -u '+%Y-%m-%d %H:%M UTC')"
-            git pull --rebase || true
-            git push
-          fi
+      - name: Publish changes
+        # Also after a failed send, so the refreshed site is not lost.
+        if: always()
+        run: bash .github/publish.sh "Daily email"

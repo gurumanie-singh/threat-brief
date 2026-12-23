@@ -1,14 +1,9 @@
-"""Daily email pipeline entry point.
+"""Send the daily email when it is due.
 
-Called by the daily email GitHub Actions workflow every 30 minutes. The
-scheduler decides whether the current invocation falls within the 07:00
-local-time window for sending the daily digest email.
-
-The hourly site-update workflow handles fetching, processing, and site
-generation separately. This script is responsible ONLY for:
-  1. Check schedule gate (timezone + dedup)
-  2. Send email if not yet sent today
-  3. Mark state accordingly
+  Not set up        says so and stops. This is not an error.
+  Not due yet       stops.
+  Due               refreshes the stories first, then sends.
+  Sending failed    exits with an error, so the job shows red on GitHub.
 """
 
 from __future__ import annotations
@@ -17,43 +12,45 @@ import logging
 import os
 import sys
 
-from scripts.scheduler import (
-    should_run,
-    should_send_email,
-    mark_run_complete,
-    mark_email_sent,
-)
-from scripts.send_email import send_email_now
+from scripts.config import email_is_set_up
+from scripts.generate_site import generate_site
+from scripts.process_articles import process
+from scripts.scheduler import email_due, mark_email_sent
+from scripts.send_email import prepare, send
 
 logger = logging.getLogger(__name__)
 
 
-def main() -> None:
+def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    if not email_is_set_up():
+        # "::notice::" makes GitHub show this on the run's summary page.
+        print("::notice title=Email is off::Add the EMAIL_SENDER, EMAIL_PASSWORD and EMAIL_RECEIVER secrets to turn it on.")
+        return 0
 
     force = os.getenv("FORCE_RUN", "").lower() in ("1", "true", "yes")
+    due, reason = email_due(force)
+    logger.info("Email %s: %s", "due" if due else "not due", reason)
+    if not due:
+        return 0
 
-    run_ok, run_reason = should_run(force=force)
-    logger.info("Schedule: %s -- %s", "RUN" if run_ok else "SKIP", run_reason)
-
-    if not run_ok:
-        return
-
-    email_ok, email_reason = should_send_email()
-    if email_ok:
-        logger.info("Email: sending daily digest...")
-        success = send_email_now()
-        if success:
-            mark_email_sent()
-            mark_run_complete()
-        else:
-            logger.warning("Email: send failed -- will retry next eligible trigger")
-    else:
-        logger.info("Email: %s", email_reason)
-        mark_run_complete()
-
-    logger.info("Daily email pipeline finished")
+    process()
+    generate_site()
+    message = prepare()
+    if message is None:
+        logger.info("No stories to send today")
+        return 0
+    try:
+        send(message)
+    except Exception as exc:
+        # The type and server reply only; never the address or password.
+        print(f"::error title=Email failed::{type(exc).__name__}. The next run will try again.")
+        logger.error("Could not send the email: %s", type(exc).__name__)
+        return 1
+    mark_email_sent()
+    logger.info("Email sent")
+    return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main() or 0)
+    sys.exit(main())

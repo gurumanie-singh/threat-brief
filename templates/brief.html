@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% from "_story.html" import story_block %}
+{% set explained, advised = [], [] %}
+{% block title %}{% if past %}{{ day|human_date }} | {{ site.title }}{% else %}{{ site.title }}: {{ brief.headline }}{% endif %}{% endblock %}
+{% block description %}{{ brief.headline }} {{ brief.detail }}{% endblock %}
+
+{% block marker %}
+<a class="marker" id="marker" href="#brief" data-minutes="{{ brief.minutes }}" data-pace="{{ pace }}">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="night" cx="12" cy="12" r="10"/><path class="daylight" d=""/></svg>
+  <span class="sr-only">Reading time left: </span><span id="minutes-left">{{ brief.minutes }} min</span>
+</a>
+{% endblock %}
+
+{% block content %}
+<section class="hero" aria-label="Today in one sentence">
+  <div class="planet" id="sky" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
+  <canvas id="globe" aria-hidden="true" data-attacks="{{ brief.urgent|selectattr('attacked', 'equalto', 'yes')|list|length + brief.urgent_more|length }}"></canvas>
+  <div class="wrap hero-text">
+    <p class="hero-date">{% if past %}{{ day|human_date(weekday=True) }}{% else %}<time id="today" datetime="{{ brief.generated|iso }}">{{ day|human_date(weekday=True, year=False) }}</time>{% endif %}</p>
+    <h1>{{ brief.headline }}</h1>
+    <p class="hero-detail">{{ brief.detail }}</p>
+    {% if brief.stories %}
+    <div class="hero-start">
+      <a class="button" href="#brief">Start reading</a>
+      <p class="hero-count"><strong>{{ brief.stories|length }} {{ "story" if brief.stories|length == 1 else "stories" }}, {{ brief.minutes }} {{ "minute" if brief.minutes == 1 else "minutes" }}</strong><br>
+        {% if past %}Everything reported that day{% else %}<span id="updated">Updated <time datetime="{{ brief.generated|iso }}">{{ brief.generated|date_time }}</time></span>{% endif %}</p>
+    </div>
+    {% endif %}
+  </div>
+  <a id="globe-label" href="#brief" tabindex="-1" aria-hidden="true"><b></b><span></span></a>
+</section>
+
+<div class="brief" id="brief">
+  <div class="wrap">
+    <nav class="rail" aria-label="Sections">
+      <div>
+        <ol>
+          {% for section in sections %}
+          <li{% if section.tone %} data-tone="{{ section.tone }}"{% endif %}><a href="#{{ section.key }}">{{ section.title }}<span>{{ section.count }}</span></a></li>
+          {% endfor %}
+        </ol>
+        <button id="notes-switch" type="button" hidden>Hide word notes</button>
+      </div>
+    </nav>
+    <div class="stories">
+      {% for section in sections %}
+      <section class="section" id="{{ section.key }}" aria-labelledby="h-{{ section.key }}"{% if section.tone %} data-tone="{{ section.tone }}"{% endif %}>
+        <header class="section-head">
+          <h2 id="h-{{ section.key }}">{{ section.title }}</h2>
+          {% if section.note %}<p>{{ section.note }}</p>{% endif %}
+        </header>
+        {% for story in section.stories %}
+        {{ story_block(story, story.style, root, explained, advised, named=not section.tone) }}
+        {% endfor %}
+        {% if section.equipment %}
+        <article class="story short" id="equipment" data-id="equipment" data-words="{{ (section.equipment.title ~ ' ' ~ section.equipment.summary)|wordcount }}">
+          <div>
+            <h3>{{ section.equipment.title }}</h3>
+            <p class="summary">{{ section.equipment.summary }}</p>
+            <details class="advisories">
+              <summary>Show {{ "it" if section.equipment.stories|length == 1 else "all " ~ section.equipment.stories|length }}</summary>
+              <ul>
+                {% for item in section.equipment.stories %}
+                <li><a href="{{ item.link }}" target="_blank" rel="noopener">{{ item.raw_title }}</a>. {{ item.summary }}{% if item.cvss %} Severity: {{ "%g"|format(item.cvss) }} out of 10.{% endif %}</li>
+                {% endfor %}
+              </ul>
+            </details>
+          </div>
+        </article>
+        {% endif %}
+      </section>
+      {% endfor %}
+      {% if not sections %}
+      <p class="nothing">No stories yet. They appear after the next update.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<section class="end" id="end">
+  <div class="planet" id="horizon" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
+  <div class="wrap">
+    {% if past %}
+    <h2>That was {{ day|human_date(year=False) }}.</h2>
+    <p>{% if brief.left_out %}{{ brief.left_out }} smaller {{ "story is" if brief.left_out == 1 else "stories are" }} in the archive.{% else %}You have read everything reported that day.{% endif %}</p>
+    <p class="end-links">
+      <a class="button" href="{{ root }}index.html">Go to today</a>
+      <a class="quiet-link" href="{{ root }}archive/index.html">Search the archive</a>
+    </p>
+    {% else %}
+    <h2>You’re caught up.</h2>
+    <p>That was {{ window_text }}.{% if brief.left_out %} {{ brief.left_out }} smaller {{ "story is" if brief.left_out == 1 else "stories are" }} in the archive.{% endif %} See you tomorrow.</p>
+    <p class="end-links">
+      {% if previous_day %}<a class="button" href="{{ root }}daily/{{ previous_day }}.html">Read {{ previous_day|weekday_name }}</a>{% endif %}
+      <a class="quiet-link" href="{{ root }}archive/index.html">Search the archive</a>
+    </p>
+    {% if names %}
+    <div class="names">
+      <h3>Names that kept coming up this week</h3>
+      <ul>
+        {% for item in names %}
+        <li><a href="{{ root }}archive/index.html?q={{ item.name|urlencode }}">{{ item.name }} <span>{{ item.count }}</span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script id="globe-places" type="application/json">{{ globe_places|tojson }}</script>
+<script src="{{ root }}{{ asset('globe.js') }}" defer></script>
+{% endblock %}

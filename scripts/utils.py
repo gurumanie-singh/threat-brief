@@ -1,4 +1,4 @@
-"""Shared utility functions: hashing, date helpers, JSON I/O, text cleaning."""
+"""Small helpers: story identity, dates, and the per-day story files."""
 
 from __future__ import annotations
 
@@ -7,241 +7,112 @@ import json
 import logging
 import re
 import unicodedata
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone, tzinfo
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse, urlunparse
+from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
 
 logger = logging.getLogger(__name__)
 
-_EMOJI_RE = re.compile(
-    "["
-    "\U0001F600-\U0001F64F"
-    "\U0001F300-\U0001F5FF"
-    "\U0001F680-\U0001F6FF"
-    "\U0001F900-\U0001F9FF"
-    "\U0001FA00-\U0001FAFF"
-    "\U00002600-\U000026FF"
-    "\U00002700-\U000027BF"
-    "\U0000FE0F"
-    "\U0000200D"
-    "\U00002139"
-    "\U000025C7"
-    "\U00002B50"
-    "]+",
-    re.UNICODE,
-)
-
-_SAFE_URL_SCHEMES = frozenset({"http", "https"})
-
-
-def strip_emoji(text: str) -> str:
-    """Remove all emoji characters from text."""
-    return _EMOJI_RE.sub("", text).strip()
+# ── Identity ─────────────────────────────────────────────────────────────
 
 
 def is_safe_url(url: str) -> bool:
-    """Reject non-http(s) URLs to prevent javascript: or data: XSS in hrefs."""
+    """Only http(s) links may reach the site, never javascript: or data:."""
     try:
-        return urlparse(url).scheme.lower() in _SAFE_URL_SCHEMES
-    except Exception:
+        parsed = urlparse(url)
+    except ValueError:
         return False
+    return parsed.scheme.lower() in {"http", "https"} and bool(parsed.netloc)
 
 
-# -- Text normalisation ------------------------------------------------------
-
-def normalize_text(text: str) -> str:
-    """Lowercase, strip accents, collapse whitespace."""
-    text = unicodedata.normalize("NFKD", text)
-    text = text.encode("ascii", "ignore").decode("ascii")
-    text = text.lower().strip()
-    text = re.sub(r"\s+", " ", text)
-    return text
-
-
-def normalize_url(url: str) -> str:
-    """Strip query params, fragments, and trailing slashes for dedup."""
-    parsed = urlparse(url)
-    clean = urlunparse((parsed.scheme, parsed.netloc, parsed.path.rstrip("/"), "", "", ""))
-    return clean.lower()
+def url_key(url: str) -> str:
+    """The same page always gives the same key: no query, fragment or doubled slashes."""
+    parsed = urlparse(url.strip())
+    host = parsed.netloc.lower().removeprefix("www.")
+    path = re.sub(r"/{2,}", "/", parsed.path).rstrip("/").lower()
+    return f"{host}{path}"
 
 
 def article_id(title: str, link: str) -> str:
-    """Stable deduplication hash from normalised title + canonical link."""
-    key = normalize_text(title) + "|" + normalize_url(link)
-    return hashlib.sha256(key.encode("utf-8")).hexdigest()[:16]
+    """Short, stable name for a story's page."""
+    text = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode("ascii")
+    text = re.sub(r"\s+", " ", text.lower()).strip()
+    parsed = urlparse(link)
+    address = f"{parsed.scheme}://{parsed.netloc}{parsed.path.rstrip('/')}".lower()
+    return hashlib.sha256(f"{text}|{address}".encode("utf-8")).hexdigest()[:16]
 
 
-# -- HTML cleaning -----------------------------------------------------------
+# ── Dates ────────────────────────────────────────────────────────────────
 
-_TAG_RE = re.compile(r"<[^>]+>")
-_ENTITY_MAP = {
-    "&amp;": "&", "&lt;": "<", "&gt;": ">",
-    "&quot;": '"', "&apos;": "'", "&nbsp;": " ",
-    "&#39;": "'", "&#x27;": "'", "&#34;": '"',
-}
-_ENTITY_RE = re.compile(r"&[#\w]+;")
-
-
-def _replace_entity(match: re.Match) -> str:
-    return _ENTITY_MAP.get(match.group(0), " ")
-
-
-def strip_html(text: str) -> str:
-    """Remove HTML tags and common entities, returning clean plain text."""
-    text = re.sub(r"<br\s*/?>", "\n", text, flags=re.IGNORECASE)
-    text = re.sub(r"</p>", "\n\n", text, flags=re.IGNORECASE)
-    text = re.sub(r"</li>", "\n", text, flags=re.IGNORECASE)
-    text = _TAG_RE.sub(" ", text)
-    text = _ENTITY_RE.sub(_replace_entity, text)
-    text = re.sub(r"[ \t]+", " ", text)
-    text = re.sub(r"\n{3,}", "\n\n", text)
-    return text.strip()
-
-
-def truncate(text: str, max_chars: int = 280) -> str:
-    """Truncate text to max_chars, breaking at word boundary."""
-    if len(text) <= max_chars:
-        return text
-    truncated = text[:max_chars].rsplit(" ", 1)[0]
-    return truncated.rstrip(".,;:!?") + "..."
-
-
-# -- Date helpers ------------------------------------------------------------
 
 def now_utc() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def today_str() -> str:
-    """UTC-based today, used for article date keys (matches RSS feed dates)."""
-    return now_utc().strftime("%Y-%m-%d")
+def to_utc(value: str | datetime) -> datetime:
+    """Any stored time as an aware UTC datetime."""
+    moment = datetime.fromisoformat(value) if isinstance(value, str) else value
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    return moment.astimezone(timezone.utc)
 
 
-def format_date_human(date_str: str) -> str:
-    """Convert 'YYYY-MM-DD' to '15 April 2026' style."""
+def utc_string(moment: datetime) -> str:
+    """One fixed format, so sorting the text also sorts the times."""
+    return moment.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def day_of(moment: datetime, zone: tzinfo) -> str:
+    return moment.astimezone(zone).strftime("%Y-%m-%d")
+
+
+def human_date(day: str, *, weekday: bool = False, year: bool = True) -> str:
+    """"2026-12-22" -> "22 December 2026"."""
     try:
-        dt = datetime.strptime(date_str, "%Y-%m-%d")
-        return f"{dt.day} {dt.strftime('%B')} {dt.year}"
-    except (ValueError, AttributeError):
-        return date_str
+        parsed = datetime.strptime(day, "%Y-%m-%d")
+    except (TypeError, ValueError):
+        return day
+    text = f"{parsed.day} {parsed:%B}" + (f" {parsed.year}" if year else "")
+    return f"{parsed:%A} {text}" if weekday else text
 
 
-def format_datetime_local(iso_str: str, tz: Any) -> str:
-    """Convert ISO datetime to '15 April 2026, 14:00' in given timezone."""
+def get_timezone(name: str) -> ZoneInfo:
     try:
-        dt = datetime.fromisoformat(iso_str)
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        dt_local = dt.astimezone(tz)
-        return f"{dt_local.day} {dt_local.strftime('%B')} {dt_local.year}, {dt_local.strftime('%H:%M')}"
-    except (ValueError, AttributeError, TypeError):
-        return iso_str
+        return ZoneInfo(name or "UTC")
+    except Exception:
+        logger.warning("Unknown time zone %r in feeds.yaml, using UTC", name)
+        return ZoneInfo("UTC")
 
 
-def parse_date(date_str: str | None) -> datetime:
-    """Best-effort date parse; falls back to now."""
-    if not date_str:
-        return now_utc()
-    from dateutil import parser as dateutil_parser
-    try:
-        dt = dateutil_parser.parse(date_str)
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        return dt
-    except (ValueError, OverflowError):
-        logger.warning("Unparseable date '%s', using now", date_str)
-        return now_utc()
+# ── Story files: data/days/YYYY-MM-DD.json ───────────────────────────────
 
 
-# -- Per-day JSON I/O -------------------------------------------------------
-
-def _day_path(days_dir: Path, day_str: str) -> Path:
-    return days_dir / f"{day_str}.json"
-
-
-def load_day(days_dir: Path, day_str: str) -> list[dict[str, Any]]:
-    """Load a single day file, returning [] on missing or corrupt."""
-    path = _day_path(days_dir, day_str)
-    if not path.exists():
-        return []
-    try:
-        with open(path, "r", encoding="utf-8") as fh:
-            data = json.load(fh)
-        return data if isinstance(data, list) else []
-    except (json.JSONDecodeError, OSError) as exc:
-        logger.warning("Failed to load %s: %s", path, exc)
-        return []
-
-
-def save_day(days_dir: Path, day_str: str, articles: list[dict[str, Any]]) -> None:
-    """Atomically write a day file."""
-    days_dir.mkdir(parents=True, exist_ok=True)
-    path = _day_path(days_dir, day_str)
-    tmp = path.with_suffix(".tmp")
-    with open(tmp, "w", encoding="utf-8") as fh:
-        json.dump(articles, fh, indent=2, default=str, ensure_ascii=False)
-        fh.write("\n")
-    tmp.replace(path)
-
-
-def list_day_files(days_dir: Path) -> list[tuple[str, Path]]:
-    """Return sorted list of (day_str, path) for all day JSON files."""
-    if not days_dir.exists():
-        return []
-    pairs = []
-    for p in days_dir.glob("*.json"):
-        day_str = p.stem
-        if len(day_str) == 10 and day_str[4] == "-" and day_str[7] == "-":
-            pairs.append((day_str, p))
-    pairs.sort(key=lambda x: x[0], reverse=True)
-    return pairs
-
-
-def load_all_days(days_dir: Path) -> list[dict[str, Any]]:
-    """Load and merge all per-day files into a single sorted list."""
-    all_articles: list[dict[str, Any]] = []
-    for day_str, path in list_day_files(days_dir):
-        all_articles.extend(load_day(days_dir, day_str))
-    all_articles.sort(key=lambda a: a.get("published", ""), reverse=True)
-    return all_articles
-
-
-def load_days_range(
-    days_dir: Path, start_date: str, end_date: str | None = None
-) -> list[dict[str, Any]]:
-    """Load articles from day files within [start_date, end_date]."""
-    articles: list[dict[str, Any]] = []
-    for day_str, path in list_day_files(days_dir):
-        if day_str < start_date:
-            continue
-        if end_date and day_str > end_date:
-            continue
-        articles.extend(load_day(days_dir, day_str))
-    articles.sort(key=lambda a: a.get("published", ""), reverse=True)
-    return articles
-
-
-# -- Legacy JSON I/O (kept for migration) -----------------------------------
-
-def load_json(path: Path) -> list[dict[str, Any]]:
-    """Load a JSON file, returning [] on missing or corrupt file."""
-    if not path.exists():
-        return []
-    try:
-        with open(path, "r", encoding="utf-8") as fh:
-            data = json.load(fh)
-        return data if isinstance(data, list) else []
-    except (json.JSONDecodeError, OSError) as exc:
-        logger.warning("Failed to load %s: %s", path, exc)
-        return []
-
-
-def save_json(path: Path, data: list[dict[str, Any]]) -> None:
-    """Atomically write JSON list to path."""
+def write_json(path: Path, data: Any) -> bool:
+    """Write only when the content changed. Returns True when it did."""
+    text = json.dumps(data, indent=1, ensure_ascii=False) + "\n"
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return False
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
-    with open(tmp, "w", encoding="utf-8") as fh:
-        json.dump(data, fh, indent=2, default=str, ensure_ascii=False)
-        fh.write("\n")
-    tmp.replace(path)
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(text, encoding="utf-8")
+    temporary.replace(path)
+    return True
+
+
+def read_json(path: Path, default: Any) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return default
+    except (json.JSONDecodeError, OSError) as exc:
+        logger.warning("Could not read %s: %s", path.name, exc)
+        return default
+
+
+_DAY_FILE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def day_files(folder: Path) -> list[Path]:
+    return sorted(p for p in folder.glob("*.json") if _DAY_FILE.match(p.stem))

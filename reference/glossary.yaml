@@ -1,0 +1,256 @@
+# Plain-English definitions, shown when a reader taps an underlined term.
+#
+#   key:
+#     words: how the term appears in stories. Written with a capital letter it
+#            must match exactly (RAT, not rat); otherwise case is ignored.
+#     means: one short sentence a non-expert would understand.
+
+zero-day:
+  words: [zero-day, zero-days, zero day, zero days, 0-day, 0-days, 0day]
+  means: A flaw attackers can use before its maker has a fix ready.
+zero-click:
+  words: [zero-click, 0-click]
+  means: Works without the victim tapping or opening anything.
+remote code execution:
+  words: [remote code execution, RCE]
+  means: An attacker can run their own programs on someone else's machine from a distance.
+code execution:
+  words: [arbitrary code, code execution, arbitrary commands]
+  means: An attacker can make the machine run programs of their choosing.
+privilege escalation:
+  words: [privilege escalation, elevate privileges, root privileges, gain root]
+  means: Turning a limited account into one with full control.
+authentication bypass:
+  words: [authentication bypass, auth bypass, bypass authentication, bypass email authentication]
+  means: Getting past the login without a valid password.
+unauthenticated:
+  words: [unauthenticated, pre-authentication, pre-auth]
+  means: No login needed.
+CVE:
+  words: [CVE, CVEs]
+  means: A public ID number for one specific flaw, so everyone can refer to the same thing.
+CVSS:
+  words: [CVSS]
+  means: A 0 to 10 score for how serious a flaw is. 9 and above counts as critical.
+KEV:
+  words: [Known Exploited Vulnerabilities, known exploited vulnerability, KEV]
+  means: The US government's list of flaws that attackers are confirmed to be using.
+proof of concept:
+  words: [proof-of-concept, proof of concept, PoC]
+  means: Working demo code that shows a flaw can really be used.
+ransomware:
+  words: [ransomware]
+  means: Malware that locks files and demands payment to unlock them.
+double extortion:
+  words: [double extortion, double-extortion]
+  means: Stealing data as well as locking it, then threatening to publish it.
+leak site:
+  words: [leak site, data leak site]
+  means: A site where criminals publish stolen data to pressure their victims.
+infostealer:
+  words: [infostealer, infostealers, information stealer, info-stealer, info stealer]
+  means: Malware that copies saved passwords, login cookies and crypto wallets.
+backdoor:
+  words: [backdoor, backdoors, backdoored]
+  means: A hidden way back into a system after the first break-in.
+remote access trojan:
+  words: [remote access trojan, remote access trojans, RAT, RATs]
+  means: Malware that gives an attacker remote control of a device.
+trojan:
+  words: [trojan, trojans]
+  means: Malware that hides inside something that looks harmless.
+botnet:
+  words: [botnet, botnets]
+  means: Many hacked devices controlled together, often to flood sites or send spam.
+wiper:
+  words: [wiper, wipers]
+  means: Malware that destroys data instead of stealing it.
+worm:
+  words: [worm, worms, self-spreading, self-propagating, wormable, worming]
+  means: Malware that spreads from machine to machine by itself.
+rootkit:
+  words: [rootkit, rootkits]
+  means: Malware that hides deep in a system so it is hard to find.
+bootkit:
+  words: [bootkit, bootkits]
+  means: Malware that loads before the operating system, so it can survive a reinstall.
+spyware:
+  words: [spyware]
+  means: Software that secretly watches what someone does on their device.
+keylogger:
+  words: [keylogger, keyloggers]
+  means: Malware that records everything typed.
+loader:
+  words: [malware loader, loader, dropper]
+  means: Malware whose job is to bring in other malware.
+web shell:
+  words: [web shell, web shells, webshell, webshells]
+  means: A hidden page on a hacked server that takes the attacker's commands.
+phishing:
+  words: [phishing]
+  means: Fake messages or sites that trick people into giving up passwords or money.
+spear-phishing:
+  words: [spear-phishing, spear phishing, spearphishing]
+  means: Phishing written for one chosen person or company.
+vishing:
+  words: [vishing, voice phishing]
+  means: Phishing by phone call.
+smishing:
+  words: [smishing]
+  means: Phishing by text message.
+social engineering:
+  words: [social engineering]
+  means: Getting in by tricking people rather than computers.
+ClickFix:
+  words: [ClickFix]
+  means: A fake error page that gets people to paste a command, which installs malware.
+pig butchering:
+  words: [pig butchering, pig-butchering]
+  means: A long con that builds trust, then pushes a fake investment.
+SIM swap:
+  words: [SIM swap, SIM swapping, SIM-swapping]
+  means: Taking over someone's phone number to receive their login codes.
+deepfake:
+  words: [deepfake, deepfakes]
+  means: Fake video or audio made with AI.
+skimmer:
+  words: [skimmer, skimmers, web skimmer, card skimmer, card skimmers, Magecart]
+  means: Code hidden on a checkout page that copies card details.
+supply chain attack:
+  words: [supply chain attack, supply chain attacks, supply-chain attack, supply-chain attacks, supply chain compromise]
+  means: Breaking into one supplier to reach everyone who uses its software.
+credential stuffing:
+  words: [credential stuffing]
+  means: Trying passwords leaked from one site on many others.
+multi-factor authentication:
+  words: [multi-factor authentication, two-factor authentication, MFA, 2FA]
+  means: A second check after your password, like a code or a tap on your phone.
+lateral movement:
+  words: [lateral movement, move laterally]
+  means: Moving from the first hacked machine to others on the same network.
+command and control:
+  words: [command-and-control, command and control, C2]
+  means: The server attackers use to send orders to hacked machines.
+exfiltration:
+  words: [exfiltrate, exfiltrated, exfiltrating, exfiltration]
+  means: Copying data out of a network without permission.
+DDoS:
+  words: [DDoS, distributed denial-of-service]
+  means: Flooding a site with traffic until it stops working.
+denial of service:
+  words: [denial-of-service, denial of service]
+  means: Making a service crash or stop responding.
+SQL injection:
+  words: [SQL injection]
+  means: Slipping database commands into a form or web address to read or change data.
+command injection:
+  words: [command injection]
+  means: Slipping system commands into input that the software then runs.
+cross-site scripting:
+  words: [cross-site scripting, XSS]
+  means: Planting code on a web page so it runs in other visitors' browsers.
+cross-site request forgery:
+  words: [cross-site request forgery, CSRF]
+  means: Tricking your browser into sending a request you did not intend.
+server-side request forgery:
+  words: [server-side request forgery, SSRF]
+  means: Tricking a server into making requests it should not, often to reach private systems.
+path traversal:
+  words: [path traversal, directory traversal]
+  means: Using a crafted file path to reach files that should be off limits.
+buffer overflow:
+  words: [buffer overflow, heap overflow, stack overflow]
+  means: Sending a program more data than it expects, which can let an attacker take over.
+memory corruption:
+  words: [memory corruption, use-after-free, type confusion, out-of-bounds write]
+  means: A memory mistake in software that can let an attacker take control.
+deserialization:
+  words: [deserialization, insecure deserialization]
+  means: Loading untrusted data in a way that can run hidden code.
+sandbox escape:
+  words: [sandbox escape, sandbox-escape, VM escape]
+  means: Breaking out of a sealed-off area to reach the rest of the system.
+session hijacking:
+  words: [session hijacking, session cookies, session token, session tokens]
+  means: Using a stolen login token to get into an account without its password.
+hardcoded credentials:
+  words: [hardcoded credentials, hard-coded credentials]
+  means: A password built into a product that every copy shares.
+threat actor:
+  words: [threat actor, threat actors]
+  means: The person or group behind an attack.
+state-backed group:
+  words: [APT, advanced persistent threat, nation-state, state-sponsored, state-backed]
+  means: A skilled hacking group, usually paid for by a government.
+hack-for-hire:
+  words: [hack-for-hire, hackers for hire]
+  means: Hackers paid to break into targets chosen by a client.
+industrial control systems:
+  words: [industrial control systems, industrial control system, operational technology, ICS, OT, SCADA]
+  means: Computers that run physical equipment, such as power grids and factories.
+air gap:
+  words: [air gap, air-gapped, air gapping]
+  means: Keeping a system fully disconnected from other networks.
+firmware:
+  words: [firmware]
+  means: The built-in software that makes a device's hardware work.
+UEFI:
+  words: [UEFI]
+  means: The first software a computer runs when it is switched on.
+kernel:
+  words: [kernel]
+  means: The core of an operating system, with full control of the machine.
+hypervisor:
+  words: [hypervisor, hypervisors, ESXi, vCenter]
+  means: Software that runs many virtual computers on one real one.
+single sign-on:
+  words: [single sign-on, SSO, SAML]
+  means: One login that opens many services.
+OAuth:
+  words: [OAuth]
+  means: A way to let one app use another without sharing your password.
+API key:
+  words: [API key, API keys, API credentials, app secrets, application secrets]
+  means: A password that programs use to talk to each other.
+tenant:
+  words: [tenant, tenants]
+  means: One customer's separate space inside a shared cloud service.
+CI/CD:
+  words: [CI/CD, CI systems, GitHub Actions]
+  means: The automated process that builds and releases software.
+package registry:
+  words: [npm, PyPI, RubyGems, package registry]
+  means: A public library of ready-made code that other software is built from.
+prompt injection:
+  words: [prompt injection]
+  means: Hiding instructions in text so that an AI tool follows them.
+AI agent:
+  words: [AI agent, AI agents]
+  means: An AI program that can take actions by itself, such as running commands.
+EDR:
+  words: [EDR, endpoint detection and response]
+  means: Security software that watches computers for signs of an attack.
+SOC:
+  words: [SOC, security operations center]
+  means: The team that watches for attacks around the clock.
+honeypot:
+  words: [honeypot, honeypots]
+  means: A decoy system set up to attract and study attackers.
+post-quantum:
+  words: [post-quantum, PQC]
+  means: Encryption designed to hold up against future quantum computers.
+passkey:
+  words: [passkey, passkeys]
+  means: A login that uses your phone or computer instead of a password.
+KYC:
+  words: [KYC, Know Your Customer]
+  means: Identity checks that banks and exchanges run on their customers.
+end of support:
+  words: [end of support, end-of-support, end of life, end-of-life]
+  means: The maker has stopped releasing security fixes for it.
+CISA:
+  words: [CISA]
+  means: The US government's cybersecurity agency.
+Have I Been Pwned:
+  words: [Have I Been Pwned, HIBP]
+  means: A free site where you can check whether your email address was in a known breach.

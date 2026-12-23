@@ -1,206 +1,194 @@
 # ──────────────────────────────────────────────
-# Threat Brief — Configuration
+# Threat Brief: configuration
 # ──────────────────────────────────────────────
 
+# Where stories come from. Add or remove any RSS or Atom feed.
+#   official: true   government sources; their full text is public, so more of it is kept
 feeds:
   - name: The Hacker News
     url: https://feeds.feedburner.com/TheHackersNews
-  - name: Krebs on Security
-    url: https://krebsonsecurity.com/feed/
   - name: BleepingComputer
     url: https://www.bleepingcomputer.com/feed/
   - name: Dark Reading
     url: https://www.darkreading.com/rss.xml
-  - name: Threatpost
-    url: https://threatpost.com/feed/
-  - name: CISA Alerts
+  - name: Krebs on Security
+    url: https://krebsonsecurity.com/feed/
+  - name: The Record
+    url: https://therecord.media/feed
+  - name: SecurityWeek
+    url: https://www.securityweek.com/feed/
+  - name: CISA
     url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+    official: true
+  - name: UK NCSC
+    url: https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml
+    official: true
+  - name: JPCERT/CC
+    url: https://www.jpcert.or.jp/english/rss/jpcert-en.rdf
+    official: true
 
 # ──────────────────────────────────────────────
-# Threat tags — articles are auto-tagged when
-# the title or content contains these terms.
+# Tags and vendors
+#
+# Keywords match whole words only.
+#   phishing     any case, and the plural
+#   exploit*     any ending: exploited, exploiting, exploitation
+#   RAT          has a capital, so it must match exactly
 # ──────────────────────────────────────────────
 
 tag_keywords:
   zero-day:
     - zero-day
-    - zero day
     - 0-day
     - 0day
   ransomware:
     - ransomware
-    - ransom
   malware:
     - malware
-    - trojan
+    - trojan*
     - worm
-    - backdoor
+    - backdoor*
     - rootkit
+    - bootkit
     - spyware
-    - adware
     - botnet
-    - rat
+    - RAT
     - infostealer
+    - info-stealer
     - keylogger
+    - wiper
   phishing:
-    - phishing
-    - spear-phishing
+    - phish*
+    - spear-phish*
     - smishing
     - vishing
     - social engineering
-  cve:
-    - cve-
-    - "cve "
   vulnerability:
     - vulnerability
     - vulnerabilities
-    - rce
+    - flaw
+    - RCE
     - remote code execution
-    - sql injection
-    - xss
-    - cross-site
+    - SQL injection
+    - XSS
+    - cross-site scripting
     - buffer overflow
     - privilege escalation
+    - authentication bypass
   breach:
-    - breach
+    - breach*
     - data leak
-    - data exposure
-    - compromised
+    - leaked data
     - stolen data
-  exploit:
-    - exploit
-    - proof of concept
-    - poc
-    - weaponized
-  apt:
-    - apt
+    - data exposure
+  exploited:
+    - actively exploited
+    - active exploitation
+    - exploited in
+    - exploited by
+    - under attack
+    - Known Exploited Vulnerabilities
+  nation-state:
+    - APT
     - advanced persistent threat
     - nation-state
     - state-sponsored
+    - state-backed
+    - China-linked
+    - Iran-linked
+    - Russia-linked
+    - North Korea-linked
+  supply-chain:
+    - supply chain attack
+    - supply chain compromise
+    - poisoned package
+    - malicious package
   patch:
     - patch
+    - patches
+    - patched
     - security update
     - hotfix
     - firmware update
 
-# ──────────────────────────────────────────────
-# Vendor / technology tags — auto-detected
-# ──────────────────────────────────────────────
-
 vendor_keywords:
-  Microsoft:
-    - microsoft
-    - windows
-    - azure
-    - office 365
-    - exchange server
-    - outlook
-    - sharepoint
-    - active directory
-    - msft
-    - defender
-    - edge browser
-  Apple:
-    - apple
-    - macos
-    - ios vulnerability
-    - iphone
-    - safari
-    - webkit
-    - xcode
-  Google:
-    - google
-    - chrome
-    - chromium
-    - android
-    - gcp
-    - google cloud
-  Cisco:
-    - cisco
-    - ios xe
-    - webex
-    - meraki
-    - catalyst
-  VMware:
-    - vmware
-    - esxi
-    - vcenter
-    - vsphere
-    - broadcom vmware
-  Linux:
-    - linux
-    - ubuntu
-    - debian
-    - centos
-    - red hat
-    - rhel
-    - kernel vulnerability
-  AWS:
-    - "aws "
-    - amazon web services
-    - " s3 "
-    - " ec2 "
-  Fortinet:
-    - fortinet
-    - fortigate
-    - fortios
-    - fortimanager
-  Palo Alto:
-    - palo alto
-    - pan-os
-    - panorama
-    - prisma
-    - cortex xdr
-  Adobe:
-    - adobe
-    - acrobat
-    - reader
-    - coldfusion
-  Ivanti:
-    - ivanti
-    - pulse secure
-    - mobileiron
-  SAP:
-    - " sap "
-    - sap netweaver
-    - sap hana
-  Citrix:
-    - citrix
-    - netscaler
+  Microsoft: [Microsoft, Windows, Azure, Office 365, Exchange Server, SharePoint, Active Directory, Entra ID, ASP.NET]
+  Apple: [Apple, macOS, iPhone, iPad, iPadOS, iOS, Safari, WebKit, Xcode]
+  Google: [Google, Google Chrome, Chromium]
+  Android: [Android]
+  Chrome: [Chrome]
+  Firefox: [Firefox, Mozilla]
+  Linux: [Linux, Ubuntu, Debian, Red Hat, RHEL]
+  AWS: [AWS, Amazon Web Services, EC2]
+  Cisco: [Cisco, IOS XE, Webex, Meraki]
+  VMware: [VMware, ESXi, vCenter, vSphere]
+  Fortinet: [Fortinet, FortiGate, FortiOS, FortiManager, FortiWeb]
+  Palo Alto Networks: [Palo Alto Networks, PAN-OS, Cortex XDR]
+  Barracuda: [Barracuda]
+  SonicWall: [SonicWall]
+  Juniper: [Juniper Networks, Junos]
+  F5: [F5, BIG-IP]
+  Check Point: [Check Point]
+  Citrix: [Citrix, NetScaler]
+  Ivanti: [Ivanti, Pulse Secure]
+  SAP: [SAP, NetWeaver]
+  Oracle: [Oracle]
+  Adobe: [Adobe, Acrobat, ColdFusion]
+  Atlassian: [Atlassian, Confluence, Jira]
+  ServiceNow: [ServiceNow]
+  Salesforce: [Salesforce]
+  Okta: [Okta]
+  HPE: [HPE, Aruba]
+  Veeam: [Veeam]
+  Acronis: [Acronis]
+  ConnectWise: [ConnectWise, ScreenConnect]
+  TeamViewer: [TeamViewer]
+  Mitel: [Mitel]
+  GitHub: [GitHub]
+  GitLab: [GitLab]
+  Docker: [Docker]
+  Kubernetes: [Kubernetes]
+  Redis: [Redis]
+  PHP: [PHP]
+  Node.js: [Node.js]
+  Apache: [Apache]
+  Nginx: [NGINX, Nginx]
+  Jenkins: [Jenkins]
+  WordPress: [WordPress]
+  Drupal: [Drupal]
+  WhatsApp: [WhatsApp]
+  1Password: [1Password]
+  LastPass: [LastPass]
+  Siemens: [Siemens]
+  Schneider Electric: [Schneider Electric]
 
 # ──────────────────────────────────────────────
-# Personalization — highlight articles matching
-# your environment. No accounts needed.
+# Personalization (email only)
 # ──────────────────────────────────────────────
 
 personalization:
-  # Articles matching these vendors get a highlight
-  preferred_vendors: []
-  # Articles matching these keywords get a highlight
-  highlight_keywords: []
-  # Minimum severity to include in email (critical, high, medium, low)
-  email_min_severity: ""
+  # Stories that match move to the top of your email.
+  preferred_vendors: []     # names from the vendor list above, e.g. [Cisco, Microsoft]
+  highlight_keywords: []    # any words, e.g. [banking, Singapore]
 
 # ──────────────────────────────────────────────
 # Settings
 # ──────────────────────────────────────────────
 
 settings:
-  # IANA timezone for scheduling. The daily pipeline runs at 07:00 in this zone.
-  # Examples: America/New_York, America/Chicago, Europe/London, Asia/Tokyo
+  # IANA time zone for the archive dates and the 07:00 email.
+  # Examples: America/Chicago, Europe/London, Asia/Singapore
   timezone: "America/Chicago"
 
-  # Articles 0-7 days old appear on the homepage.
-  # Articles 7-30 days old move to the archive.
-  # Articles older than 30 days are deleted automatically.
-  active_days: 7
+  # The daily brief never takes longer than this to read.
+  brief_minutes: 10
+
+  # Stories stay in the archive for this many days.
   max_retention_days: 30
 
-  max_articles_per_day: 20
-  max_articles_per_page: 30
-  email_max_articles: 15
+  # Safety limit per day. If it is ever reached, the least important stories go first.
+  max_articles_per_day: 80
+
   site_title: Threat Brief
-  site_description: Daily cybersecurity intelligence briefing
-  # Set this to your GitHub Pages base URL after enabling Pages.
-  # Example: https://yourusername.github.io/threat-brief
-  site_base_url: ""
+  site_description: The day's cybersecurity news from around the world, in plain English and under ten minutes.
+  site_base_url: "https://gurumanie-singh.github.io/threat-brief"

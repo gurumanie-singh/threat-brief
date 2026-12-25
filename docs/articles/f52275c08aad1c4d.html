@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Latin America Sees Cyberattacks on Ports, Pipelines &amp; Manufacturing | Threat Brief</title>
-  <meta name="description" content="From the Port of Santos in Brazil to a pipeline in Argentina, cyberattacks are increasingly affecting industrial systems throughout the region.">
+  <title>Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version | Threat Brief</title>
+  <meta name="description" content="Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool&#39;s PostgreSQL connection code.">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Threat Brief">
-  <meta property="og:title" content="Latin America Sees Cyberattacks on Ports, Pipelines &amp; Manufacturing | Threat Brief">
-  <meta property="og:description" content="From the Port of Santos in Brazil to a pipeline in Argentina, cyberattacks are increasingly affecting industrial systems throughout the region.">
+  <meta property="og:title" content="Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version | Threat Brief">
+  <meta property="og:description" content="Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool&#39;s PostgreSQL connection code.">
   <meta property="og:image" content="https://threat-brief.forfriendsake.com/assets/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://threat-brief.forfriendsake.com/articles/dd66e1d432368516.html">
+  <link rel="canonical" href="https://threat-brief.forfriendsake.com/articles/f52275c08aad1c4d.html">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/icon-180.png">
   <link rel="manifest" href="../manifest.webmanifest">
@@ -38,20 +38,29 @@
     </div>
   </header>
   <main id="main">
-<article class="page wrap" data-tone="attacks">
+<article class="page wrap" data-tone="flaws">
   <div class="column">
-    <a class="back" href="../daily/2026-11-25.html">Everything from 25 November</a>
-    <p class="kicker"><span class="topic">Attack</span><span>Brazil, Argentina</span></p>
-    <h1>Latin America Sees Cyberattacks on Ports, Pipelines &amp; Manufacturing</h1>
-    <div class="meta"><span class="sources"><a href="https://www.darkreading.com/cyberattacks-data-breaches/latin-america-cyberattacks-ports-pipelines-manufacturing" target="_blank" rel="noopener">Dark Reading</a></span> <time datetime="2026-11-25T14:00:00Z">25 November, 08:00 CST</time></div>
-<p class="lead">From the Port of Santos in Brazil to a pipeline in Argentina, cyberattacks are increasingly affecting industrial systems throughout the region.</p>    <p class="source-links">
-      <a class="button" href="https://www.darkreading.com/cyberattacks-data-breaches/latin-america-cyberattacks-ports-pipelines-manufacturing" target="_blank" rel="noopener">Read it at Dark Reading</a>
+    <a class="back" href="../daily/2026-12-25.html">Everything from 25 December</a>
+    <p class="kicker"><span class="topic">Software flaw</span></p>
+    <h1>Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version</h1>
+    <div class="meta"><span class="sources"><a href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html" target="_blank" rel="noopener">The Hacker News</a></span> <time datetime="2026-12-25T15:53:47Z">25 December, 09:53 CST</time></div>
+<p class="lead">Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management tool&#39;s PostgreSQL connection code.</p>    <ul class="why">
+<li data-kind="power">They can let an attacker run their own code, with no login needed.</li>
+<li data-kind="score">Rated critical.</li>
+    </ul>
+<p class="todo"><strong>What to do</strong>If you use Docker, install the latest update.</p>    <p class="source-links">
+      <a class="button" href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html" target="_blank" rel="noopener">Read it at The Hacker News</a>
     </p>
     <section class="block">
-      <h2>Related stories</h2>
-      <ul class="rows">
-        <li><a href="../articles/ddfbe63ef07e5a12.html"><b>Port of Rotterdam Authority discloses data breach after cyberattack</b><span>BleepingComputer, 3 December</span></a></li>
-      </ul>
+      <h2>More from The Hacker News</h2>
+<p>Its maintainer rates the flaw 9.8 out of 10 in a security advisory published today and says the official Docker image is affected as it ships.</p>
+    </section>
+    <section class="block">
+      <h2>Words explained</h2>
+      <dl class="words">
+<dt>Pre-Auth</dt><dd>No login needed.</dd>
+<dt>RCE</dt><dd>An attacker can run their own programs on someone else&#39;s machine from a distance.</dd>
+      </dl>
     </section>
   </div>
 </article>

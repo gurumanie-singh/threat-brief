@@ -6,12 +6,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>26 December 2026 | Threat Brief</title>
-  <meta name="description" content="A quiet day. Nothing needed urgent action.">
+  <meta name="description" content="One software flaw was under attack. ">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Threat Brief">
   <meta property="og:title" content="26 December 2026 | Threat Brief">
-  <meta property="og:description" content="A quiet day. Nothing needed urgent action.">
+  <meta property="og:description" content="One software flaw was under attack. ">
   <meta property="og:image" content="https://threat-brief.forfriendsake.com/assets/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://threat-brief.forfriendsake.com/daily/2026-12-26.html">
@@ -31,9 +31,9 @@
         <a class="today" href="../index.html">Today</a>
         <a href="../archive/index.html">Archive</a>
       </nav>
-<a class="marker" id="marker" href="#brief" data-minutes="1" data-pace="200">
+<a class="marker" id="marker" href="#brief" data-minutes="2" data-pace="200">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="night" cx="12" cy="12" r="10"/><path class="daylight" d=""/></svg>
-  <span class="sr-only">Reading time left: </span><span id="minutes-left">1 min</span>
+  <span class="sr-only">Reading time left: </span><span id="minutes-left">2 min</span>
 </a>
 <button class="theme" id="theme" type="button" aria-label="Switch to light theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -44,14 +44,14 @@
   <main id="main">
 <section class="hero" aria-label="Today in one sentence">
   <div class="planet" id="sky" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
-  <canvas id="globe" aria-hidden="true" data-attacks="0"></canvas>
+  <canvas id="globe" aria-hidden="true" data-attacks="1"></canvas>
   <div class="wrap hero-text">
     <p class="hero-date">Saturday 26 December 2026</p>
-    <h1>A quiet day.</h1>
-    <p class="hero-detail">Nothing needed urgent action.</p>
+    <h1>One software flaw was under attack.</h1>
+    <p class="hero-detail"></p>
     <div class="hero-start">
       <a class="button" href="#brief">Start reading</a>
-      <p class="hero-count"><strong>2 stories, 1 minute</strong><br>
+      <p class="hero-count"><strong>4 stories, 2 minutes</strong><br>
 Everything reported that day</p>
     </div>
   </div>
@@ -62,12 +62,33 @@ Everything reported that day</p>
     <nav class="rail" aria-label="Sections">
       <div>
         <ol>
+          <li data-tone="alert"><a href="#fix-first">Fix first<span>1</span></a></li>
           <li><a href="#big-stories">Big stories<span>2</span></a></li>
+          <li data-tone="flaws"><a href="#flaws-and-fixes">Flaws and fixes<span>1</span></a></li>
         </ol>
         <button id="notes-switch" type="button" hidden>Hide word notes</button>
       </div>
     </nav>
     <div class="stories">
+      <section class="section" id="fix-first" aria-labelledby="h-fix-first" data-tone="alert">
+        <header class="section-head">
+          <h2 id="h-fix-first">Fix first</h2>
+<p>Flaws that are under attack, and critical ones to patch before they are.</p>        </header>
+        <article class="story full" id="s-a8ebbb4c82d59373" data-id="a8ebbb4c82d59373" data-tone="alert" data-words="78">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" target="_blank" rel="noopener">Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds</a></h3>
+    <p class="summary">Attackers exploited a bug in Coinbase&#39;s deposit processing today to steal the cryptocurrency exchange&#39;s own money, the company said. It called the loss &#34;a small amount&#34; of corporate cash and said the bug has been patched, that there was no access to its systems or accounts, and that customer funds were not affected.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using this now.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use the affected software, install the latest update.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" target="_blank" rel="noopener">The Hacker News</a> and <a href="https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-26T15:32:34Z">26 December, 09:32 CST</time>
+<a href="../articles/a8ebbb4c82d59373.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
       <section class="section" id="big-stories" aria-labelledby="h-big-stories">
         <header class="section-head">
           <h2 id="h-big-stories">Big stories</h2>
@@ -106,6 +127,21 @@ Everything reported that day</p>
       <span class="sources"><a href="https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html" target="_blank" rel="noopener">The Hacker News</a></span>
       <time datetime="2026-12-26T08:47:44Z">26 December, 02:47 CST</time>
 <a href="../articles/13844d5c61e25251.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
+      <section class="section" id="flaws-and-fixes" aria-labelledby="h-flaws-and-fixes" data-tone="flaws">
+        <header class="section-head">
+          <h2 id="h-flaws-and-fixes">Flaws and fixes</h2>
+        </header>
+        <article class="story short" id="s-01bd5d0672de6890" data-id="01bd5d0672de6890" data-tone="flaws" data-words="41">
+  <div>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/" target="_blank" rel="noopener">Kali Linux 2026.4 released with 5 new tools, GNOME 51</a></h3>
+    <p class="summary">Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-26T14:31:40Z">26 December, 08:31 CST</time>
+<a href="../articles/01bd5d0672de6890.html">Details</a>    </div>
   </div>
 </article>
       </section>

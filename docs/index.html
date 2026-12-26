@@ -31,9 +31,9 @@
         <a class="today" href="index.html" aria-current="page">Today</a>
         <a href="archive/index.html">Archive</a>
       </nav>
-<a class="marker" id="marker" href="#brief" data-minutes="3" data-pace="200">
+<a class="marker" id="marker" href="#brief" data-minutes="4" data-pace="200">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="night" cx="12" cy="12" r="10"/><path class="daylight" d=""/></svg>
-  <span class="sr-only">Reading time left: </span><span id="minutes-left">3 min</span>
+  <span class="sr-only">Reading time left: </span><span id="minutes-left">4 min</span>
 </a>
 <button class="theme" id="theme" type="button" aria-label="Switch to light theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -46,13 +46,13 @@
   <div class="planet" id="sky" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
   <canvas id="globe" aria-hidden="true" data-attacks="1"></canvas>
   <div class="wrap hero-text">
-    <p class="hero-date"><time id="today" datetime="2026-12-26T09:55:30Z">Saturday 26 December</time></p>
+    <p class="hero-date"><time id="today" datetime="2026-12-26T16:23:16Z">Saturday 26 December</time></p>
     <h1>One software flaw needs attention today.</h1>
     <p class="hero-detail">It is the first story below.</p>
     <div class="hero-start">
       <a class="button" href="#brief">Start reading</a>
-      <p class="hero-count"><strong>8 stories, 3 minutes</strong><br>
-<span id="updated">Updated <time datetime="2026-12-26T09:55:30Z">26 December, 03:55 CST</time></span></p>
+      <p class="hero-count"><strong>12 stories, 4 minutes</strong><br>
+<span id="updated">Updated <time datetime="2026-12-26T16:23:16Z">26 December, 10:23 CST</time></span></p>
     </div>
   </div>
   <a id="globe-label" href="#brief" tabindex="-1" aria-hidden="true"><b></b><span></span></a>
@@ -64,6 +64,8 @@
         <ol>
           <li data-tone="alert"><a href="#fix-first">Fix first<span>2</span></a></li>
           <li><a href="#big-stories">Big stories<span>5</span></a></li>
+          <li data-tone="breaches"><a href="#breaches">Breaches<span>2</span></a></li>
+          <li data-tone="flaws"><a href="#flaws-and-fixes">Flaws and fixes<span>2</span></a></li>
           <li data-tone="law"><a href="#law-and-policy">Law and policy<span>1</span></a></li>
         </ol>
         <button id="notes-switch" type="button" hidden>Hide word notes</button>
@@ -83,8 +85,8 @@
     </ul>
     <p class="todo"><strong>What to do</strong>If you use the affected software, install the latest update.</p>
     <div class="meta">
-      <span class="sources"><a href="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" target="_blank" rel="noopener">The Hacker News</a></span>
-      <time datetime="2026-12-25T17:19:21Z">25 December, 11:19 CST</time>
+      <span class="sources"><a href="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" target="_blank" rel="noopener">The Hacker News</a> and <a href="https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-26T15:32:34Z">26 December, 09:32 CST</time>
 <a href="articles/a8ebbb4c82d59373.html">Details</a>    </div>
   </div>
 </article>
@@ -130,6 +132,27 @@
   <dl>
     <div data-term="backdoor"><dt>backdoor</dt><dd>A hidden way back into a system after the first break-in.</dd></div>
     <div data-term="threat actor"><dt>threat actors</dt><dd>The person or group behind an attack.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-0eb5226f6d1cca01" data-id="0eb5226f6d1cca01" data-tone="flaws" data-words="83">
+  <div>
+<p class="kicker"><span class="topic">Software flaw</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html" target="_blank" rel="noopener">iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap</a></h3>
+    <p class="summary">A certificate flaw in iOS let a nearby attacker pose as an iPhone&#39;s owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported yesterday. Apple fixed the flaw, tracked as <button class="term" type="button" aria-expanded="false" aria-controls="notes-0eb5226f6d1cca01" data-term="CVE"><span class="nb">CVE-2026-114015</span></button>, on Monday in <span class="nb">iOS 27.3.1</span>.</p>
+    <ul class="why">
+      <li data-kind="score">Severity: <b>8.1</b> out of 10.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use an iPhone or iPad, install the latest update.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-25T06:53:34Z">25 December, 00:53 CST</time>
+<a href="articles/0eb5226f6d1cca01.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-0eb5226f6d1cca01">Explain CVE</button>
+    </div>
+  </div>
+<div class="notes" id="notes-0eb5226f6d1cca01" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="CVE"><dt>CVE</dt><dd>A public ID number for one specific flaw, so everyone can refer to the same thing.</dd></div>
   </dl>
 </div>
 </article>
@@ -191,20 +214,62 @@
   </dl>
 </div>
 </article>
-        <article class="story full" id="s-13844d5c61e25251" data-id="13844d5c61e25251" data-tone="breaches" data-words="59">
+      </section>
+      <section class="section" id="breaches" aria-labelledby="h-breaches" data-tone="breaches">
+        <header class="section-head">
+          <h2 id="h-breaches">Breaches</h2>
+        </header>
+        <article class="story short" id="s-13844d5c61e25251" data-id="13844d5c61e25251" data-tone="breaches" data-words="42">
   <div>
-<p class="kicker"><span class="topic">Data breach</span><span>Italy</span></p>
+<p class="kicker"><span>Italy</span></p>
     <h3><a href="https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html" target="_blank" rel="noopener">Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs</a></h3>
     <p class="summary">Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a &#34;limited number&#34; of customers.</p>
-    <ul class="why">
-      <li data-kind="data">Exposed: payment card details.</li>
-    </ul>
-    <p class="todo"><strong>What to do</strong>If this includes you, be wary of calls and emails that mention it.</p>
     <div class="meta">
       <span class="sources"><a href="https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html" target="_blank" rel="noopener">The Hacker News</a></span>
       <time datetime="2026-12-26T08:47:44Z">26 December, 02:47 CST</time>
 <a href="articles/13844d5c61e25251.html">Details</a>    </div>
   </div>
+</article>
+        <article class="story short" id="s-53c5b21ec8667b55" data-id="53c5b21ec8667b55" data-tone="breaches" data-words="66">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html" target="_blank" rel="noopener">Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL</a></h3>
+    <p class="summary">A bot account belonging to Eclipse Adoptium pointed the marketplace download link for a Linux build of Eclipse Temurin 17, the project&#39;s widely used free Java development kit, at an outside web host for just over four minutes yesterday.The altered listing carried fresh signatures that verify against the project&#39;s marketplace signing key…</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-25T06:09:38Z">25 December, 00:09 CST</time>
+<a href="articles/53c5b21ec8667b55.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
+      <section class="section" id="flaws-and-fixes" aria-labelledby="h-flaws-and-fixes" data-tone="flaws">
+        <header class="section-head">
+          <h2 id="h-flaws-and-fixes">Flaws and fixes</h2>
+        </header>
+        <article class="story short" id="s-01bd5d0672de6890" data-id="01bd5d0672de6890" data-tone="flaws" data-words="41">
+  <div>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/" target="_blank" rel="noopener">Kali Linux 2026.4 released with 5 new tools, GNOME 51</a></h3>
+    <p class="summary">Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-26T14:31:40Z">26 December, 08:31 CST</time>
+<a href="articles/01bd5d0672de6890.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story short" id="s-77412812a6f913e3" data-id="77412812a6f913e3" data-tone="flaws" data-words="41">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html" target="_blank" rel="noopener">Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track</a></h3>
+    <p class="summary">An nginx server that rejected a client&#39;s certificate accepted the same client&#39;s next request, because the failed first attempt had changed which certificate authorities the server trusted.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-25T09:15:38Z">25 December, 03:15 CST</time>
+<a href="articles/77412812a6f913e3.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-77412812a6f913e3">Explain CVEs</button>
+    </div>
+  </div>
+<div class="notes" id="notes-77412812a6f913e3" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="CVE" class="again"><dt>CVEs</dt><dd>A public ID number for one specific flaw, so everyone can refer to the same thing.</dd></div>
+  </dl>
+</div>
 </article>
       </section>
       <section class="section" id="law-and-policy" aria-labelledby="h-law-and-policy" data-tone="law">
@@ -229,15 +294,15 @@
   <div class="planet" id="horizon" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
   <div class="wrap">
     <h2>You’re caught up.</h2>
-    <p>That was everything from the last 24 hours. See you tomorrow.</p>
+    <p>That was everything from the last 36 hours. See you tomorrow.</p>
     <p class="end-links">
 <a class="button" href="daily/2026-12-25.html">Read Friday</a>      <a class="quiet-link" href="archive/index.html">Search the archive</a>
     </p>
     <div class="names">
       <h3>Names that kept coming up this week</h3>
       <ul>
-        <li><a href="archive/index.html?q=OpenAI">OpenAI <span>5</span></a></li>
-        <li><a href="archive/index.html?q=Anthropic">Anthropic <span>3</span></a></li>
+        <li><a href="archive/index.html?q=OpenAI">OpenAI <span>4</span></a></li>
+        <li><a href="archive/index.html?q=Christmas">Christmas <span>3</span></a></li>
         <li><a href="archive/index.html?q=Ivanti">Ivanti <span>3</span></a></li>
         <li><a href="archive/index.html?q=Movable">Movable <span>3</span></a></li>
         <li><a href="archive/index.html?q=Type">Type <span>3</span></a></li>

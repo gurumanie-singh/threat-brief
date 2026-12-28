@@ -6,12 +6,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>27 December 2026 | Threat Brief</title>
-  <meta name="description" content="Two breaches, and no urgent fixes. ">
+  <meta name="description" content="Two serious flaws needed a patch. They included Apache and Nginx.">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Threat Brief">
   <meta property="og:title" content="27 December 2026 | Threat Brief">
-  <meta property="og:description" content="Two breaches, and no urgent fixes. ">
+  <meta property="og:description" content="Two serious flaws needed a patch. They included Apache and Nginx.">
   <meta property="og:image" content="https://threat-brief.forfriendsake.com/assets/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://threat-brief.forfriendsake.com/daily/2026-12-27.html">
@@ -31,9 +31,9 @@
         <a class="today" href="../index.html">Today</a>
         <a href="../archive/index.html">Archive</a>
       </nav>
-<a class="marker" id="marker" href="#brief" data-minutes="1" data-pace="200">
+<a class="marker" id="marker" href="#brief" data-minutes="3" data-pace="200">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="night" cx="12" cy="12" r="10"/><path class="daylight" d=""/></svg>
-  <span class="sr-only">Reading time left: </span><span id="minutes-left">1 min</span>
+  <span class="sr-only">Reading time left: </span><span id="minutes-left">3 min</span>
 </a>
 <button class="theme" id="theme" type="button" aria-label="Switch to light theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -47,11 +47,11 @@
   <canvas id="globe" aria-hidden="true" data-attacks="0"></canvas>
   <div class="wrap hero-text">
     <p class="hero-date">Sunday 27 December 2026</p>
-    <h1>Two breaches, and no urgent fixes.</h1>
-    <p class="hero-detail"></p>
+    <h1>Two serious flaws needed a patch.</h1>
+    <p class="hero-detail">They included Apache and Nginx.</p>
     <div class="hero-start">
       <a class="button" href="#brief">Start reading</a>
-      <p class="hero-count"><strong>2 stories, 1 minute</strong><br>
+      <p class="hero-count"><strong>7 stories, 3 minutes</strong><br>
 Everything reported that day</p>
     </div>
   </div>
@@ -62,12 +62,55 @@ Everything reported that day</p>
     <nav class="rail" aria-label="Sections">
       <div>
         <ol>
-          <li><a href="#big-stories">Big stories<span>2</span></a></li>
+          <li data-tone="alert"><a href="#fix-first">Fix first<span>2</span></a></li>
+          <li><a href="#big-stories">Big stories<span>4</span></a></li>
+          <li data-tone="flaws"><a href="#flaws-and-fixes">Flaws and fixes<span>1</span></a></li>
         </ol>
         <button id="notes-switch" type="button" hidden>Hide word notes</button>
       </div>
     </nav>
     <div class="stories">
+      <section class="section" id="fix-first" aria-labelledby="h-fix-first" data-tone="alert">
+        <header class="section-head">
+          <h2 id="h-fix-first">Fix first</h2>
+<p>Flaws that are under attack, and critical ones to patch before they are.</p>        </header>
+        <article class="story full" id="s-2f30e5a02ae03d11" data-id="2f30e5a02ae03d11" data-tone="flaws" data-words="66">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html" target="_blank" rel="noopener">Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled</a></h3>
+    <p class="summary">A critical flaw in the Apache ActiveMQ Classic message broker can allow an attacker to run code without logging in on any installation that keeps a WebSocket connector enabled and reachable.</p>
+    <ul class="why">
+      <li data-kind="power">It lets an attacker run their own code, with no login needed.</li>
+      <li data-kind="score">Rated critical.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use Apache products, install the latest update.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-28T04:16:20Z">27 December, 22:16 CST</time>
+<a href="../articles/2f30e5a02ae03d11.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-2f30e5a02ae03d11">Explain Unauthenticated and RCE</button>
+    </div>
+  </div>
+<div class="notes" id="notes-2f30e5a02ae03d11" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="unauthenticated"><dt>Unauthenticated</dt><dd>No login needed.</dd></div>
+    <div data-term="remote code execution"><dt>RCE</dt><dd>An attacker can run their own programs on someone else&#39;s machine from a distance.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-7cc094fa2f89a235" data-id="7cc094fa2f89a235" data-tone="flaws" data-words="63">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html" target="_blank" rel="noopener">Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups</a></h3>
+    <p class="summary">A critical flaw in the Cacti network monitoring tool lets someone with no login create a permanent administrator account, a researcher has found. The bypass works only where nginx hands requests to PHP-FPM without first checking that the requested file exists.</p>
+    <ul class="why">
+      <li data-kind="power">An attacker needs no login.</li>
+      <li data-kind="score">Rated critical.</li>
+    </ul>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-28T05:46:55Z">27 December, 23:46 CST</time>
+<a href="../articles/7cc094fa2f89a235.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
       <section class="section" id="big-stories" aria-labelledby="h-big-stories">
         <header class="section-head">
           <h2 id="h-big-stories">Big stories</h2>
@@ -94,10 +137,58 @@ Everything reported that day</p>
     <h3><a href="https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/" target="_blank" rel="noopener">Rogers warns of data breach impacting internet and TV customers</a></h3>
     <p class="summary">Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information.</p>
     <div class="meta">
-      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/" target="_blank" rel="noopener">BleepingComputer</a></span>
-      <time datetime="2026-12-27T15:37:46Z">27 December, 09:37 CST</time>
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/" target="_blank" rel="noopener">SecurityWeek</a></span>
+      <time datetime="2026-12-28T05:41:08Z">27 December, 23:41 CST</time>
+<a href="../articles/ad80d5d4278b8236.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story full" id="s-e62bf5fa70dfb69d" data-id="e62bf5fa70dfb69d" data-tone="flaws" data-words="86">
+  <div>
+<p class="kicker"><span class="topic">Software flaw</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html" target="_blank" rel="noopener">Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks</a></h3>
+    <p class="summary">Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor&#39;s strict modeline setting, which limits what a file is allowed to change, does not prevent it.</p>
+    <ul class="why">
+      <li data-kind="power">It lets an attacker run their own code.</li>
+      <li data-kind="score">Severity: <b>8.5</b> out of 10.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use Vim, install the latest update.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-28T03:04:29Z">27 December, 21:04 CST</time>
+<a href="../articles/e62bf5fa70dfb69d.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story full" id="s-537a7182dd06bc31" data-id="537a7182dd06bc31" data-tone="breaches" data-words="55">
+  <div>
+<p class="kicker"><span class="topic">Data breach</span><span>France</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html" target="_blank" rel="noopener">Intruder Breached Mistral AI&#39;s Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved</a></h3>
+    <p class="summary">An unidentified intruder accessed a limited number of Vibe sandboxes in early November, the French company Mistral AI told affected customers in an email last week. The sandboxes are temporary cloud workspaces where its Vibe assistant runs coding and office tasks.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-28T04:34:56Z">27 December, 22:34 CST</time>
+<a href="../articles/537a7182dd06bc31.html">Details</a>    </div>
+  </div>
+</article>
+      </section>
+      <section class="section" id="flaws-and-fixes" aria-labelledby="h-flaws-and-fixes" data-tone="flaws">
+        <header class="section-head">
+          <h2 id="h-flaws-and-fixes">Flaws and fixes</h2>
+        </header>
+        <article class="story short" id="s-437520e5ad64af61" data-id="437520e5ad64af61" data-tone="flaws" data-words="53">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" target="_blank" rel="noopener">Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public</a></h3>
+    <p class="summary">Attackers can run code on HaloPSA servers without signing in by using an exploit chain published yesterday that includes working <button class="term" type="button" aria-expanded="false" aria-controls="notes-437520e5ad64af61" data-term="proof of concept">proof-of-concept</button> code, according to the researcher who developed it and the security companies that reviewed his code.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-28T03:49:24Z">27 December, 21:49 CST</time>
+<a href="../articles/437520e5ad64af61.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-437520e5ad64af61">Explain proof-of-concept</button>
     </div>
   </div>
+<div class="notes" id="notes-437520e5ad64af61" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="proof of concept"><dt>proof-of-concept</dt><dd>Working demo code that shows a flaw can really be used.</dd></div>
+  </dl>
+</div>
 </article>
       </section>
     </div>
@@ -122,7 +213,7 @@ Everything reported that day</p>
     </div>
   </footer>
   <script src="../assets/app.js?v=c6dc9859" defer></script>
-<script id="globe-places" type="application/json">[{"alert": false, "at": [56.0, -100.0], "count": 1, "name": "Canada", "story": "s-ad80d5d4278b8236", "title": "Rogers warns of data breach impacting internet and TV customers", "tone": "breaches"}, {"alert": false, "at": [53.5, -1.8], "count": 1, "name": "United Kingdom", "story": "s-f861fd8b77e3e9ac", "title": "Vodafone data breach exposes banking details of some UK customers", "tone": "breaches"}]</script>
+<script id="globe-places" type="application/json">[{"alert": false, "at": [56.0, -100.0], "count": 1, "name": "Canada", "story": "s-ad80d5d4278b8236", "title": "Rogers warns of data breach impacting internet and TV customers", "tone": "breaches"}, {"alert": false, "at": [46.6, 2.4], "count": 1, "name": "France", "story": "s-537a7182dd06bc31", "title": "Intruder Breached Mistral AI\u0027s Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved", "tone": "breaches"}, {"alert": false, "at": [53.5, -1.8], "count": 1, "name": "United Kingdom", "story": "s-f861fd8b77e3e9ac", "title": "Vodafone data breach exposes banking details of some UK customers", "tone": "breaches"}]</script>
 <script src="../assets/globe.js?v=305430d6" defer></script>
 </body>
 </html>

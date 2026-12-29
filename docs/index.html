@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Threat Brief: Two software flaws are being attacked right now.</title>
-  <meta name="description" content="Two software flaws are being attacked right now. Start with the first section.">
+  <title>Threat Brief: Four software flaws are being attacked right now.</title>
+  <meta name="description" content="Four software flaws are being attacked right now. Start with the first section.">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Threat Brief">
-  <meta property="og:title" content="Threat Brief: Two software flaws are being attacked right now.">
-  <meta property="og:description" content="Two software flaws are being attacked right now. Start with the first section.">
+  <meta property="og:title" content="Threat Brief: Four software flaws are being attacked right now.">
+  <meta property="og:description" content="Four software flaws are being attacked right now. Start with the first section.">
   <meta property="og:image" content="https://threat-brief.forfriendsake.com/assets/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://threat-brief.forfriendsake.com/">
@@ -31,9 +31,9 @@
         <a class="today" href="index.html" aria-current="page">Today</a>
         <a href="archive/index.html">Archive</a>
       </nav>
-<a class="marker" id="marker" href="#brief" data-minutes="5" data-pace="200">
+<a class="marker" id="marker" href="#brief" data-minutes="7" data-pace="200">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="night" cx="12" cy="12" r="10"/><path class="daylight" d=""/></svg>
-  <span class="sr-only">Reading time left: </span><span id="minutes-left">5 min</span>
+  <span class="sr-only">Reading time left: </span><span id="minutes-left">7 min</span>
 </a>
 <button class="theme" id="theme" type="button" aria-label="Switch to light theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -44,15 +44,15 @@
   <main id="main">
 <section class="hero" aria-label="Today in one sentence">
   <div class="planet" id="sky" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
-  <canvas id="globe" aria-hidden="true" data-attacks="2"></canvas>
+  <canvas id="globe" aria-hidden="true" data-attacks="4"></canvas>
   <div class="wrap hero-text">
-    <p class="hero-date"><time id="today" datetime="2026-12-28T17:46:47Z">Monday 28 December</time></p>
-    <h1>Two software flaws are being attacked right now.</h1>
+    <p class="hero-date"><time id="today" datetime="2026-12-29T01:52:38Z">Monday 28 December</time></p>
+    <h1>Four software flaws are being attacked right now.</h1>
     <p class="hero-detail">Start with the first section.</p>
     <div class="hero-start">
       <a class="button" href="#brief">Start reading</a>
-      <p class="hero-count"><strong>22 stories, 5 minutes</strong><br>
-<span id="updated">Updated <time datetime="2026-12-28T17:46:47Z">28 December, 11:46 CST</time></span></p>
+      <p class="hero-count"><strong>27 stories, 7 minutes</strong><br>
+<span id="updated">Updated <time datetime="2026-12-29T01:52:38Z">28 December, 19:52 CST</time></span></p>
     </div>
   </div>
   <a id="globe-label" href="#brief" tabindex="-1" aria-hidden="true"><b></b><span></span></a>
@@ -62,13 +62,13 @@
     <nav class="rail" aria-label="Sections">
       <div>
         <ol>
-          <li data-tone="alert"><a href="#fix-first">Fix first<span>4</span></a></li>
+          <li data-tone="alert"><a href="#fix-first">Fix first<span>5</span></a></li>
           <li><a href="#big-stories">Big stories<span>5</span></a></li>
-          <li data-tone="breaches"><a href="#breaches">Breaches<span>1</span></a></li>
-          <li data-tone="attacks"><a href="#attacks-and-scams">Attacks and scams<span>5</span></a></li>
-          <li data-tone="flaws"><a href="#flaws-and-fixes">Flaws and fixes<span>2</span></a></li>
-          <li data-tone="law"><a href="#law-and-policy">Law and policy<span>2</span></a></li>
-          <li data-tone="research"><a href="#research-and-industry">Research and industry<span>3</span></a></li>
+          <li data-tone="breaches"><a href="#breaches">Breaches<span>2</span></a></li>
+          <li data-tone="attacks"><a href="#attacks-and-scams">Attacks and scams<span>7</span></a></li>
+          <li data-tone="flaws"><a href="#flaws-and-fixes">Flaws and fixes<span>1</span></a></li>
+          <li data-tone="law"><a href="#law-and-policy">Law and policy<span>3</span></a></li>
+          <li data-tone="research"><a href="#research-and-industry">Research and industry<span>4</span></a></li>
         </ol>
         <button id="notes-switch" type="button" hidden>Hide word notes</button>
       </div>
@@ -78,6 +78,53 @@
         <header class="section-head">
           <h2 id="h-fix-first">Fix first</h2>
 <p>Flaws that are under attack, and critical ones to patch before they are.</p>        </header>
+        <article class="story full" id="s-661fa1d1af16f089" data-id="661fa1d1af16f089" data-tone="alert" data-words="70">
+  <div>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/" target="_blank" rel="noopener">HaloPSA urges self-hosted users to go offline amid <span class="nb">zero-day</span> attacks</a></h3>
+    <p class="summary">Hackers are exploiting a critical vulnerability in unpatched, self-hosted HaloPSA platforms used by IT service providers, after the exploit code became publicly available.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using this now.</li>
+      <li data-kind="nofix">There is no fix yet.</li>
+      <li data-kind="power">It lets an attacker run their own code.</li>
+      <li data-kind="score">Rated critical.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use HaloPSA, check the maker&#39;s advice on limiting the risk until a fix is out.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-28T19:59:35Z">28 December, 13:59 CST</time>
+<a href="articles/661fa1d1af16f089.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-661fa1d1af16f089">Explain zero-day</button>
+    </div>
+  </div>
+<div class="notes" id="notes-661fa1d1af16f089" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="zero-day"><dt>zero-day</dt><dd>A flaw attackers can use before its maker has a fix ready.</dd></div>
+  </dl>
+</div>
+</article>
+        <article class="story full" id="s-0fbccced66f35f52" data-id="0fbccced66f35f52" data-tone="alert" data-words="65">
+  <div>
+<p class="kicker"><span>United States</span></p>
+    <h3><a href="https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Adds Three Known Exploited Vulnerabilities to Catalog</a></h3>
+    <p class="summary"><button class="term" type="button" aria-expanded="false" aria-controls="notes-0fbccced66f35f52" data-term="CISA">CISA</button> has added three new vulnerabilities to its <button class="term" type="button" aria-expanded="false" aria-controls="notes-0fbccced66f35f52" data-term="KEV">Known Exploited Vulnerabilities</button> (KEV) Catalog, based on evidence of active exploitation.</p>
+    <ul class="why">
+      <li data-kind="attack">Attackers are using at least one of these now.</li>
+      <li data-kind="power">They can let an attacker in without a valid login.</li>
+      <li data-kind="score">Severity: up to <b>9.8</b> out of 10.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If you use the affected software, install the latest update.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a></span>
+      <time datetime="2026-12-28T12:00:00Z">28 December, 06:00 CST</time>
+<a href="articles/0fbccced66f35f52.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-0fbccced66f35f52">Explain CISA and Known Exploited Vulnerabilities</button>
+    </div>
+  </div>
+<div class="notes" id="notes-0fbccced66f35f52" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="CISA"><dt>CISA</dt><dd>The US government&#39;s cybersecurity agency.</dd></div>
+    <div data-term="KEV"><dt>Known Exploited Vulnerabilities</dt><dd>The US government&#39;s list of flaws that attackers are confirmed to be using.</dd></div>
+  </dl>
+</div>
+</article>
         <article class="story full" id="s-9dd2a9d403efebc9" data-id="9dd2a9d403efebc9" data-tone="alert" data-words="57">
   <div>
     <h3><a href="https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/" target="_blank" rel="noopener">Coinbase confirms Christmas Day exploit after $<span class="nb">80 million</span> in crypto withdrawals</a></h3>
@@ -85,7 +132,6 @@
     <ul class="why">
       <li data-kind="attack">Attackers are using this now.</li>
     </ul>
-    <p class="todo"><strong>What to do</strong>If you use the affected software, install the latest update.</p>
     <div class="meta">
       <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/" target="_blank" rel="noopener">BleepingComputer</a>, <a href="https://therecord.media/coinbase-crypto-theft-cyberattack" target="_blank" rel="noopener">The Record</a> and <a href="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" target="_blank" rel="noopener">The Hacker News</a></span>
       <time datetime="2026-12-28T16:45:00Z">28 December, 10:45 CST</time>
@@ -113,7 +159,7 @@
   </div>
 <div class="notes" id="notes-5d4e81f4ac541622" role="note" aria-label="Words explained">
   <dl>
-    <div data-term="zero-day"><dt>Zero-Days</dt><dd>A flaw attackers can use before its maker has a fix ready.</dd></div>
+    <div data-term="zero-day" class="again"><dt>Zero-Days</dt><dd>A flaw attackers can use before its maker has a fix ready.</dd></div>
   </dl>
 </div>
 </article>
@@ -139,20 +185,6 @@
   </dl>
 </div>
 </article>
-        <article class="story full" id="s-7cc094fa2f89a235" data-id="7cc094fa2f89a235" data-tone="flaws" data-words="63">
-  <div>
-    <h3><a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html" target="_blank" rel="noopener">Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups</a></h3>
-    <p class="summary">A critical flaw in the Cacti network monitoring tool lets someone with no login create a permanent administrator account, a researcher has found. The bypass works only where nginx hands requests to PHP-FPM without first checking that the requested file exists.</p>
-    <ul class="why">
-      <li data-kind="power">An attacker needs no login.</li>
-      <li data-kind="score">Rated critical.</li>
-    </ul>
-    <div class="meta">
-      <span class="sources"><a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html" target="_blank" rel="noopener">The Hacker News</a></span>
-      <time datetime="2026-12-28T05:46:55Z">27 December, 23:46 CST</time>
-<a href="articles/7cc094fa2f89a235.html">Details</a>    </div>
-  </div>
-</article>
       </section>
       <section class="section" id="big-stories" aria-labelledby="h-big-stories">
         <header class="section-head">
@@ -174,6 +206,21 @@
 <a href="articles/f861fd8b77e3e9ac.html">Details</a>    </div>
   </div>
 </article>
+        <article class="story full" id="s-7cc094fa2f89a235" data-id="7cc094fa2f89a235" data-tone="flaws" data-words="63">
+  <div>
+<p class="kicker"><span class="topic">Software flaw</span></p>
+    <h3><a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html" target="_blank" rel="noopener">Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups</a></h3>
+    <p class="summary">A critical flaw in the Cacti network monitoring tool lets someone with no login create a permanent administrator account, a researcher has found. The bypass works only where nginx hands requests to PHP-FPM without first checking that the requested file exists.</p>
+    <ul class="why">
+      <li data-kind="power">An attacker needs no login.</li>
+      <li data-kind="score">Rated critical.</li>
+    </ul>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-28T05:46:55Z">27 December, 23:46 CST</time>
+<a href="articles/7cc094fa2f89a235.html">Details</a>    </div>
+  </div>
+</article>
         <article class="story full" id="s-dcf5239d69a548d5" data-id="dcf5239d69a548d5" data-tone="breaches" data-words="32">
   <div>
 <p class="kicker"><span class="topic">Data breach</span><span>France</span></p>
@@ -185,15 +232,15 @@
 <a href="articles/dcf5239d69a548d5.html">Details</a>    </div>
   </div>
 </article>
-        <article class="story full" id="s-ad80d5d4278b8236" data-id="ad80d5d4278b8236" data-tone="breaches" data-words="34">
+        <article class="story full" id="s-61c0198e8ba651d8" data-id="61c0198e8ba651d8" data-tone="breaches" data-words="32">
   <div>
-<p class="kicker"><span class="topic">Data breach</span><span>Canada</span></p>
-    <h3><a href="https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/" target="_blank" rel="noopener">Rogers warns of data breach impacting internet and TV customers</a></h3>
-    <p class="summary">Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information.</p>
+<p class="kicker"><span class="topic">Data breach</span><span>United States</span></p>
+    <h3><a href="https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/" target="_blank" rel="noopener">Blackboard Breach Triggers Global Learning Platform Outage</a></h3>
+    <p class="summary">The outage hit customers in the Americas, Europe, the Middle East, Africa, and Asia Pacific, and also affected the company’s US government cloud.</p>
     <div class="meta">
-      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/" target="_blank" rel="noopener">SecurityWeek</a></span>
-      <time datetime="2026-12-28T05:41:08Z">27 December, 23:41 CST</time>
-<a href="articles/ad80d5d4278b8236.html">Details</a>    </div>
+      <span class="sources"><a href="https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/" target="_blank" rel="noopener">SecurityWeek</a> and <a href="https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-28T21:37:41Z">28 December, 15:37 CST</time>
+<a href="articles/61c0198e8ba651d8.html">Details</a>    </div>
   </div>
 </article>
         <article class="story full" id="s-3726221214fddeb8" data-id="3726221214fddeb8" data-tone="attacks" data-words="42">
@@ -207,31 +254,31 @@
     </div>
   </div>
 </article>
-        <article class="story full" id="s-11ee83b71d583d02" data-id="11ee83b71d583d02" data-tone="law" data-words="48">
-  <div>
-<p class="kicker"><span class="topic">Law</span></p>
-    <h3><a href="https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html" target="_blank" rel="noopener">Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic</a></h3>
-    <p class="summary">Google on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to crack widely-used cryptographic schemes, following similar moves by Anthropic and OpenAI.</p>
-    <div class="meta">
-      <span class="sources"><a href="https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html" target="_blank" rel="noopener">The Hacker News</a></span>
-      <time datetime="2026-12-28T15:47:05Z">28 December, 09:47 CST</time>
-<a href="articles/11ee83b71d583d02.html">Details</a>    </div>
-  </div>
-</article>
       </section>
       <section class="section" id="breaches" aria-labelledby="h-breaches" data-tone="breaches">
         <header class="section-head">
           <h2 id="h-breaches">Breaches</h2>
         </header>
-        <article class="story short" id="s-61c0198e8ba651d8" data-id="61c0198e8ba651d8" data-tone="breaches" data-words="32">
+        <article class="story short" id="s-ce6bdfdd518b2703" data-id="ce6bdfdd518b2703" data-tone="breaches" data-words="35">
   <div>
-<p class="kicker"><span>United States</span></p>
-    <h3><a href="https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/" target="_blank" rel="noopener">Blackboard Breach Triggers Global Learning Platform Outage</a></h3>
-    <p class="summary">The outage hit customers in the Americas, Europe, the Middle East, Africa, and Asia Pacific, and also affected the company’s US government cloud.</p>
+<p class="kicker"><span>Japan</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/" target="_blank" rel="noopener">Japan suspends some online services after My Number Portal breach</a></h3>
+    <p class="summary">Japan&#39;s Digital Agency has disclosed a cybersecurity incident involving unauthorized access to government application systems that has potentially exposed the data of 300,000 people.</p>
     <div class="meta">
-      <span class="sources"><a href="https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/" target="_blank" rel="noopener">SecurityWeek</a></span>
-      <time datetime="2026-12-28T09:04:53Z">28 December, 03:04 CST</time>
-<a href="articles/61c0198e8ba651d8.html">Details</a>    </div>
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-28T22:51:08Z">28 December, 16:51 CST</time>
+<a href="articles/ce6bdfdd518b2703.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story short" id="s-ad80d5d4278b8236" data-id="ad80d5d4278b8236" data-tone="breaches" data-words="34">
+  <div>
+<p class="kicker"><span>Canada</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/" target="_blank" rel="noopener">Rogers warns of data breach impacting internet and TV customers</a></h3>
+    <p class="summary">Canadian telecommunications giant Rogers Communications is warning customers of a data breach after attackers gained access to an internal system containing customer information.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://www.securityweek.com/canadian-telecom-giant-rogers-discloses-second-data-breach-of-2026/" target="_blank" rel="noopener">SecurityWeek</a></span>
+      <time datetime="2026-12-28T05:41:08Z">27 December, 23:41 CST</time>
+<a href="articles/ad80d5d4278b8236.html">Details</a>    </div>
   </div>
 </article>
       </section>
@@ -239,6 +286,26 @@
         <header class="section-head">
           <h2 id="h-attacks-and-scams">Attacks and scams</h2>
         </header>
+        <article class="story short" id="s-1f242251486d0042" data-id="1f242251486d0042" data-tone="attacks" data-words="24">
+  <div>
+    <h3><a href="https://therecord.media/arizona-cyberattack-university-ai" target="_blank" rel="noopener">University of Arizona delays classes after cyberattack</a></h3>
+    <p class="summary">A cyberattack forced the University of Arizona to shut down most campus systems and delay winter classes.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://therecord.media/arizona-cyberattack-university-ai" target="_blank" rel="noopener">The Record</a></span>
+      <time datetime="2026-12-28T19:15:00Z">28 December, 13:15 CST</time>
+<a href="articles/1f242251486d0042.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story short" id="s-01a39d834a021ead" data-id="01a39d834a021ead" data-tone="attacks" data-words="42">
+  <div>
+    <h3><a href="https://therecord.media/cyberattack-disrupts-access-to-science-journals" target="_blank" rel="noopener">Cyberattack disrupts access to hundreds of scientific journals</a></h3>
+    <p class="summary">Springer Nature, which reportedly hosts more than 13 percent of the world’s scientific papers, said in a Sunday press release that there is no evidence that research records have been affected by the breach.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://therecord.media/cyberattack-disrupts-access-to-science-journals" target="_blank" rel="noopener">The Record</a></span>
+      <time datetime="2026-12-28T18:59:00Z">28 December, 12:59 CST</time>
+    </div>
+  </div>
+</article>
         <article class="story short" id="s-9527bc7319f56b9f" data-id="9527bc7319f56b9f" data-tone="attacks" data-words="36">
   <div>
 <p class="kicker"><span>Germany</span></p>
@@ -327,27 +394,21 @@
 <a href="articles/e62bf5fa70dfb69d.html">Details</a>    </div>
   </div>
 </article>
-        <article class="story short" id="s-437520e5ad64af61" data-id="437520e5ad64af61" data-tone="flaws" data-words="53">
-  <div>
-    <h3><a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" target="_blank" rel="noopener">Halo Takes Its Entire Hosted PSA Platform Offline After a No-Login Exploit for HaloPSA Goes Public</a></h3>
-    <p class="summary">Attackers can run code on HaloPSA servers without signing in by using an exploit chain published yesterday that includes working <button class="term" type="button" aria-expanded="false" aria-controls="notes-437520e5ad64af61" data-term="proof of concept">proof-of-concept</button> code, according to the researcher who developed it and the security companies that reviewed his code.</p>
-    <div class="meta">
-      <span class="sources"><a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" target="_blank" rel="noopener">The Hacker News</a></span>
-      <time datetime="2026-12-28T03:49:24Z">27 December, 21:49 CST</time>
-<a href="articles/437520e5ad64af61.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-437520e5ad64af61">Explain proof-of-concept</button>
-    </div>
-  </div>
-<div class="notes" id="notes-437520e5ad64af61" role="note" aria-label="Words explained">
-  <dl>
-    <div data-term="proof of concept"><dt>proof-of-concept</dt><dd>Working demo code that shows a flaw can really be used.</dd></div>
-  </dl>
-</div>
-</article>
       </section>
       <section class="section" id="law-and-policy" aria-labelledby="h-law-and-policy" data-tone="law">
         <header class="section-head">
           <h2 id="h-law-and-policy">Law and policy</h2>
         </header>
+        <article class="story short" id="s-11ee83b71d583d02" data-id="11ee83b71d583d02" data-tone="law" data-words="48">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html" target="_blank" rel="noopener">Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic</a></h3>
+    <p class="summary">Google on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to crack widely-used cryptographic schemes, following similar moves by Anthropic and OpenAI.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-28T15:47:05Z">28 December, 09:47 CST</time>
+<a href="articles/11ee83b71d583d02.html">Details</a>    </div>
+  </div>
+</article>
         <article class="story short" id="s-edf6d6ad548dcded" data-id="edf6d6ad548dcded" data-tone="law" data-words="50">
   <div>
 <p class="kicker"><span>France</span></p>
@@ -411,6 +472,17 @@
 <a href="articles/3fcf9249790555bd.html">Details</a>    </div>
   </div>
 </article>
+        <article class="story short" id="s-a1e024ca6a0487b5" data-id="a1e024ca6a0487b5" data-tone="research" data-words="39">
+  <div>
+<p class="kicker"><span>United States</span></p>
+    <h3><a href="https://www.darkreading.com/cyber-risk/tour-of-hacktivism-united-states" target="_blank" rel="noopener">A Tour of Hacktivism in the United States</a></h3>
+    <p class="summary">Dark Reading Confidential Episode 24: Threat landscape experts offer an overview of hacktivism in the US, including what is and isn&#39;t hacktivism, and who needs to care about it.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.darkreading.com/cyber-risk/tour-of-hacktivism-united-states" target="_blank" rel="noopener">Dark Reading</a></span>
+      <time datetime="2026-12-28T14:30:00Z">28 December, 08:30 CST</time>
+    </div>
+  </div>
+</article>
       </section>
     </div>
   </div>
@@ -426,9 +498,9 @@
     <div class="names">
       <h3>Names that kept coming up this week</h3>
       <ul>
-        <li><a href="archive/index.html?q=OpenAI">OpenAI <span>5</span></a></li>
         <li><a href="archive/index.html?q=Anthropic">Anthropic <span>4</span></a></li>
         <li><a href="archive/index.html?q=Christmas">Christmas <span>4</span></a></li>
+        <li><a href="archive/index.html?q=OpenAI">OpenAI <span>4</span></a></li>
         <li><a href="archive/index.html?q=Asia">Asia <span>3</span></a></li>
         <li><a href="archive/index.html?q=Ivanti">Ivanti <span>3</span></a></li>
         <li><a href="archive/index.html?q=Movable">Movable <span>3</span></a></li>
@@ -445,7 +517,7 @@
     </div>
   </footer>
   <script src="assets/app.js?v=c6dc9859" defer></script>
-<script id="globe-places" type="application/json">[{"alert": false, "at": [46.6, 2.4], "count": 2, "name": "France", "story": "s-dcf5239d69a548d5", "title": "Mistral AI discloses breach, asks users to rotate credentials", "tone": "breaches"}, {"alert": false, "at": [56.0, -100.0], "count": 1, "name": "Canada", "story": "s-ad80d5d4278b8236", "title": "Rogers warns of data breach impacting internet and TV customers", "tone": "breaches"}, {"alert": false, "at": [51.1, 10.4], "count": 1, "name": "Germany", "story": "s-9527bc7319f56b9f", "title": "Cyberattack targets Hamburg hacker conference, sends fake security warnings to attendees", "tone": "attacks"}, {"alert": false, "at": [52.2, 5.4], "count": 1, "name": "Netherlands", "story": "s-f3f895784bb67bef", "title": "Dutch Court Bans Sales of Meta Glasses in the Netherlands Over Privacy Concerns", "tone": "law"}, {"alert": false, "at": [52.1, 19.4], "count": 1, "name": "Poland", "story": "s-3726221214fddeb8", "title": "Cyberattack on Krakow disrupts parking payments, municipal services", "tone": "attacks"}, {"alert": false, "at": [53.5, -1.8], "count": 1, "name": "United Kingdom", "story": "s-f861fd8b77e3e9ac", "title": "Vodafone data breach exposes banking details of some UK customers", "tone": "breaches"}, {"alert": false, "at": [39.5, -98.0], "count": 1, "name": "United States", "story": "s-61c0198e8ba651d8", "title": "Blackboard Breach Triggers Global Learning Platform Outage", "tone": "breaches"}]</script>
+<script id="globe-places" type="application/json">[{"alert": true, "at": [39.5, -98.0], "count": 3, "name": "United States", "story": "s-0fbccced66f35f52", "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog", "tone": "alert"}, {"alert": false, "at": [46.6, 2.4], "count": 2, "name": "France", "story": "s-dcf5239d69a548d5", "title": "Mistral AI discloses breach, asks users to rotate credentials", "tone": "breaches"}, {"alert": false, "at": [56.0, -100.0], "count": 1, "name": "Canada", "story": "s-ad80d5d4278b8236", "title": "Rogers warns of data breach impacting internet and TV customers", "tone": "breaches"}, {"alert": false, "at": [51.1, 10.4], "count": 1, "name": "Germany", "story": "s-9527bc7319f56b9f", "title": "Cyberattack targets Hamburg hacker conference, sends fake security warnings to attendees", "tone": "attacks"}, {"alert": false, "at": [36.5, 138.0], "count": 1, "name": "Japan", "story": "s-ce6bdfdd518b2703", "title": "Japan suspends some online services after My Number Portal breach", "tone": "breaches"}, {"alert": false, "at": [52.2, 5.4], "count": 1, "name": "Netherlands", "story": "s-f3f895784bb67bef", "title": "Dutch Court Bans Sales of Meta Glasses in the Netherlands Over Privacy Concerns", "tone": "law"}, {"alert": false, "at": [52.1, 19.4], "count": 1, "name": "Poland", "story": "s-3726221214fddeb8", "title": "Cyberattack on Krakow disrupts parking payments, municipal services", "tone": "attacks"}, {"alert": false, "at": [53.5, -1.8], "count": 1, "name": "United Kingdom", "story": "s-f861fd8b77e3e9ac", "title": "Vodafone data breach exposes banking details of some UK customers", "tone": "breaches"}]</script>
 <script src="assets/globe.js?v=305430d6" defer></script>
 </body>
 </html>

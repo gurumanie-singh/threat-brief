@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Threat Brief: Five software flaws are being attacked right now.</title>
-  <meta name="description" content="Five software flaws are being attacked right now. If you use bytedance, Validator or SonicWall products, start with the first section.">
+  <title>Threat Brief: Three software flaws are being attacked right now.</title>
+  <meta name="description" content="Three software flaws are being attacked right now. If you use bytedance or Validator products, start with the first section.">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Threat Brief">
-  <meta property="og:title" content="Threat Brief: Five software flaws are being attacked right now.">
-  <meta property="og:description" content="Five software flaws are being attacked right now. If you use bytedance, Validator or SonicWall products, start with the first section.">
+  <meta property="og:title" content="Threat Brief: Three software flaws are being attacked right now.">
+  <meta property="og:description" content="Three software flaws are being attacked right now. If you use bytedance or Validator products, start with the first section.">
   <meta property="og:image" content="https://threat-brief.forfriendsake.com/assets/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://threat-brief.forfriendsake.com/">
@@ -31,9 +31,9 @@
         <a class="today" href="index.html" aria-current="page">Today</a>
         <a href="archive/index.html">Archive</a>
       </nav>
-<a class="marker" id="marker" href="#brief" data-minutes="7" data-pace="200">
+<a class="marker" id="marker" href="#brief" data-minutes="5" data-pace="200">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="night" cx="12" cy="12" r="10"/><path class="daylight" d=""/></svg>
-  <span class="sr-only">Reading time left: </span><span id="minutes-left">7 min</span>
+  <span class="sr-only">Reading time left: </span><span id="minutes-left">5 min</span>
 </a>
 <button class="theme" id="theme" type="button" aria-label="Switch to light theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -44,15 +44,15 @@
   <main id="main">
 <section class="hero" aria-label="Today in one sentence">
   <div class="planet" id="sky" aria-hidden="true"><i class="air"></i><i class="glow"></i><i class="body"></i><i class="rim"></i></div>
-  <canvas id="globe" aria-hidden="true" data-attacks="5"></canvas>
+  <canvas id="globe" aria-hidden="true" data-attacks="3"></canvas>
   <div class="wrap hero-text">
-    <p class="hero-date"><time id="today" datetime="2026-12-30T06:21:39Z">Wednesday 30 December</time></p>
-    <h1>Five software flaws are being attacked right now.</h1>
-    <p class="hero-detail">If you use bytedance, Validator or SonicWall products, start with the first section.</p>
+    <p class="hero-date"><time id="today" datetime="2026-12-30T15:07:04Z">Wednesday 30 December</time></p>
+    <h1>Three software flaws are being attacked right now.</h1>
+    <p class="hero-detail">If you use bytedance or Validator products, start with the first section.</p>
     <div class="hero-start">
       <a class="button" href="#brief">Start reading</a>
-      <p class="hero-count"><strong>26 stories, 7 minutes</strong><br>
-<span id="updated">Updated <time datetime="2026-12-30T06:21:39Z">30 December, 00:21 CST</time></span></p>
+      <p class="hero-count"><strong>21 stories, 5 minutes</strong><br>
+<span id="updated">Updated <time datetime="2026-12-30T15:07:04Z">30 December, 09:07 CST</time></span></p>
     </div>
   </div>
   <a id="globe-label" href="#brief" tabindex="-1" aria-hidden="true"><b></b><span></span></a>
@@ -62,13 +62,12 @@
     <nav class="rail" aria-label="Sections">
       <div>
         <ol>
-          <li data-tone="alert"><a href="#fix-first">Fix first<span>5</span></a></li>
+          <li data-tone="alert"><a href="#fix-first">Fix first<span>3</span></a></li>
           <li><a href="#big-stories">Big stories<span>5</span></a></li>
           <li data-tone="breaches"><a href="#breaches">Breaches<span>2</span></a></li>
-          <li data-tone="attacks"><a href="#attacks-and-scams">Attacks and scams<span>3</span></a></li>
-          <li data-tone="flaws"><a href="#flaws-and-fixes">Flaws and fixes<span>3</span></a></li>
-          <li data-tone="law"><a href="#law-and-policy">Law and policy<span>1</span></a></li>
-          <li data-tone="research"><a href="#research-and-industry">Research and industry<span>7</span></a></li>
+          <li data-tone="attacks"><a href="#attacks-and-scams">Attacks and scams<span>4</span></a></li>
+          <li data-tone="flaws"><a href="#flaws-and-fixes">Flaws and fixes<span>4</span></a></li>
+          <li data-tone="research"><a href="#research-and-industry">Research and industry<span>3</span></a></li>
         </ol>
         <button id="notes-switch" type="button" hidden>Hide word notes</button>
       </div>
@@ -78,30 +77,6 @@
         <header class="section-head">
           <h2 id="h-fix-first">Fix first</h2>
 <p>Flaws that are under attack, and critical ones to patch before they are.</p>        </header>
-        <article class="story full" id="s-057c05d156312807" data-id="057c05d156312807" data-tone="alert" data-words="60">
-  <div>
-    <h3><a href="https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/" target="_blank" rel="noopener">HaloPSA <span class="nb">Zero-Day</span> Halo2Shell Exploited One Day After Disclosure</a></h3>
-    <p class="summary">Halo has patched all hosted instances, but <button class="term" type="button" aria-expanded="false" aria-controls="notes-057c05d156312807" data-term="threat actor">threat actors</button> are targeting self-hosted deployments.</p>
-    <ul class="why">
-      <li data-kind="attack">Attackers are using this now.</li>
-      <li data-kind="nofix">There is no fix yet.</li>
-      <li data-kind="power">It lets an attacker run their own code.</li>
-      <li data-kind="score">Rated critical.</li>
-    </ul>
-    <p class="todo"><strong>What to do</strong>If you use the affected software, check the maker&#39;s advice on limiting the risk until a fix is out.</p>
-    <div class="meta">
-      <span class="sources"><a href="https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/" target="_blank" rel="noopener">SecurityWeek</a>, <a href="https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html" target="_blank" rel="noopener">The Hacker News</a> and <a href="https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/" target="_blank" rel="noopener">BleepingComputer</a></span>
-      <time datetime="2026-12-29T10:25:43Z">29 December, 04:25 CST</time>
-<a href="articles/057c05d156312807.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-057c05d156312807">Explain Zero-Day and threat actors</button>
-    </div>
-  </div>
-<div class="notes" id="notes-057c05d156312807" role="note" aria-label="Words explained">
-  <dl>
-    <div data-term="zero-day"><dt>Zero-Day</dt><dd>A flaw attackers can use before its maker has a fix ready.</dd></div>
-    <div data-term="threat actor"><dt>threat actors</dt><dd>The person or group behind an attack.</dd></div>
-  </dl>
-</div>
-</article>
         <article class="story full" id="s-7c577155f8ddb340" data-id="7c577155f8ddb340" data-tone="alert" data-words="74">
   <div>
     <h3><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/" target="_blank" rel="noopener">Hackers exploit critical RCE flaw in ByteDance AI agent</a></h3>
@@ -114,8 +89,8 @@
     </ul>
     <p class="todo"><strong>What to do</strong>If you use bytedance, check the maker&#39;s advice on limiting the risk until a fix is out.</p>
     <div class="meta">
-      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html" target="_blank" rel="noopener">The Hacker News</a></span>
-      <time datetime="2026-12-29T19:17:32Z">29 December, 13:17 CST</time>
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/" target="_blank" rel="noopener">BleepingComputer</a>, <a href="https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/" target="_blank" rel="noopener">SecurityWeek</a> and <a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-30T08:22:42Z">30 December, 02:22 CST</time>
 <a href="articles/7c577155f8ddb340.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-7c577155f8ddb340">Explain RCE and AI agent</button>
     </div>
   </div>
@@ -150,29 +125,6 @@
   </dl>
 </div>
 </article>
-        <article class="story full" id="s-016aef5a13078328" data-id="016aef5a13078328" data-tone="alert" data-words="68">
-  <div>
-<p class="kicker"><span>United States</span></p>
-    <h3><a href="https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/" target="_blank" rel="noopener">CISA confirms SonicWall auth bypass now exploited in attacks</a></h3>
-    <p class="summary">The US Cybersecurity and Infrastructure Security Agency (<button class="term" type="button" aria-expanded="false" aria-controls="notes-016aef5a13078328" data-term="CISA">CISA</button>) has confirmed that a recently patched SonicWall <button class="term" type="button" aria-expanded="false" aria-controls="notes-016aef5a13078328" data-term="authentication bypass">authentication bypass</button> flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday.</p>
-    <ul class="why">
-      <li data-kind="attack">Attackers are using this now.</li>
-      <li data-kind="power">It lets an attacker in without a valid login.</li>
-    </ul>
-    <p class="todo"><strong>What to do</strong>If you use SonicWall products, install the latest update.</p>
-    <div class="meta">
-      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html" target="_blank" rel="noopener">The Hacker News</a></span>
-      <time datetime="2026-12-29T12:03:05Z">29 December, 06:03 CST</time>
-<a href="articles/016aef5a13078328.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-016aef5a13078328">Explain CISA and authentication bypass</button>
-    </div>
-  </div>
-<div class="notes" id="notes-016aef5a13078328" role="note" aria-label="Words explained">
-  <dl>
-    <div data-term="CISA" class="again"><dt>CISA</dt><dd>The US government&#39;s cybersecurity agency.</dd></div>
-    <div data-term="authentication bypass"><dt>authentication bypass</dt><dd>Getting past the login without a valid password.</dd></div>
-  </dl>
-</div>
-</article>
         <article class="story full" id="s-2f9f75afb24ba616" data-id="2f9f75afb24ba616" data-tone="alert" data-words="54">
   <div>
     <h3><a href="https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/" target="_blank" rel="noopener">PaperCut Rolls Out Patches for Exploited <span class="nb">Zero-Days</span></a></h3>
@@ -190,7 +142,7 @@
   </div>
 <div class="notes" id="notes-2f9f75afb24ba616" role="note" aria-label="Words explained">
   <dl>
-    <div data-term="zero-day" class="again"><dt>Zero-Days</dt><dd>A flaw attackers can use before its maker has a fix ready.</dd></div>
+    <div data-term="zero-day"><dt>Zero-Days</dt><dd>A flaw attackers can use before its maker has a fix ready.</dd></div>
     <div data-term="remote code execution" class="again"><dt>remote code execution</dt><dd>An attacker can run their own programs on someone else&#39;s machine from a distance.</dd></div>
     <div data-term="code execution"><dt>code execution</dt><dd>An attacker can make the machine run programs of their choosing.</dd></div>
   </dl>
@@ -201,27 +153,6 @@
         <header class="section-head">
           <h2 id="h-big-stories">Big stories</h2>
 <p>The rest of the news, most important first.</p>        </header>
-        <article class="story full" id="s-671bd9f750c0fb5b" data-id="671bd9f750c0fb5b" data-tone="breaches" data-words="48">
-  <div>
-<p class="kicker"><span class="topic">Data breach</span></p>
-    <h3><a href="https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/" target="_blank" rel="noopener">Citrix discloses breach, urges customers to rotate credentials</a></h3>
-    <p class="summary">Citrix warned customers that attackers who breached its Endpoint Management cloud service on Christmas Eve stole sensitive data, including credentials and <button class="term" type="button" aria-expanded="false" aria-controls="notes-671bd9f750c0fb5b" data-term="API key">API keys</button>.</p>
-    <ul class="why">
-      <li data-kind="data">Exposed: passwords.</li>
-    </ul>
-    <p class="todo"><strong>What to do</strong>If you have an account there, change that password, and anywhere else you used it.</p>
-    <div class="meta">
-      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/" target="_blank" rel="noopener">BleepingComputer</a>, <a href="https://therecord.media/citrix-cyberattack-breach-cloud" target="_blank" rel="noopener">The Record</a>, <a href="https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/" target="_blank" rel="noopener">SecurityWeek</a> and <a href="https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html" target="_blank" rel="noopener">The Hacker News</a></span>
-      <time datetime="2026-12-29T13:30:00Z">29 December, 07:30 CST</time>
-<a href="articles/671bd9f750c0fb5b.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-671bd9f750c0fb5b">Explain API keys</button>
-    </div>
-  </div>
-<div class="notes" id="notes-671bd9f750c0fb5b" role="note" aria-label="Words explained">
-  <dl>
-    <div data-term="API key"><dt>API keys</dt><dd>A password that programs use to talk to each other.</dd></div>
-  </dl>
-</div>
-</article>
         <article class="story full" id="s-3c1a40c2abd14acc" data-id="3c1a40c2abd14acc" data-tone="breaches" data-words="37">
   <div>
 <p class="kicker"><span class="topic">Data breach</span></p>
@@ -235,48 +166,9 @@
   </div>
 <div class="notes" id="notes-3c1a40c2abd14acc" role="note" aria-label="Words explained">
   <dl>
-    <div data-term="threat actor" class="again"><dt>threat actor</dt><dd>The person or group behind an attack.</dd></div>
+    <div data-term="threat actor"><dt>threat actor</dt><dd>The person or group behind an attack.</dd></div>
   </dl>
 </div>
-</article>
-        <article class="story full" id="s-a6a1413b1a4a134c" data-id="a6a1413b1a4a134c" data-tone="flaws" data-words="78">
-  <div>
-<p class="kicker"><span class="topic">Software flaw</span></p>
-    <h3><a href="https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html" target="_blank" rel="noopener">Laravel Livewire Patches Critical Flaw That Could Let Unauthenticated Attackers Execute PHP Code</a></h3>
-    <p class="summary">Livewire, a full-stack framework for Laravel, has released patches for a critical security flaw that, if successfully exploited, could result in <button class="term" type="button" aria-expanded="false" aria-controls="notes-a6a1413b1a4a134c" data-term="remote code execution">remote code execution</button>. The vulnerability, which does not have a CVE identifier, is tracked by the GitHub Security Advisories (GHSA) identifier GHSA-cj62-77f8-5j8p.</p>
-    <ul class="why">
-      <li data-kind="power">It lets an attacker run their own code, with no login needed.</li>
-      <li data-kind="score">Rated critical.</li>
-    </ul>
-    <p class="todo"><strong>What to do</strong>If you use PHP, install the latest update.</p>
-    <div class="meta">
-      <span class="sources"><a href="https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html" target="_blank" rel="noopener">The Hacker News</a></span>
-      <time datetime="2026-12-29T12:31:15Z">29 December, 06:31 CST</time>
-<a href="articles/a6a1413b1a4a134c.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-a6a1413b1a4a134c">Explain Unauthenticated and remote code execution</button>
-    </div>
-  </div>
-<div class="notes" id="notes-a6a1413b1a4a134c" role="note" aria-label="Words explained">
-  <dl>
-    <div data-term="unauthenticated"><dt>Unauthenticated</dt><dd>No login needed.</dd></div>
-    <div data-term="remote code execution" class="again"><dt>remote code execution</dt><dd>An attacker can run their own programs on someone else&#39;s machine from a distance.</dd></div>
-    <div data-term="code execution" class="again"><dt>code execution</dt><dd>An attacker can make the machine run programs of their choosing.</dd></div>
-  </dl>
-</div>
-</article>
-        <article class="story full" id="s-e43d2ab33791836a" data-id="e43d2ab33791836a" data-tone="breaches" data-words="83">
-  <div>
-<p class="kicker"><span class="topic">Data breach</span><span>United States</span></p>
-    <h3><a href="https://therecord.media/yale-new-haven-health-to-pay-7-million-for-breach" target="_blank" rel="noopener">Yale New Haven Health to pay $<span class="nb">7 million</span> for cybersecurity failings leading to 2025 breach</a></h3>
-    <p class="summary">The attorneys general of New York, Connecticut and Massachusetts alleged that a hacker gained access to the academic health system — and data for about <span class="nb">5.83 million</span> patients — after a firewall engineer temporarily turned off multifactor identification protocols that protected its virtual private network in October 2024.</p>
-    <ul class="why">
-      <li data-kind="people">About <b>5.83 million</b> patients affected.</li>
-    </ul>
-    <p class="todo"><strong>What to do</strong>If this includes you, be wary of calls and emails that mention it.</p>
-    <div class="meta">
-      <span class="sources"><a href="https://therecord.media/yale-new-haven-health-to-pay-7-million-for-breach" target="_blank" rel="noopener">The Record</a></span>
-      <time datetime="2026-12-29T13:27:00Z">29 December, 07:27 CST</time>
-    </div>
-  </div>
 </article>
         <article class="story full" id="s-438dfb1f106c074b" data-id="438dfb1f106c074b" data-tone="attacks" data-words="33">
   <div>
@@ -284,9 +176,47 @@
     <h3><a href="https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/" target="_blank" rel="noopener">Wyoming declares state of emergency after flood of cyberattacks</a></h3>
     <p class="summary">The State of Wyoming declared a state of emergency on Monday following multiple cyberattacks, the most recent of which affected government systems this month.</p>
     <div class="meta">
-      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://therecord.media/wyoming-state-government-cyberattacks" target="_blank" rel="noopener">The Record</a></span>
-      <time datetime="2026-12-29T21:19:00Z">29 December, 15:19 CST</time>
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/" target="_blank" rel="noopener">BleepingComputer</a>, <a href="https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/" target="_blank" rel="noopener">SecurityWeek</a> and <a href="https://therecord.media/wyoming-state-government-cyberattacks" target="_blank" rel="noopener">The Record</a></span>
+      <time datetime="2026-12-30T09:03:21Z">30 December, 03:03 CST</time>
 <a href="articles/438dfb1f106c074b.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story full" id="s-893e63a0e58fc135" data-id="893e63a0e58fc135" data-tone="breaches" data-words="47">
+  <div>
+<p class="kicker"><span class="topic">Data breach</span></p>
+    <h3><a href="https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/" target="_blank" rel="noopener">Oscar Health Data Breaches Impact <span class="nb">8.1 Million</span> People</a></h3>
+    <p class="summary">Contact information, Social Security numbers, and health insurance details were stolen in three separate incidents.</p>
+    <ul class="why">
+      <li data-kind="people"><b>8.1 million</b> people affected.</li>
+      <li data-kind="data">Exposed: health records and Social Security numbers.</li>
+    </ul>
+    <p class="todo"><strong>What to do</strong>If this includes you, be wary of calls and emails that mention it.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/" target="_blank" rel="noopener">SecurityWeek</a></span>
+      <time datetime="2026-12-30T09:06:43Z">30 December, 03:06 CST</time>
+<a href="articles/893e63a0e58fc135.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story full" id="s-b42734cd3daabd0c" data-id="b42734cd3daabd0c" data-tone="attacks" data-words="33">
+  <div>
+<p class="kicker"><span class="topic">Attack</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/" target="_blank" rel="noopener">Coinbase says Christmas Day hack didn&#39;t affect customer funds</a></h3>
+    <p class="summary">Coinbase, one of the world&#39;s largest cryptocurrency exchanges, says that attackers behind a crypto theft incident on Christmas Day didn&#39;t steal any customer funds.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/" target="_blank" rel="noopener">BleepingComputer</a>, <a href="https://therecord.media/coinbase-crypto-theft-cyberattack" target="_blank" rel="noopener">The Record</a> and <a href="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-30T09:16:32Z">30 December, 03:16 CST</time>
+<a href="articles/b42734cd3daabd0c.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story full" id="s-b55af9a3ba3c7543" data-id="b55af9a3ba3c7543" data-tone="breaches" data-words="30">
+  <div>
+<p class="kicker"><span class="topic">Data breach</span></p>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/" target="_blank" rel="noopener">Apache Software Foundation discloses breach, resets credentials</a></h3>
+    <p class="summary">The Apache Software Foundation (ASF) disclosed a security breach after attackers gained access to internal systems and backups in an early December incident.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-30T13:58:29Z">30 December, 07:58 CST</time>
+<a href="articles/b55af9a3ba3c7543.html">Details</a>    </div>
   </div>
 </article>
       </section>
@@ -294,85 +224,113 @@
         <header class="section-head">
           <h2 id="h-breaches">Breaches</h2>
         </header>
-        <article class="story short" id="s-a50e7e49aa80f78d" data-id="a50e7e49aa80f78d" data-tone="breaches" data-words="33">
+        <article class="story short" id="s-ffb571d09b2a0170" data-id="ffb571d09b2a0170" data-tone="breaches" data-words="20">
   <div>
-    <h3><a href="https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/" target="_blank" rel="noopener">Red Hat takes Ansible Galaxy offline following security breach</a></h3>
-    <p class="summary">Red Hat has taken its Ansible Galaxy community hub offline while it investigates a security breach that cybersecurity firm Lava reported over the weekend.</p>
+    <h3><a href="https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/" target="_blank" rel="noopener">ezTaxReturn Data Breach Impacts <span class="nb">2.6 Million</span> People</a></h3>
+    <p class="summary">ezTaxReturn provides online services for preparing and filing federal and state tax returns.</p>
     <div class="meta">
-      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/" target="_blank" rel="noopener">BleepingComputer</a>, <a href="https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/" target="_blank" rel="noopener">SecurityWeek</a> and <a href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html" target="_blank" rel="noopener">The Hacker News</a></span>
-      <time datetime="2026-12-29T13:00:19Z">29 December, 07:00 CST</time>
-<a href="articles/a50e7e49aa80f78d.html">Details</a>    </div>
+      <span class="sources"><a href="https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/" target="_blank" rel="noopener">SecurityWeek</a></span>
+      <time datetime="2026-12-30T07:23:20Z">30 December, 01:23 CST</time>
+    </div>
   </div>
 </article>
-        <article class="story short" id="s-c9334b028e28afc6" data-id="c9334b028e28afc6" data-tone="breaches" data-words="65">
+        <article class="story short" id="s-fbc54e10e779fe0c" data-id="fbc54e10e779fe0c" data-tone="breaches" data-words="38">
   <div>
-    <h3><a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html" target="_blank" rel="noopener">Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials</a></h3>
-    <p class="summary">An intruder gained access to some of the Apache Software Foundation&#39;s internal systems, backups, and the credentials stored there, the foundation said in a security notice posted last week. The way in was a public demo of Apache Syncope, the foundation&#39;s own identity management software, and the intrusion was identified on December 8.</p>
+<p class="kicker"><span>Uzbekistan</span></p>
+    <h3><a href="https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan" target="_blank" rel="noopener">AI agents breached dozens of systems in Uzbekistan hacking campaign</a></h3>
+    <p class="summary">A hacker used autonomous artificial intelligence to scan Uzbekistan’s internet infrastructure and reportedly gained access to dozens of systems in approximately 16 hours, according to new research.</p>
     <div class="meta">
-      <span class="sources"><a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html" target="_blank" rel="noopener">The Hacker News</a></span>
-      <time datetime="2026-12-30T02:38:42Z">29 December, 20:38 CST</time>
-<a href="articles/c9334b028e28afc6.html">Details</a>    </div>
+      <span class="sources"><a href="https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan" target="_blank" rel="noopener">The Record</a></span>
+      <time datetime="2026-12-30T13:00:00Z">30 December, 07:00 CST</time>
+      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-fbc54e10e779fe0c">Explain AI agents</button>
+    </div>
   </div>
+<div class="notes" id="notes-fbc54e10e779fe0c" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="AI agent" class="again"><dt>AI agents</dt><dd>An AI program that can take actions by itself, such as running commands.</dd></div>
+  </dl>
+</div>
 </article>
       </section>
       <section class="section" id="attacks-and-scams" aria-labelledby="h-attacks-and-scams" data-tone="attacks">
         <header class="section-head">
           <h2 id="h-attacks-and-scams">Attacks and scams</h2>
         </header>
-        <article class="story short" id="s-2365dbacf9204a11" data-id="2365dbacf9204a11" data-tone="attacks" data-words="40">
+        <article class="story short" id="s-cb501b50595e081f" data-id="cb501b50595e081f" data-tone="attacks" data-words="45">
   <div>
-    <h3><a href="https://www.darkreading.com/cybersecurity-operations/ai-adoption-risks-corrected-act-now" target="_blank" rel="noopener">3 AI Adoption Risks That Can Be Corrected — If You Act Now</a></h3>
-    <p class="summary">Rapid deployment of AI has expanded enterprise attack surfaces with insecure MCP servers, over-privileged agents, and other issues that <button class="term" type="button" aria-expanded="false" aria-controls="notes-2365dbacf9204a11" data-term="threat actor">threat actors</button> are all too eager to weaponize.</p>
+    <h3><a href="https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html" target="_blank" rel="noopener">New macOS RPG Stealer Poses as Chrome Update to Steal Passwords and Hijack Browser Sessions</a></h3>
+    <p class="summary">Cybersecurity researchers have disclosed a new macOS <button class="term" type="button" aria-expanded="false" aria-controls="notes-cb501b50595e081f" data-term="infostealer">information stealer</button> named RPG Stealer that masquerades as a Google Chrome updater and can harvest a wide range of data from compromised Macs.</p>
     <div class="meta">
-      <span class="sources"><a href="https://www.darkreading.com/cybersecurity-operations/ai-adoption-risks-corrected-act-now" target="_blank" rel="noopener">Dark Reading</a></span>
-      <time datetime="2026-12-29T14:30:00Z">29 December, 08:30 CST</time>
-      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-2365dbacf9204a11">Explain threat actors</button>
+      <span class="sources"><a href="https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-30T11:42:48Z">30 December, 05:42 CST</time>
+<a href="articles/cb501b50595e081f.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-cb501b50595e081f">Explain information stealer</button>
     </div>
   </div>
-<div class="notes" id="notes-2365dbacf9204a11" role="note" aria-label="Words explained">
+<div class="notes" id="notes-cb501b50595e081f" role="note" aria-label="Words explained">
   <dl>
-    <div data-term="threat actor" class="again"><dt>threat actors</dt><dd>The person or group behind an attack.</dd></div>
+    <div data-term="infostealer"><dt>information stealer</dt><dd>Malware that copies saved passwords, login cookies and crypto wallets.</dd></div>
   </dl>
 </div>
 </article>
-        <article class="story short" id="s-fc1a4a8b4bc722ef" data-id="fc1a4a8b4bc722ef" data-tone="attacks" data-words="38">
+        <article class="story short" id="s-20148ae136200e71" data-id="20148ae136200e71" data-tone="attacks" data-words="31">
   <div>
-    <h3><a href="https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html" target="_blank" rel="noopener">A Defensive Framework to Mitigate Agentic Attacks</a></h3>
-    <p class="summary">The intrusion attack no longer needs a person Attackers now hand the whole intrusion to software. Agentic offensive frameworks give <button class="term" type="button" aria-expanded="false" aria-controls="notes-fc1a4a8b4bc722ef" data-term="AI agent">AI agents</button> a goal and a set of ordinary hacking tools.</p>
+<p class="kicker"><span>Slovakia</span></p>
+    <h3><a href="https://therecord.media/slovakia-cyberattack-government-office" target="_blank" rel="noopener">Slovakia confirms cyberattack on government systems</a></h3>
+    <p class="summary">Slovakia’s Government Office — a body supporting the prime minister and cabinet — has taken some services offline as a precaution following a cyberattack.</p>
     <div class="meta">
-      <span class="sources"><a href="https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html" target="_blank" rel="noopener">The Hacker News</a></span>
-      <time datetime="2026-12-29T12:15:11Z">29 December, 06:15 CST</time>
-<a href="articles/fc1a4a8b4bc722ef.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-fc1a4a8b4bc722ef">Explain AI agents</button>
+      <span class="sources"><a href="https://therecord.media/slovakia-cyberattack-government-office" target="_blank" rel="noopener">The Record</a></span>
+      <time datetime="2026-12-30T13:15:00Z">30 December, 07:15 CST</time>
+<a href="articles/20148ae136200e71.html">Details</a>    </div>
+  </div>
+</article>
+        <article class="story short" id="s-d41b4d3eb487022b" data-id="d41b4d3eb487022b" data-tone="attacks" data-words="53">
+  <div>
+    <h3><a href="https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html" target="_blank" rel="noopener">Thousands of iPhones Infected With Malware That Reads C2 Addresses Hidden in Brand Logos</a></h3>
+    <p class="summary">An active campaign has been observed using stolen images of well-known logos to conceal the <button class="term" type="button" aria-expanded="false" aria-controls="notes-d41b4d3eb487022b" data-term="command and control">command-and-control</button> (C2) servers of a data stealer that has infected thousands of iPhones across more than 90 countries and territories in late December 2026.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-30T07:57:59Z">30 December, 01:57 CST</time>
+<a href="articles/d41b4d3eb487022b.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-d41b4d3eb487022b">Explain command-and-control</button>
     </div>
   </div>
-<div class="notes" id="notes-fc1a4a8b4bc722ef" role="note" aria-label="Words explained">
+<div class="notes" id="notes-d41b4d3eb487022b" role="note" aria-label="Words explained">
   <dl>
-    <div data-term="AI agent" class="again"><dt>AI agents</dt><dd>An AI program that can take actions by itself, such as running commands.</dd></div>
+    <div data-term="command and control"><dt>command-and-control</dt><dd>The server attackers use to send orders to hacked machines.</dd></div>
   </dl>
 </div>
 </article>
-        <article class="story short" id="s-e2081f98f00a3617" data-id="e2081f98f00a3617" data-tone="attacks" data-words="31">
+        <article class="story short" id="s-545b18c9fdb38e41" data-id="545b18c9fdb38e41" data-tone="attacks" data-words="37">
   <div>
-<p class="kicker"><span>Germany</span></p>
-    <h3><a href="https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/" target="_blank" rel="noopener">Industrial Automation Giant Phoenix Contact Hit by Cyberattack</a></h3>
-    <p class="summary">The German company has taken IT systems offline after hackers stole data in what appears to be preparation for a <button class="term" type="button" aria-expanded="false" aria-controls="notes-e2081f98f00a3617" data-term="ransomware">ransomware</button> attack.</p>
+<p class="kicker"><span>Africa, Latin America</span></p>
+    <h3><a href="https://www.darkreading.com/cyber-risk/africa-latin-america-cyber-risks-digital-transformation" target="_blank" rel="noopener">Africa, Latin America Face Cyber-Risks as Digital Transformation Accelerates</a></h3>
+    <p class="summary">The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week.</p>
     <div class="meta">
-      <span class="sources"><a href="https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/" target="_blank" rel="noopener">SecurityWeek</a></span>
-      <time datetime="2026-12-29T08:22:46Z">29 December, 02:22 CST</time>
-<a href="articles/e2081f98f00a3617.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-e2081f98f00a3617">Explain ransomware</button>
+      <span class="sources"><a href="https://www.darkreading.com/cyber-risk/africa-latin-america-cyber-risks-digital-transformation" target="_blank" rel="noopener">Dark Reading</a></span>
+      <time datetime="2026-12-30T14:00:00Z">30 December, 08:00 CST</time>
     </div>
   </div>
-<div class="notes" id="notes-e2081f98f00a3617" role="note" aria-label="Words explained">
-  <dl>
-    <div data-term="ransomware"><dt>ransomware</dt><dd>Malware that locks files and demands payment to unlock them.</dd></div>
-  </dl>
-</div>
 </article>
       </section>
       <section class="section" id="flaws-and-fixes" aria-labelledby="h-flaws-and-fixes" data-tone="flaws">
         <header class="section-head">
           <h2 id="h-flaws-and-fixes">Flaws and fixes</h2>
         </header>
+        <article class="story short" id="s-1779760cfd14cbfe" data-id="1779760cfd14cbfe" data-tone="flaws" data-words="43">
+  <div>
+    <h3><a href="https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/" target="_blank" rel="noopener">New BunkerBuster Linux kernel flaw lets attackers bypass firewalls</a></h3>
+    <p class="summary">A 12-year-old Linux <button class="term" type="button" aria-expanded="false" aria-controls="notes-1779760cfd14cbfe" data-term="kernel">kernel</button> security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like SSH, even when the firewall explicitly blocks external access.</p>
+    <div class="meta">
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html" target="_blank" rel="noopener">The Hacker News</a></span>
+      <time datetime="2026-12-30T08:14:11Z">30 December, 02:14 CST</time>
+<a href="articles/1779760cfd14cbfe.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-1779760cfd14cbfe">Explain kernel</button>
+    </div>
+  </div>
+<div class="notes" id="notes-1779760cfd14cbfe" role="note" aria-label="Words explained">
+  <dl>
+    <div data-term="kernel"><dt>kernel</dt><dd>The core of an operating system, with full control of the machine.</dd></div>
+  </dl>
+</div>
+</article>
         <article class="story short" id="s-f0cf970de31fe3a3" data-id="f0cf970de31fe3a3" data-tone="flaws" data-words="69">
   <div>
 <p class="kicker"><span>Germany</span></p>
@@ -384,19 +342,19 @@
 <a href="articles/f0cf970de31fe3a3.html">Details</a>    </div>
   </div>
 </article>
-        <article class="story short" id="s-9584277b656fe285" data-id="9584277b656fe285" data-tone="flaws" data-words="48">
+        <article class="story short" id="s-ab9db30b7491cbc3" data-id="ab9db30b7491cbc3" data-tone="flaws" data-words="36">
   <div>
-    <h3><a href="https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html" target="_blank" rel="noopener">New &#34;BunkerBuster&#34; Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules</a></h3>
-    <p class="summary">A flaw in the Linux <button class="term" type="button" aria-expanded="false" aria-controls="notes-9584277b656fe285" data-term="kernel">kernel</button> can let traffic from the public IPv6 internet reach an SSH service that the server&#39;s own firewall blocks, researchers at Ikotas Labs, a security research firm, demonstrated yesterday.</p>
+    <h3><a href="https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/" target="_blank" rel="noopener">26-year-old Linux glibc flaw gives hackers root on most distros</a></h3>
+    <p class="summary">A 26-year-old local <button class="term" type="button" aria-expanded="false" aria-controls="notes-ab9db30b7491cbc3" data-term="privilege escalation">privilege escalation</button> flaw in the GNU C Library (glibc) allows unprivileged local attackers to gain root on default installations of major Linux distributions.</p>
     <div class="meta">
-      <span class="sources"><a href="https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html" target="_blank" rel="noopener">The Hacker News</a></span>
-      <time datetime="2026-12-29T12:46:39Z">29 December, 06:46 CST</time>
-<a href="articles/9584277b656fe285.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-9584277b656fe285">Explain kernel</button>
+      <span class="sources"><a href="https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/" target="_blank" rel="noopener">BleepingComputer</a></span>
+      <time datetime="2026-12-30T12:51:52Z">30 December, 06:51 CST</time>
+<a href="articles/ab9db30b7491cbc3.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-ab9db30b7491cbc3">Explain privilege escalation</button>
     </div>
   </div>
-<div class="notes" id="notes-9584277b656fe285" role="note" aria-label="Words explained">
+<div class="notes" id="notes-ab9db30b7491cbc3" role="note" aria-label="Words explained">
   <dl>
-    <div data-term="kernel"><dt>kernel</dt><dd>The core of an operating system, with full control of the machine.</dd></div>
+    <div data-term="privilege escalation"><dt>privilege escalation</dt><dd>Turning a limited account into one with full control.</dd></div>
   </dl>
 </div>
 </article>
@@ -412,22 +370,6 @@
   </div>
 </article>
       </section>
-      <section class="section" id="law-and-policy" aria-labelledby="h-law-and-policy" data-tone="law">
-        <header class="section-head">
-          <h2 id="h-law-and-policy">Law and policy</h2>
-        </header>
-        <article class="story short" id="s-56e27021b955b1e4" data-id="56e27021b955b1e4" data-tone="law" data-words="40">
-  <div>
-<p class="kicker"><span>Russia, Ukraine</span></p>
-    <h3><a href="https://therecord.media/russia-ukraine-cyber-arrest-fsb" target="_blank" rel="noopener">Russia arrests cybersecurity executive suspected of spying for Ukraine</a></h3>
-    <p class="summary">Russia’s Federal Security Service (FSB) said it arrested the head of a Russian cybersecurity company, accusing him of using his professional access to computer networks to spy for Ukraine.</p>
-    <div class="meta">
-      <span class="sources"><a href="https://therecord.media/russia-ukraine-cyber-arrest-fsb" target="_blank" rel="noopener">The Record</a></span>
-      <time datetime="2026-12-29T13:00:00Z">29 December, 07:00 CST</time>
-<a href="articles/56e27021b955b1e4.html">Details</a>    </div>
-  </div>
-</article>
-      </section>
       <section class="section" id="research-and-industry" aria-labelledby="h-research-and-industry" data-tone="research">
         <header class="section-head">
           <h2 id="h-research-and-industry">Research and industry</h2>
@@ -440,16 +382,6 @@
       <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/" target="_blank" rel="noopener">BleepingComputer</a> and <a href="https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html" target="_blank" rel="noopener">The Hacker News</a></span>
       <time datetime="2026-12-29T16:11:45Z">29 December, 10:11 CST</time>
 <a href="articles/3fcf9249790555bd.html">Details</a>    </div>
-  </div>
-</article>
-        <article class="story short" id="s-b23858cf065ae22d" data-id="b23858cf065ae22d" data-tone="research" data-words="35">
-  <div>
-    <h3><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/" target="_blank" rel="noopener">Microsoft Defender fails to block malicious sites on iPhones</a></h3>
-    <p class="summary">Microsoft says iPhone users who updated to <span class="nb">iOS 27</span> can still open malicious websites that IT teams have blocked using Microsoft Defender for Endpoint Web Protection.</p>
-    <div class="meta">
-      <span class="sources"><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/" target="_blank" rel="noopener">BleepingComputer</a></span>
-      <time datetime="2026-12-29T10:56:50Z">29 December, 04:56 CST</time>
-<a href="articles/b23858cf065ae22d.html">Details</a>    </div>
   </div>
 </article>
         <article class="story short" id="s-6f637603c2c174b7" data-id="6f637603c2c174b7" data-tone="research" data-words="13">
@@ -472,43 +404,6 @@
     </div>
   </div>
 </article>
-        <article class="story short" id="s-2180e39961da47ee" data-id="2180e39961da47ee" data-tone="research" data-words="32">
-  <div>
-    <h3><a href="https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/" target="_blank" rel="noopener">Hidden Claude Code data collector used on less than 10% of users</a></h3>
-    <p class="summary">Anthropic confirmed that it removed the device-fingerprinting mechanism in Claude Desktop and is deleting all data collected during the test.</p>
-    <div class="meta">
-      <span class="sources"><a href="https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/" target="_blank" rel="noopener">BleepingComputer</a></span>
-      <time datetime="2026-12-29T14:43:10Z">29 December, 08:43 CST</time>
-<a href="articles/2180e39961da47ee.html">Details</a>    </div>
-  </div>
-</article>
-        <article class="story short" id="s-5b0c0fbff3958d11" data-id="5b0c0fbff3958d11" data-tone="research" data-words="34">
-  <div>
-    <h3><a href="https://www.darkreading.com/cyber-risk/panic-prepare-nothing-paradox-crisis-prevention" target="_blank" rel="noopener">Panic, Prepare &amp; Nothing Happens: The Paradox of Crisis Prevention</a></h3>
-    <p class="summary">Y2K’s real lesson was not that nothing failed, but that early action kept failure contained. The <button class="term" type="button" aria-expanded="false" aria-controls="notes-5b0c0fbff3958d11" data-term="post-quantum">post-quantum</button> transition now calls for that same discipline.</p>
-    <div class="meta">
-      <span class="sources"><a href="https://www.darkreading.com/cyber-risk/panic-prepare-nothing-paradox-crisis-prevention" target="_blank" rel="noopener">Dark Reading</a></span>
-      <time datetime="2026-12-29T14:00:00Z">29 December, 08:00 CST</time>
-<a href="articles/5b0c0fbff3958d11.html">Details</a>      <button class="explain" type="button" aria-expanded="false" aria-controls="notes-5b0c0fbff3958d11">Explain post-quantum</button>
-    </div>
-  </div>
-<div class="notes" id="notes-5b0c0fbff3958d11" role="note" aria-label="Words explained">
-  <dl>
-    <div data-term="post-quantum"><dt>post-quantum</dt><dd>Encryption designed to hold up against future quantum computers.</dd></div>
-  </dl>
-</div>
-</article>
-        <article class="story short" id="s-0caba00de7f3a844" data-id="0caba00de7f3a844" data-tone="research" data-words="23">
-  <div>
-<p class="kicker"><span>United Kingdom</span></p>
-    <h3><a href="https://www.securityweek.com/ciso-conversations-james-blake-ciso-of-cisos/" target="_blank" rel="noopener">CISO Conversations: James Blake, CISO of CISOs</a></h3>
-    <p class="summary">James Blake is a British – one could say ‘very British’ – cybersecurity expert.</p>
-    <div class="meta">
-      <span class="sources"><a href="https://www.securityweek.com/ciso-conversations-james-blake-ciso-of-cisos/" target="_blank" rel="noopener">SecurityWeek</a></span>
-      <time datetime="2026-12-29T13:02:30Z">29 December, 07:02 CST</time>
-    </div>
-  </div>
-</article>
       </section>
     </div>
   </div>
@@ -525,11 +420,11 @@
       <h3>Names that kept coming up this week</h3>
       <ul>
         <li><a href="archive/index.html?q=Christmas">Christmas <span>6</span></a></li>
-        <li><a href="archive/index.html?q=Movable">Movable <span>5</span></a></li>
-        <li><a href="archive/index.html?q=Type">Type <span>5</span></a></li>
         <li><a href="archive/index.html?q=Anthropic">Anthropic <span>4</span></a></li>
-        <li><a href="archive/index.html?q=Apart">Apart <span>4</span></a></li>
+        <li><a href="archive/index.html?q=Movable">Movable <span>4</span></a></li>
+        <li><a href="archive/index.html?q=Type">Type <span>4</span></a></li>
         <li><a href="archive/index.html?q=Apache">Apache <span>3</span></a></li>
+        <li><a href="archive/index.html?q=Apart">Apart <span>3</span></a></li>
         <li><a href="archive/index.html?q=Asia">Asia <span>3</span></a></li>
         <li><a href="archive/index.html?q=PaperCut">PaperCut <span>3</span></a></li>
       </ul>
@@ -544,7 +439,7 @@
     </div>
   </footer>
   <script src="assets/app.js?v=c6dc9859" defer></script>
-<script id="globe-places" type="application/json">[{"alert": true, "at": [39.5, -98.0], "count": 3, "name": "United States", "story": "s-dd18c567a4064760", "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach", "tone": "alert"}, {"alert": false, "at": [51.1, 10.4], "count": 2, "name": "Germany", "story": "s-f0cf970de31fe3a3", "title": "QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren\u0027t Enough", "tone": "flaws"}, {"alert": false, "at": [47.6, 14.1], "count": 1, "name": "Austria", "story": "s-9b6c51eb05dd1488", "title": "Two Vienna students hacked a Starlink dish, netting $100,000 SpaceX bounty", "tone": "flaws"}, {"alert": false, "at": [58.0, 60.0], "count": 1, "name": "Russia", "story": "s-56e27021b955b1e4", "title": "Russia arrests cybersecurity executive suspected of spying for Ukraine", "tone": "law"}, {"alert": false, "at": [49.0, 31.5], "count": 1, "name": "Ukraine", "story": "s-56e27021b955b1e4", "title": "Russia arrests cybersecurity executive suspected of spying for Ukraine", "tone": "law"}, {"alert": false, "at": [53.5, -1.8], "count": 1, "name": "United Kingdom", "story": "s-0caba00de7f3a844", "title": "CISO Conversations: James Blake, CISO of CISOs", "tone": "research"}]</script>
+<script id="globe-places" type="application/json">[{"alert": false, "at": [2.0, 21.0], "count": 1, "name": "Africa", "story": "s-545b18c9fdb38e41", "title": "Africa, Latin America Face Cyber-Risks as Digital Transformation Accelerates", "tone": "attacks"}, {"alert": false, "at": [47.6, 14.1], "count": 1, "name": "Austria", "story": "s-9b6c51eb05dd1488", "title": "Two Vienna students hacked a Starlink dish, netting $100,000 SpaceX bounty", "tone": "flaws"}, {"alert": false, "at": [51.1, 10.4], "count": 1, "name": "Germany", "story": "s-f0cf970de31fe3a3", "title": "QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren\u0027t Enough", "tone": "flaws"}, {"alert": false, "at": [-8.0, -60.0], "count": 1, "name": "Latin America", "story": "s-545b18c9fdb38e41", "title": "Africa, Latin America Face Cyber-Risks as Digital Transformation Accelerates", "tone": "attacks"}, {"alert": false, "at": [48.7, 19.6], "count": 1, "name": "Slovakia", "story": "s-20148ae136200e71", "title": "Slovakia confirms cyberattack on government systems", "tone": "attacks"}, {"alert": true, "at": [39.5, -98.0], "count": 1, "name": "United States", "story": "s-dd18c567a4064760", "title": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach", "tone": "alert"}, {"alert": false, "at": [41.8, 63.1], "count": 1, "name": "Uzbekistan", "story": "s-fbc54e10e779fe0c", "title": "AI agents breached dozens of systems in Uzbekistan hacking campaign", "tone": "breaches"}]</script>
 <script src="assets/globe.js?v=305430d6" defer></script>
 </body>
 </html>
